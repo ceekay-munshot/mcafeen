@@ -1768,14 +1768,28 @@ Chart.defaults.plugins.tooltip.borderColor = 'rgba(212,160,94,0.32)';
 Chart.defaults.plugins.tooltip.borderWidth = 1;
 Chart.defaults.plugins.tooltip.titleColor = '#ecbe83';
 Chart.defaults.plugins.tooltip.bodyColor = '#f5f5fb';
+Chart.defaults.plugins.tooltip.footerColor = '#b4b4cf';
 Chart.defaults.plugins.tooltip.titleFont = { size: 11, weight: 700 };
 Chart.defaults.plugins.tooltip.bodyFont = { size: 12, weight: 500 };
+Chart.defaults.plugins.tooltip.footerFont = { size: 11, weight: 600 };
 Chart.defaults.plugins.tooltip.padding = 11;
 Chart.defaults.plugins.tooltip.cornerRadius = 8;
 Chart.defaults.plugins.tooltip.displayColors = true;
 Chart.defaults.plugins.tooltip.boxPadding = 5;
+Chart.defaults.plugins.tooltip.mode = 'index';
+Chart.defaults.plugins.tooltip.intersect = false;
 Chart.register(ChartDataLabels);
 Chart.defaults.plugins.datalabels = { display:false }; // off by default; opt-in per chart
+
+/* ── Tooltip formatters — exact-number helpers ── */
+const fCr  = v => '₹' + (+v).toLocaleString('en-IN', {maximumFractionDigits:2}) + ' Cr';
+const fCrk = v => '₹' + (+v).toLocaleString('en-IN') + ' Cr';
+const fPct = (v,d=1) => (+v).toFixed(d) + '%';
+const fNum = v => (+v).toLocaleString('en-IN');
+const fScore = v => (+v).toFixed(1) + ' / 5';
+// Stacked total footer
+const ttTotalCr = items => 'Σ Total: ' + fCr(items.reduce((s,i)=>s+(i.parsed.y ?? i.parsed.x ?? 0),0));
+const ttTotalPct = items => 'Σ Total: ' + fPct(items.reduce((s,i)=>s+(i.parsed.y ?? i.parsed.x ?? 0),0));
 
 const A='#d4a05e', AL='#ecbe83';
 const G='#5eead4', R='#fb7185', B='#7aa2f7';
@@ -1968,11 +1982,21 @@ new Chart('c-wf',{type:'bar',
     options:{responsive:true,maintainAspectRatio:false,
         plugins:{
             legend:{display:false},
-            tooltip:{callbacks:{label:ctx=>{
-                if (ctx.datasetIndex===0) return null;
-                const s = wfSteps[ctx.dataIndex];
-                return (s.kind==='sub'?'− ':'')+'₹'+s.value+' Cr';
-            }}},
+            tooltip:{
+                mode:'index', intersect:false, displayColors:false,
+                callbacks:{
+                    title: items => wfSteps[items[0].dataIndex].label,
+                    label: ctx => {
+                        if (ctx.datasetIndex===0) return null;
+                        const s = wfSteps[ctx.dataIndex];
+                        const kindLabel = s.kind==='total' ? 'Total (start)' : s.kind==='subtotal' ? 'Subtotal' : 'Reduction';
+                        return [
+                            `${kindLabel}: ${(s.kind==='sub'?'−':'')}${fCr(s.value)}`,
+                            `${(s.value/plData.totals.gmv*100).toFixed(1)}% of GMV` + (plData.totals.netSales ? ` · ${(s.value/plData.totals.netSales*100).toFixed(1)}% of Net Sales` : '')
+                        ];
+                    }
+                }
+            },
             datalabels:{
                 display:(ctx)=>ctx.datasetIndex===1,
                 anchor:(ctx)=>{ const k=wfSteps[ctx.dataIndex].kind; return k==='sub'?'center':'end'; },
@@ -2237,7 +2261,17 @@ new Chart('c-cogs-split',{type:'bar',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top',labels:{boxWidth:10,padding:8}}},
+        plugins:{
+            legend:{position:'top',labels:{boxWidth:10,padding:8}},
+            tooltip:{
+                mode:'index', intersect:false,
+                callbacks:{
+                    title: items => items[0].label + ' · COGS Breakdown',
+                    label: ctx => `  ${ctx.dataset.label}: ${fCr(ctx.parsed.y)}`,
+                    footer: ttTotalCr
+                }
+            }
+        },
         scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:crore}}}
     }
 });
@@ -2249,7 +2283,12 @@ new Chart('c-cogs-mix',{type:'doughnut',
     options:{responsive:true,maintainAspectRatio:false,
         plugins:{
             legend:{position:'bottom',labels:{boxWidth:10,padding:7,font:{size:10}}},
-            tooltip:{callbacks:{label:ctx=>ctx.label+': ₹'+ctx.raw+' Cr ('+Math.round(ctx.raw/plData.totals.cogs*100)+'%)'}}
+            tooltip:{
+                callbacks:{
+                    label: ctx => ` ${ctx.label}: ${fCr(ctx.raw)} · ${fPct(ctx.raw/plData.totals.cogs*100)} of FY25 COGS`,
+                    footer: () => 'Total FY25 COGS: ' + fCr(plData.totals.cogs)
+                }
+            }
         },
         cutout:'62%'
     }
@@ -2286,7 +2325,17 @@ new Chart('c-fulfil-pct',{type:'bar',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'}},
+        plugins:{
+            legend:{position:'top'},
+            tooltip:{
+                mode:'index', intersect:false,
+                callbacks:{
+                    title: items => items[0].label + ' · Fulfilment % of NMV',
+                    label: ctx => `  ${ctx.dataset.label}: ${fPct(ctx.parsed.y)}`,
+                    footer: items => 'Total Fulfilment: ' + fPct(items.reduce((s,i)=>s+i.parsed.y,0))
+                }
+            }
+        },
         scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:v=>v+'%'}}}
     }
 });
@@ -2296,7 +2345,16 @@ new Chart('c-fulfil-abs',{type:'bar',
         datasets:[{label:'Fulfilment ₹Cr',data:plData.channels.map(c=>c.fulfilAbs),backgroundColor:[A,B,P,T],borderRadius:4}]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'₹'+ctx.raw+' Cr'}}},
+        plugins:{
+            legend:{display:false},
+            tooltip:{
+                callbacks:{
+                    title: items => items[0].label + ' · Absolute Fulfilment',
+                    label: ctx => `  ${fCr(ctx.parsed.y)} · ${fPct(ctx.parsed.y/plData.totals.fulfilment*100)} of total fulfilment`,
+                    footer: () => 'Total fulfilment burn: ' + fCr(plData.totals.fulfilment)
+                }
+            }
+        },
         scales:{x:{grid:NG},y:{grid:GR,ticks:{callback:crore}}}
     }
 });
@@ -2332,8 +2390,23 @@ new Chart('c-revc',{type:'bar',
         datasets:[{label:'Revenue ₹Cr',data:[233,239,200,350,350,500,1970],backgroundColor:[B,A,B,B,T,B,B],borderRadius:4}]
     },
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false}},
-        scales:{x:{grid:GR},y:{grid:NG}}
+        plugins:{
+            legend:{display:false},
+            tooltip:{
+                callbacks:{
+                    title: items => items[0].label.replace('\n', ' '),
+                    label: ctx => '  Revenue (TTM): ' + fCr(ctx.parsed.x),
+                    afterLabel: ctx => {
+                        const mcA = 239;
+                        const v = ctx.parsed.x;
+                        if (Math.abs(v - mcA) < 0.5) return 'mcAFFEINE baseline · ↑ 21% YoY';
+                        const ratio = v / mcA;
+                        return ratio > 1 ? `${ratio.toFixed(1)}× mcAFFEINE's revenue` : `${(ratio*100).toFixed(0)}% of mcAFFEINE's revenue`;
+                    }
+                }
+            }
+        },
+        scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG}}
     }
 });
 
@@ -2343,7 +2416,22 @@ new Chart('c-mgm',{type:'bar',
         datasets:[{label:'Gross Margin %',data:[55,60,62,68,65,72.5,70],backgroundColor:[B,B,B,B,B,A,T],borderRadius:4}]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false}},
+        plugins:{
+            legend:{display:false},
+            tooltip:{
+                callbacks:{
+                    title: items => items[0].label,
+                    label: ctx => '  Gross Margin: ' + fPct(ctx.parsed.y),
+                    afterLabel: ctx => {
+                        const mcA = 72.5;
+                        const v = ctx.parsed.y;
+                        if (Math.abs(v - mcA) < 0.2) return 'mcAFFEINE baseline · above D2C BPC avg (~64%)';
+                        const diff = (v - mcA).toFixed(1);
+                        return diff > 0 ? `+${diff} pp vs mcAFFEINE` : `${diff} pp vs mcAFFEINE`;
+                    }
+                }
+            }
+        },
         scales:{y:{grid:GR,min:45,ticks:{callback:v=>v+'%'}},x:{grid:NG}}
     }
 });
@@ -2353,7 +2441,18 @@ new Chart('c-scrubs',{type:'doughnut',
         labels:['mcAFFEINE','Bombay Shaving Co.','St. Botanica','Mamaearth','Others'],
         datasets:[{data:[31,18,13,12,26],backgroundColor:[A,B,P,Y,'#363650'],borderWidth:0}]
     },
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10}}},cutout:'65%'}
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{
+            legend:{position:'bottom',labels:{boxWidth:10}},
+            tooltip:{
+                callbacks:{
+                    label: ctx => ` ${ctx.label}: ${fPct(ctx.raw)} share`,
+                    footer: () => 'Body Scrubs — D2C category (illustrative)'
+                }
+            }
+        },
+        cutout:'65%'
+    }
 });
 
 new Chart('c-facew',{type:'doughnut',
@@ -2361,7 +2460,18 @@ new Chart('c-facew',{type:'doughnut',
         labels:['Mamaearth','mcAFFEINE','Biotique','Plum','Others'],
         datasets:[{data:[28,20,16,14,22],backgroundColor:[Y,A,P,B,'#363650'],borderWidth:0}]
     },
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10}}},cutout:'65%'}
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{
+            legend:{position:'bottom',labels:{boxWidth:10}},
+            tooltip:{
+                callbacks:{
+                    label: ctx => ` ${ctx.label}: ${fPct(ctx.raw)} share`,
+                    footer: () => 'Face Wash — D2C category (illustrative)'
+                }
+            }
+        },
+        cutout:'65%'
+    }
 });
 
 /* ════ MODULE 3 ════ */
@@ -2375,7 +2485,21 @@ new Chart('c-mktgpct',{type:'line',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'}},
+        plugins:{
+            legend:{position:'top'},
+            tooltip:{
+                mode:'index', intersect:false,
+                callbacks:{
+                    label: ctx => `  ${ctx.dataset.label}: ${fPct(ctx.parsed.y)}`,
+                    footer: items => {
+                        if (items.length<2) return null;
+                        const mcA = items[0].parsed.y, bench = items[1].parsed.y;
+                        const gap = (mcA - bench).toFixed(1);
+                        return `Gap vs industry: ${gap > 0 ? '+' : ''}${gap} pp`;
+                    }
+                }
+            }
+        },
         scales:{y:{grid:GR,min:15,ticks:{callback:v=>v+'%'}},x:{grid:NG}}
     }
 });
@@ -2385,7 +2509,18 @@ new Chart('c-chanpie',{type:'doughnut',
         labels:['Influencer / Creator','Meta (FB/IG)','Google Ads','Amazon / Nykaa Ads','SMS · Email · SEO'],
         datasets:[{data:[35,27,19,13,6],backgroundColor:[P,B,Y,A,T],borderWidth:0}]
     },
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10}}},cutout:'62%'}
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{
+            legend:{position:'bottom',labels:{boxWidth:10}},
+            tooltip:{
+                callbacks:{
+                    label: ctx => ` ${ctx.label}: ${fPct(ctx.raw)} of marketing spend · ${fCr(ctx.raw/100*95.8)}`,
+                    footer: () => 'Total FY25 marketing: ₹95.8 Cr'
+                }
+            }
+        },
+        cutout:'62%'
+    }
 });
 
 const mths=['Dec-24','Jan-25','Feb-25','Mar-25','Apr-25','May-25'];
@@ -2400,7 +2535,17 @@ new Chart('c-chantrnd',{type:'bar',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'}},
+        plugins:{
+            legend:{position:'top'},
+            tooltip:{
+                mode:'index', intersect:false,
+                callbacks:{
+                    title: items => items[0].label + ' · Marketing channel spend',
+                    label: ctx => `  ${ctx.dataset.label}: ${fCr(ctx.parsed.y)}`,
+                    footer: ttTotalCr
+                }
+            }
+        },
         scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:crore}}}
     }
 });
@@ -2414,7 +2559,20 @@ new Chart('c-meta',{type:'line',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'}},
+        plugins:{
+            legend:{position:'top'},
+            tooltip:{
+                mode:'index', intersect:false,
+                callbacks:{
+                    label: ctx => `  ${ctx.dataset.label}: ${fCr(ctx.parsed.y)}`,
+                    footer: items => {
+                        if (items.length<2) return null;
+                        const gap = (items[0].parsed.y - items[1].parsed.y).toFixed(2);
+                        return `Gap vs benchmark: ${gap > 0 ? '+' : ''}${gap} Cr`;
+                    }
+                }
+            }
+        },
         scales:{y:{grid:GR,ticks:{callback:crore}},x:{grid:NG}}
     }
 });
@@ -2427,7 +2585,15 @@ new Chart('c-qcomm',{type:'bar',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false}},
+        plugins:{
+            legend:{display:false},
+            tooltip:{
+                callbacks:{
+                    title: items => items[0].label,
+                    label: ctx => '  Quick Commerce penetration: ' + fPct(ctx.parsed.y) + ' of urban orders'
+                }
+            }
+        },
         scales:{y:{grid:GR,ticks:{callback:v=>v+'%'},title:{display:true,text:'% of Urban Orders',font:{size:10},color:'#606080'}},x:{grid:NG}}
     }
 });
@@ -2444,7 +2610,22 @@ new Chart('c-sent',{type:'line',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'}},
+        plugins:{
+            legend:{position:'top'},
+            tooltip:{
+                mode:'index', intersect:false,
+                callbacks:{
+                    title: items => items[0].label + ' · Sentiment scores',
+                    label: ctx => `  ${ctx.dataset.label}: ${fScore(ctx.parsed.y)}`,
+                    footer: items => {
+                        const scores = items.map(i=>i.parsed.y);
+                        const high = Math.max(...scores).toFixed(1);
+                        const low = Math.min(...scores).toFixed(1);
+                        return `Gap: ${(high-low).toFixed(1)} pts (high ${high} · low ${low})`;
+                    }
+                }
+            }
+        },
         scales:{y:{grid:GR,min:2.5,max:5,ticks:{callback:v=>v+'/5'}},x:{grid:NG}}
     }
 });
@@ -2459,7 +2640,17 @@ new Chart('c-peprev',{type:'bar',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'}},
+        plugins:{
+            legend:{position:'top'},
+            tooltip:{
+                mode:'index', intersect:false,
+                callbacks:{
+                    title: items => items[0].label + ' · Pep Group revenue',
+                    label: ctx => `  ${ctx.dataset.label}: ${fCr(ctx.parsed.y)}`,
+                    footer: ttTotalCr
+                }
+            }
+        },
         scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:crore}}}
     }
 });
@@ -2472,7 +2663,22 @@ new Chart('c-peploss',{type:'bar',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'Net Loss: ₹'+ctx.raw+' Cr'}}},
+        plugins:{
+            legend:{display:false},
+            tooltip:{
+                callbacks:{
+                    title: items => items[0].label,
+                    label: ctx => '  Net Loss: ' + fCr(ctx.parsed.y),
+                    afterLabel: ctx => {
+                        const prev = ctx.dataIndex === 0 ? null : ctx.dataset.data[ctx.dataIndex-1];
+                        if (prev === null) return null;
+                        const delta = ctx.parsed.y - prev;
+                        const pct = (delta/prev*100).toFixed(1);
+                        return delta < 0 ? `↓ ${Math.abs(pct)}% improvement vs prior year` : `↑ ${pct}% deterioration vs prior year`;
+                    }
+                }
+            }
+        },
         scales:{y:{grid:GR,ticks:{callback:crore}},x:{grid:NG}}
     }
 });
