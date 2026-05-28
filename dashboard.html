@@ -168,15 +168,6 @@
             background:linear-gradient(90deg, transparent, rgba(212,160,94,0.22) 40%, rgba(212,160,94,0.12) 60%, transparent);
         }
         .tb-title { font-size:14.5px; font-weight:600; flex:1; letter-spacing:-0.01em; }
-        .phase-pill {
-            background:linear-gradient(135deg, rgba(212,160,94,0.20), rgba(212,160,94,0.08));
-            border:1px solid rgba(212,160,94,0.30);
-            color:var(--accent-l);
-            font-size:10px; font-weight:700;
-            padding:5px 11px; border-radius:var(--r-pill);
-            letter-spacing:0.4px; white-space:nowrap;
-            box-shadow:inset 0 1px 0 rgba(255,255,255,0.06), 0 0 18px rgba(212,160,94,0.10);
-        }
         .date-strip { display:flex; gap:4px; background:rgba(255,255,255,0.02); padding:3px; border-radius:8px; border:1px solid var(--border); }
         .db {
             padding:5px 11px; border-radius:5px;
@@ -210,33 +201,6 @@
         ::-webkit-scrollbar-track { background:transparent; }
         ::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.08); border-radius:3px; }
         ::-webkit-scrollbar-thumb:hover { background:rgba(255,255,255,0.16); }
-
-        /* ── PHASE BANNER ── */
-        .phase-banner {
-            background:
-                radial-gradient(600px 100% at 0% 50%, rgba(212,160,94,0.08), transparent 70%),
-                linear-gradient(135deg, rgba(212,160,94,0.04), rgba(212,160,94,0.01));
-            border:1px solid rgba(212,160,94,0.18);
-            border-radius:var(--r-md);
-            padding:14px 20px; display:flex; align-items:center; gap:20px;
-            margin-bottom:20px;
-            box-shadow:var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.04);
-        }
-        .pl { font-size:10px; color:var(--t2); white-space:nowrap; }
-        .pl strong { display:block; font-size:12px; color:var(--accent-l); margin-bottom:3px; letter-spacing:0.2px; }
-        .pt { flex:1; display:flex; align-items:center; }
-        .ps { flex:1; display:flex; align-items:center; font-size:11px; gap:6px; }
-        .pn {
-            width:22px; height:22px; border-radius:50%;
-            display:flex; align-items:center; justify-content:center;
-            font-size:10.5px; font-weight:700; flex-shrink:0;
-        }
-        .ps.done .pn { background:var(--gd); color:var(--green); box-shadow:0 0 12px rgba(94,234,212,0.15); }
-        .ps.cur .pn { background:var(--accent-dim); color:var(--accent); box-shadow:0 0 14px rgba(212,160,94,0.25); }
-        .ps.cur span { color:var(--accent-l); font-weight:600; }
-        .ps.pend .pn { background:var(--bg-3); color:var(--t3); border:1px solid var(--border); }
-        .ps.pend span { color:var(--t3); }
-        .pa { color:var(--t3); font-size:11px; margin:0 4px; }
 
         /* ── GRIDS ── */
         .mg { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:18px; }
@@ -732,7 +696,6 @@
 <main class="main">
     <header class="topbar">
         <div class="tb-title" id="tb-title">P&amp;L &amp; Cash Flow</div>
-        <span class="phase-pill">① Design Mockup — Real Data Layer</span>
         <div class="date-strip">
             <button class="db">FY23</button>
             <button class="db">FY24</button>
@@ -743,20 +706,6 @@
     </header>
 
     <div class="content">
-
-        <!-- Phase Banner -->
-        <div class="phase-banner">
-            <div class="pl"><strong>Build Roadmap</strong>Design → Deploy</div>
-            <div class="pt">
-                <div class="ps cur"><div class="pn">1</div><span>Designing</span></div>
-                <div class="pa">→</div>
-                <div class="ps pend"><div class="pn">2</div><span>Live Data</span></div>
-                <div class="pa">→</div>
-                <div class="ps pend"><div class="pn">3</div><span>Fact Check</span></div>
-                <div class="pa">→</div>
-                <div class="ps pend"><div class="pn">4</div><span>Deploy</span></div>
-            </div>
-        </div>
 
         <!-- ══════════════════════════════════════
              MODULE 1 · P&L & CASH FLOW
@@ -806,10 +755,6 @@
                     <div class="mc-v" style="color:var(--green)">₹142 Cr <span style="font-size:14px;color:var(--t1)">/ 60%</span></div>
                     <div class="mc-c neu">Post-COGS, post-fulfilment</div>
                 </div>
-            </div>
-
-            <div class="alert-a">
-                <svg class="icon"><use href="#i-compass"/></svg> <strong>Reading the waterfall:</strong> Top-to-bottom from GMV. Gold = totals · Teal = subtotals (Net Rev / Net Sales / CM1 / CM2) · Red = reductions. Channel layer drills down between Net Revenue and Adspend (S6). COGS layer surfaces vendor benchmarks (S11–S12). Fulfilment layer surfaces last-mile credibility (S15). Every number reconciles to S16. <em>Illustrative numbers anchored to audited FY25 Net Sales of ₹239 Cr.</em>
             </div>
 
             <!-- S2 — MASTER WATERFALL (hero) -->
