@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>mcAFFEINE — CCO Command Center</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -169,6 +170,40 @@
 
         /* TREND ARROW */
         .ta { font-size:10px; margin-left:3px; }
+
+        /* WATERFALL RIBBON */
+        .wf-ribbon { display:flex; align-items:center; gap:4px; flex-wrap:wrap; background:var(--bg-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:14px; }
+        .wf-chip { display:inline-flex; align-items:center; gap:6px; padding:5px 9px; border-radius:6px; font-size:10.5px; font-weight:600; background:var(--bg-3); color:var(--t1); border:1px solid var(--border-l); }
+        .wf-chip.tot { background:var(--accent-dim); color:var(--accent-l); border-color:rgba(200,148,74,.32); }
+        .wf-chip.sub { background:var(--td2); color:var(--teal); border-color:rgba(45,212,191,.32); }
+        .wf-chip.red { background:var(--rd); color:#fca5a5; border-color:rgba(248,113,113,.32); }
+        .wf-chip .wfv { color:var(--t0); font-weight:700; }
+        .wf-arrow { color:var(--t2); font-size:11px; padding:0 2px; }
+
+        /* TABS */
+        .cc-tabs { display:flex; gap:5px; margin-bottom:14px; flex-wrap:wrap; }
+        .cc-tab { padding:6px 12px; border-radius:6px; font-size:11px; font-weight:600; cursor:pointer; border:1px solid var(--border-l); background:transparent; color:var(--t1); font-family:inherit; transition:all .12s; }
+        .cc-tab:hover { border-color:var(--accent); color:var(--accent); }
+        .cc-tab.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+        .tab-pane { display:none; }
+        .tab-pane.active { display:block; }
+
+        /* SCROLL WRAPPER */
+        .scroll-wrap { max-height:320px; overflow-y:auto; }
+        .scroll-wrap::-webkit-scrollbar { width:5px; }
+        .scroll-wrap::-webkit-scrollbar-thumb { background:var(--border-l); border-radius:3px; }
+
+        /* DIVIDER LABEL */
+        .div-label { display:flex; align-items:center; gap:10px; margin:20px 0 14px; }
+        .div-label .dl-line { flex:1; height:1px; background:var(--border); }
+        .div-label .dl-t { font-size:10.5px; letter-spacing:2px; text-transform:uppercase; color:var(--accent-l); font-weight:700; }
+
+        /* MINI KPI inside tabs */
+        .mk-row { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:12px; }
+        .mk { background:var(--bg-1); border:1px solid var(--border); border-radius:8px; padding:10px 12px; }
+        .mk-l { font-size:9.5px; text-transform:uppercase; letter-spacing:1px; color:var(--t2); margin-bottom:4px; }
+        .mk-v { font-size:17px; font-weight:700; color:var(--t0); }
+        .mk-c { font-size:10.5px; color:var(--t1); margin-top:2px; }
     </style>
 </head>
 <body>
@@ -243,88 +278,376 @@
         ══════════════════════════════════════ -->
         <div class="module active" id="mod-pl">
 
+            <!-- S0 — WATERFALL RIBBON -->
+            <div class="wf-ribbon">
+                <span class="wf-chip tot">GMV <span class="wfv">₹315</span></span>
+                <span class="wf-arrow">→</span>
+                <span class="wf-chip red">− Disc <span class="wfv">₹60</span></span>
+                <span class="wf-arrow">→</span>
+                <span class="wf-chip sub">Net Rev <span class="wfv">₹255</span></span>
+                <span class="wf-arrow">→</span>
+                <span class="wf-chip red">− R&amp;C <span class="wfv">₹16</span></span>
+                <span class="wf-arrow">→</span>
+                <span class="wf-chip sub">Net Sales <span class="wfv">₹239</span></span>
+                <span class="wf-arrow">→</span>
+                <span class="wf-chip red">− COGS <span class="wfv">₹66</span></span>
+                <span class="wf-arrow">→</span>
+                <span class="wf-chip sub">CM1 <span class="wfv">₹173</span></span>
+                <span class="wf-arrow">→</span>
+                <span class="wf-chip red">− Fulfil <span class="wfv">₹31</span></span>
+                <span class="wf-arrow">→</span>
+                <span class="wf-chip sub">CM2 <span class="wfv">₹142</span></span>
+            </div>
+
+            <!-- S1 — TOP KPI STRIP -->
             <div class="mg">
                 <div class="mc">
-                    <div class="mc-l">Revenue (FY25)</div>
+                    <div class="mc-l">GMV (FY25)</div>
+                    <div class="mc-v" style="color:var(--accent-l)">₹315 Cr</div>
+                    <div class="mc-c neu">Gross merchandise value · pre-discount</div>
+                </div>
+                <div class="mc">
+                    <div class="mc-l">Net Revenue (FY25)</div>
+                    <div class="mc-v" style="color:var(--teal)">₹255 Cr</div>
+                    <div class="mc-c neu">Post-discount · pre-returns</div>
+                </div>
+                <div class="mc">
+                    <div class="mc-l">Net Sales / Reported Rev</div>
                     <div class="mc-v" style="color:var(--accent-l)">₹239 Cr</div>
-                    <div class="mc-c pos">↑ 21% vs FY24 (₹197 Cr)</div>
+                    <div class="mc-c pos">Matches audited FY25 filing</div>
                 </div>
                 <div class="mc">
-                    <div class="mc-l">Gross Margin (FY25)</div>
-                    <div class="mc-v" style="color:var(--green)">72.5%</div>
-                    <div class="mc-c pos">↑ 3.9 pp vs FY24 · COGS ₹65.7 Cr</div>
-                </div>
-                <div class="mc">
-                    <div class="mc-l">Net Loss (FY25)</div>
-                    <div class="mc-v" style="color:var(--yellow)">₹17.6 Cr</div>
-                    <div class="mc-c pos">↓ 81% from ₹85.4 Cr in FY24</div>
-                </div>
-                <div class="mc">
-                    <div class="mc-l">Operating Cash Flow</div>
-                    <div class="mc-v" style="color:var(--teal)">+₹5.2 Cr</div>
-                    <div class="mc-c pos">Positive for first time (FY24: −₹69 Cr)</div>
+                    <div class="mc-l">Contribution Margin 2</div>
+                    <div class="mc-v" style="color:var(--green)">₹142 Cr <span style="font-size:14px;color:var(--t1)">/ 60%</span></div>
+                    <div class="mc-c neu">Post-COGS, post-fulfilment</div>
                 </div>
             </div>
 
-            <div class="alert-g">
-                🚀 <strong>Inflection point reached:</strong> FY25 marks mcAFFEINE's first ever positive operating cash flow (+₹5.2 Cr). Net loss collapsed 81% to ₹17.6 Cr. Unit economics improved from ₹1.50 → ₹1.06 per revenue rupee. The brand turned operationally profitable in H2 FY25.
+            <div class="alert-a">
+                📐 <strong>Reading the waterfall:</strong> Top-to-bottom from GMV. Gold = totals · Teal = subtotals (Net Rev / Net Sales / CM1 / CM2) · Red = reductions. Channel layer drills down between Net Revenue and Adspend (S6). COGS layer surfaces vendor benchmarks (S11–S12). Fulfilment layer surfaces last-mile credibility (S15). Every number reconciles to S16. <em>Illustrative numbers anchored to audited FY25 Net Sales of ₹239 Cr.</em>
             </div>
 
-            <div class="alert-r">
-                ⚠️ <strong>Primary drag — Marketing at 40% of Revenue:</strong> FY25 marketing spend was ₹95.8 Cr — down from ₹111 Cr in FY24 but still 40% of revenue vs industry D2C average of 20–25%. Every 5 pp reduction unlocks ~₹12 Cr in savings and accelerates EBITDA breakeven.
+            <!-- S2 — MASTER WATERFALL -->
+            <div class="cc" style="margin-bottom:14px">
+                <div class="ct">FY25 P&amp;L Waterfall — GMV to CM2</div>
+                <div class="cs">All values ₹ Cr · subtotals from zero · reductions as floating segments</div>
+                <div class="cw"><canvas id="c-wf" height="290"></canvas></div>
             </div>
 
+            <!-- S3 — GMV BY CHANNEL -->
             <div class="cms">
                 <div class="cc">
-                    <div class="ct">Revenue Growth vs Net Loss Trend</div>
-                    <div class="cs">FY21–FY25 actual · FY26 projected trajectory</div>
-                    <div class="cw"><canvas id="c-rev-loss" height="210"></canvas></div>
+                    <div class="ct">GMV by Channel — 3-year Trend</div>
+                    <div class="cs">₹ Cr · D2C · Horizontal · Vertical Beauty · Quick Commerce</div>
+                    <div class="cw"><canvas id="c-gmv-trend" height="220"></canvas></div>
                 </div>
                 <div class="cc">
-                    <div class="ct">Revenue Channel Mix (Est.)</div>
-                    <div class="cs">FY25 — Amazon · Nykaa · D2C · Quick Commerce</div>
-                    <div class="cw"><canvas id="c-chanmix" height="210"></canvas></div>
+                    <div class="ct">FY25 GMV Mix</div>
+                    <div class="cs">D2C anchor at 60% (whiteboard)</div>
+                    <div class="cw"><canvas id="c-gmv-mix" height="220"></canvas></div>
                 </div>
             </div>
+            <div class="tbc">
+                <div class="ch"><div class="ct">Channel GMV Detail — FY25</div><span class="badge ba">Illustrative</span></div>
+                <table>
+                    <thead><tr><th>Channel</th><th>GMV ₹Cr</th><th>Share</th><th>YoY %</th><th>Platforms</th><th>Anchor</th></tr></thead>
+                    <tbody>
+                        <tr><td class="fw">D2C (own site + app)</td><td class="fw">₹189</td><td><span class="badge ba">60%</span></td><td class="pos">↑ 28%</td><td>Shopify · mcaffeine.com</td><td>Highest-margin channel</td></tr>
+                        <tr><td class="fw">Horizontal Marketplaces</td><td class="fw">₹54</td><td><span class="badge bb">17%</span></td><td class="pos">↑ 14%</td><td>Amazon · Flipkart</td><td>Highest take-rate (15–18%)</td></tr>
+                        <tr><td class="fw">Vertical Beauty</td><td class="fw">₹47</td><td><span class="badge bp">15%</span></td><td class="pos">↑ 19%</td><td>Nykaa · Tira</td><td>Curated discovery</td></tr>
+                        <tr><td class="fw">Quick Commerce</td><td class="fw">₹25</td><td><span class="badge bt">8%</span></td><td class="pos">↑ 84%</td><td>Blinkit · Zepto · Instamart</td><td>Fastest growing; dilutive</td></tr>
+                        <tr class="self-row"><td class="fw">Total</td><td class="fw" style="color:var(--accent-l)">₹315</td><td class="fw">100%</td><td class="pos fw">↑ 26%</td><td>—</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
 
+            <!-- S4 — DISCOUNTS -->
             <div class="tc">
                 <div class="cc">
-                    <div class="ct">Cost Structure — 3-Year Comparison</div>
-                    <div class="cs">₹ Crore — FY23 · FY24 · FY25 (marketing declining, total shrinking)</div>
-                    <div class="cw"><canvas id="c-coststr" height="200"></canvas></div>
+                    <div class="ct">Discount Rate by Channel</div>
+                    <div class="cs">FY24 vs FY25 · % of GMV deducted as discount</div>
+                    <div class="cw"><canvas id="c-disc-rate" height="200"></canvas></div>
                 </div>
                 <div class="cc">
-                    <div class="ct">Unit Economics Journey</div>
-                    <div class="cs">₹ spent per ₹1 of revenue earned — path to breakeven</div>
-                    <div class="cw"><canvas id="c-uniteco" height="200"></canvas></div>
+                    <div class="ct">Discount Trend — 8 Quarters</div>
+                    <div class="cs">Q1 FY24 → Q4 FY25 · channel-level discount creep</div>
+                    <div class="cw"><canvas id="c-disc-trend" height="200"></canvas></div>
                 </div>
             </div>
 
+            <!-- S5 — MARGINS (PRE-COMPETITION) -->
             <div class="tbc">
                 <div class="ch">
                     <div>
-                        <div class="ct">P&amp;L Summary — FY23 to FY25</div>
-                        <div class="cs">Verified from MCA filings · Entrackr FinTrack · StartupPedia</div>
+                        <div class="ct">Structural Margin by Channel — pre-competition view</div>
+                        <div class="cs">List price index = 100 · Realised margin = (100 − take − discount) − benchmark</div>
                     </div>
-                    <span class="badge ba">Audited Data</span>
+                    <span class="badge ba">mcAFFEINE-only</span>
                 </div>
                 <table>
-                    <thead>
-                        <tr><th>Line Item</th><th>FY23</th><th>FY24</th><th>FY25</th><th>YoY Change</th></tr>
-                    </thead>
+                    <thead><tr><th>Channel</th><th>List Idx</th><th>Platform Take %</th><th>Discount %</th><th>Realised Margin %</th><th>Industry Bench</th><th>Gap</th></tr></thead>
                     <tbody>
-                        <tr><td class="fw">Revenue from Operations</td><td>₹205.3 Cr</td><td>₹197.6 Cr</td><td class="fw pos">₹239.2 Cr</td><td class="pos">↑ 21%</td></tr>
-                        <tr><td class="fw">Cost of Goods Sold</td><td>₹60.2 Cr</td><td>₹62.0 Cr</td><td>₹65.7 Cr</td><td class="neg">↑ 5.9%</td></tr>
-                        <tr><td>→ Gross Margin</td><td>70.7%</td><td>68.6%</td><td class="pos fw">72.5%</td><td class="pos">↑ 3.9 pp</td></tr>
-                        <tr><td class="fw">Advertising &amp; Marketing</td><td>₹120.0 Cr <span style="color:var(--red);font-size:10px">(58%)</span></td><td>₹111.0 Cr <span style="color:var(--red);font-size:10px">(56%)</span></td><td>₹95.8 Cr <span style="color:var(--yellow);font-size:10px">(40%)</span></td><td class="pos">↓ 14%</td></tr>
-                        <tr><td class="fw">Employee Benefits</td><td>₹39.7 Cr</td><td>₹38.5 Cr</td><td class="pos">₹26.6 Cr</td><td class="pos">↓ 31%</td></tr>
-                        <tr><td class="fw">Other Operating Costs</td><td>₹76.7 Cr</td><td>₹75.0 Cr</td><td>₹62.3 Cr</td><td class="pos">↓ 17%</td></tr>
-                        <tr><td class="fw">Total Expenses</td><td>₹296.6 Cr</td><td>₹287.3 Cr</td><td class="pos fw">₹251.7 Cr</td><td class="pos">↓ 13%</td></tr>
-                        <tr><td class="fw">Net Loss</td><td class="neg fw">₹91.6 Cr</td><td class="neg fw">₹85.4 Cr</td><td class="yellow fw" style="color:var(--yellow)">₹17.6 Cr</td><td class="pos">↓ 81%</td></tr>
-                        <tr><td class="fw">Operating Cash Flow</td><td class="neg">−₹69 Cr (est.)</td><td class="neg">−₹69.3 Cr</td><td class="pos fw">+₹5.2 Cr</td><td class="pos">Positive turnaround</td></tr>
-                        <tr><td class="fw">Unit Economics (₹ per ₹1 revenue)</td><td class="neg">₹1.45</td><td class="neg">₹1.50</td><td class="yellow fw" style="color:var(--yellow)">₹1.06</td><td class="pos">↓ 0.44 improvement</td></tr>
+                        <tr><td class="fw">D2C</td><td>100</td><td>0%</td><td>18%</td><td class="pos fw">82%</td><td>78%</td><td class="pos">+4 pp</td></tr>
+                        <tr><td class="fw">Horizontal (Amazon/Flipkart)</td><td>100</td><td>17%</td><td>15%</td><td>68%</td><td>66%</td><td class="pos">+2 pp</td></tr>
+                        <tr><td class="fw">Vertical (Nykaa/Tira)</td><td>100</td><td>25%</td><td>22%</td><td>53%</td><td>58%</td><td class="neg">−5 pp</td></tr>
+                        <tr><td class="fw">Quick Commerce</td><td>100</td><td>28%</td><td>30%</td><td class="neg fw">42%</td><td>48%</td><td class="neg">−6 pp</td></tr>
                     </tbody>
                 </table>
+            </div>
+
+            <!-- S6 — CHANNEL DRILLDOWNS -->
+            <div class="cc" style="margin-bottom:14px">
+                <div class="ch">
+                    <div>
+                        <div class="ct">Channel Drilldown</div>
+                        <div class="cs">Platform-level GMV, take-rate, discount, contract terms · click tabs to switch</div>
+                    </div>
+                </div>
+                <div class="cc-tabs">
+                    <button class="cc-tab active" onclick="plTab(this,'qc')">⚡ Quick Commerce</button>
+                    <button class="cc-tab" onclick="plTab(this,'nyk')">💄 Vertical Beauty (Nykaa)</button>
+                    <button class="cc-tab" onclick="plTab(this,'horz')">🏬 Horizontal (Amazon/Flipkart)</button>
+                </div>
+
+                <!-- QC PANE -->
+                <div class="tab-pane active" id="tp-qc">
+                    <div class="mk-row">
+                        <div class="mk"><div class="mk-l">GMV</div><div class="mk-v" style="color:var(--accent-l)">₹25 Cr</div><div class="mk-c">8% of total · ↑ 84% YoY</div></div>
+                        <div class="mk"><div class="mk-l">Net Revenue</div><div class="mk-v">₹17.5 Cr</div><div class="mk-c">After 30% discount</div></div>
+                        <div class="mk"><div class="mk-l">Avg Take Rate</div><div class="mk-v" style="color:var(--red)">28%</div><div class="mk-c">Highest among channels</div></div>
+                        <div class="mk"><div class="mk-l">Effective Margin</div><div class="mk-v" style="color:var(--red)">42%</div><div class="mk-c">−6 pp vs industry</div></div>
+                    </div>
+                    <div class="cw" style="height:180px"><canvas id="c-dd-qc"></canvas></div>
+                    <div class="alert-a" style="margin-top:12px;margin-bottom:0">
+                        🎯 <strong>Top SKU:</strong> Coffee Body Wash 200ml · ₹2.1 Cr GMV · 14% of QC mix. <strong>Contract:</strong> Blinkit T+30 contractual / T+58 observed (28d slip). Zepto demands 30%+ off promo windows; Instamart take 26%.
+                    </div>
+                </div>
+
+                <!-- NYKAA PANE -->
+                <div class="tab-pane" id="tp-nyk">
+                    <div class="mk-row">
+                        <div class="mk"><div class="mk-l">GMV</div><div class="mk-v" style="color:var(--accent-l)">₹47 Cr</div><div class="mk-c">15% of total · ↑ 19% YoY</div></div>
+                        <div class="mk"><div class="mk-l">Net Revenue</div><div class="mk-v">₹36.7 Cr</div><div class="mk-c">After 22% discount</div></div>
+                        <div class="mk"><div class="mk-l">Avg Take Rate</div><div class="mk-v" style="color:var(--yellow)">25%</div><div class="mk-c">Plus marketing services</div></div>
+                        <div class="mk"><div class="mk-l">Effective Margin</div><div class="mk-v" style="color:var(--yellow)">53%</div><div class="mk-c">−5 pp vs industry</div></div>
+                    </div>
+                    <div class="cw" style="height:180px"><canvas id="c-dd-nyk"></canvas></div>
+                    <div class="alert-a" style="margin-top:12px;margin-bottom:0">
+                        🎯 <strong>Top SKU:</strong> Caffeine Eye Cream 30ml · ₹3.4 Cr GMV · 18% of vertical mix. <strong>Contract:</strong> Nykaa T+45 contractual / T+72 observed. Marketing services fees absorb 6 pp of margin on top of 25% take. Tira (Reliance) emerging — currently 8% of vertical GMV at 22% take.
+                    </div>
+                </div>
+
+                <!-- HORZ PANE -->
+                <div class="tab-pane" id="tp-horz">
+                    <div class="mk-row">
+                        <div class="mk"><div class="mk-l">GMV</div><div class="mk-v" style="color:var(--accent-l)">₹54 Cr</div><div class="mk-c">17% of total · ↑ 14% YoY</div></div>
+                        <div class="mk"><div class="mk-l">Net Revenue</div><div class="mk-v">₹45.9 Cr</div><div class="mk-c">After 15% discount</div></div>
+                        <div class="mk"><div class="mk-l">Avg Take Rate</div><div class="mk-v" style="color:var(--blue)">17%</div><div class="mk-c">Plus ad fees (~8% of GMV)</div></div>
+                        <div class="mk"><div class="mk-l">Effective Margin</div><div class="mk-v" style="color:var(--green)">68%</div><div class="mk-c">+2 pp vs industry</div></div>
+                    </div>
+                    <div class="cw" style="height:180px"><canvas id="c-dd-horz"></canvas></div>
+                    <div class="alert-a" style="margin-top:12px;margin-bottom:0">
+                        🎯 <strong>Top SKU:</strong> Coffee Body Scrub 200g · ₹6.8 Cr GMV (Amazon) · #1 in category. <strong>Contract:</strong> Amazon T+15 (consistent) · Flipkart T+30 contractual / T+44 observed. Sponsored-ad spend absorbs additional 8% — true take effectively 25%.
+                    </div>
+                </div>
+            </div>
+
+            <!-- S7 — NET REVENUE BY CHANNEL -->
+            <div class="cc" style="margin-bottom:14px">
+                <div class="ct">Net Revenue by Channel — FY23 to FY25</div>
+                <div class="cs">Identity: GMV − Discounts = Net Revenue · Σ channels = ₹255 Cr (FY25)</div>
+                <div class="cw"><canvas id="c-netrev" height="210"></canvas></div>
+            </div>
+
+            <!-- S8 — ADSPEND LINKAGE -->
+            <div class="tc">
+                <div class="cc">
+                    <div class="ct">Marketing Efficiency Ratio (MER) by Channel</div>
+                    <div class="cs">Net Sales ÷ Adspend · higher is better · industry bench ~2.0</div>
+                    <div class="cw"><canvas id="c-mer" height="200"></canvas></div>
+                </div>
+                <div class="cc">
+                    <div class="ct">Customer Acquisition Cost (CAC)</div>
+                    <div class="cs">₹ per new customer · paid channels only</div>
+                    <div class="cw"><canvas id="c-cac" height="200"></canvas></div>
+                </div>
+            </div>
+            <div class="alert-a">
+                📊 <strong>Adspend linkage:</strong> Horizontal MER 1.40 — paid-led acquisition on Amazon/Flipkart is structurally diluting CM2 because of 8% sponsored-ad layer on top of 17% take. D2C MER 3.07 is the best lever; QC MER 2.85 looks acceptable but pairs with 30% discount and 28% take — true unit economics worse than the MER suggests.
+            </div>
+
+            <!-- S9 — R&C -->
+            <div class="cc" style="margin-bottom:14px">
+                <div class="ct">Returns &amp; Cancellations — Rate by Channel vs Benchmark</div>
+                <div class="cs">Actual % vs industry benchmark · QC structurally lowest (instant delivery); Horizontal highest (impulse buying)</div>
+                <div class="cw"><canvas id="c-rc" height="210"></canvas></div>
+            </div>
+            <div class="tbc">
+                <div class="ch"><div class="ct">R&amp;C Leakage Detail — FY25</div><span class="badge by">Optional layer · not the biggest lever</span></div>
+                <table>
+                    <thead><tr><th>Channel</th><th>Returns ₹Cr</th><th>Cancellations ₹Cr</th><th>Total Leakage ₹Cr</th><th>% of Net Rev</th><th>Benchmark</th><th>vs Bench</th></tr></thead>
+                    <tbody>
+                        <tr><td class="fw">D2C</td><td>₹5.5</td><td>₹2.0</td><td class="fw">₹7.5</td><td>4.8%</td><td>5.0%</td><td class="pos">↓ −0.2 pp</td></tr>
+                        <tr><td class="fw">Quick Commerce</td><td>₹0.3</td><td>₹0.1</td><td class="fw">₹0.4</td><td>2.3%</td><td>2.0%</td><td class="neg">↑ +0.3 pp</td></tr>
+                        <tr><td class="fw">Vertical (Nykaa/Tira)</td><td>₹1.2</td><td>₹0.3</td><td class="fw">₹1.5</td><td>4.1%</td><td>4.0%</td><td class="neg">↑ +0.1 pp</td></tr>
+                        <tr><td class="fw">Horizontal (Amazon/Flipkart)</td><td>₹5.6</td><td>₹1.0</td><td class="fw">₹6.6</td><td class="neg">14.4%</td><td>8.0%</td><td class="neg fw">↑ +6.4 pp</td></tr>
+                        <tr class="self-row"><td class="fw">Total</td><td class="fw">₹12.6</td><td class="fw">₹3.4</td><td class="fw" style="color:var(--accent-l)">₹16.0</td><td class="fw">6.3%</td><td>—</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- DIVIDER: COGS LAYER -->
+            <div class="div-label"><div class="dl-line"></div><div class="dl-t">COGS Layer · Manufacturers · Raw Materials</div><div class="dl-line"></div></div>
+
+            <!-- S10 — COGS BREAKDOWN -->
+            <div class="tc">
+                <div class="cc">
+                    <div class="ct">COGS Composition — FY23 to FY25</div>
+                    <div class="cs">RM + PM + Conversion + Labour · stacked ₹ Cr</div>
+                    <div class="cw"><canvas id="c-cogs-split" height="200"></canvas></div>
+                </div>
+                <div class="cc">
+                    <div class="ct">FY25 COGS Mix (₹66 Cr)</div>
+                    <div class="cs">RM + PM = 67% — single biggest negotiation lever</div>
+                    <div class="cw"><canvas id="c-cogs-mix" height="200"></canvas></div>
+                </div>
+            </div>
+            <div class="alert-a">
+                🔬 <strong>RM + PM dominate at 67% of COGS:</strong> Raw materials (₹26 Cr) + packaging (₹18 Cr) = ₹44 Cr. Even a 5% renegotiation = ₹2.2 Cr direct CM1 expansion. Below: top-10 RM/PM lines and 20 contract manufacturers with ROC benchmarking to identify negotiation room.
+            </div>
+
+            <!-- S11 — RM & PM OVERLAY -->
+            <div class="tbc">
+                <div class="ch">
+                    <div>
+                        <div class="ct">Raw Material &amp; Packaging Overlay — Top 10 by Spend</div>
+                        <div class="cs">Vendor price vs global spot · validates / challenges supplier "war / manpower" claims</div>
+                    </div>
+                    <span class="badge ba">Illustrative</span>
+                </div>
+                <table>
+                    <thead><tr><th>Material</th><th>Type</th><th>Spend ₹Cr</th><th>Vendor Price</th><th>Global Spot</th><th>Delta</th><th>Vendor Claim</th><th>Verdict</th></tr></thead>
+                    <tbody>
+                        <tr><td class="fw">Caffeine extract</td><td><span class="badge bb">RM</span></td><td>₹8.2</td><td>₹1,850/kg</td><td>₹1,600/kg</td><td class="neg fw">+15.6%</td><td>EU sourcing premium</td><td><span class="badge br">Inflated</span></td></tr>
+                        <tr><td class="fw">Dispenser pumps</td><td><span class="badge bp">PM</span></td><td>₹4.3</td><td>₹4.50/unit</td><td>₹3.80/unit</td><td class="neg fw">+18.4%</td><td>Spring steel cost</td><td><span class="badge br">Inflated</span></td></tr>
+                        <tr><td class="fw">SLES surfactant</td><td><span class="badge bb">RM</span></td><td>₹4.1</td><td>₹110/kg</td><td>₹98/kg</td><td class="neg">+12.2%</td><td>Supplier manpower</td><td><span class="badge br">Inflated</span></td></tr>
+                        <tr><td class="fw">Shrink film</td><td><span class="badge bp">PM</span></td><td>₹0.8</td><td>₹240/kg</td><td>₹210/kg</td><td class="neg">+14.3%</td><td>Diesel cost</td><td><span class="badge br">Inflated</span></td></tr>
+                        <tr><td class="fw">PET bottles (250ml)</td><td><span class="badge bp">PM</span></td><td>₹5.6</td><td>₹7.20/unit</td><td>₹6.40/unit</td><td class="neg">+12.5%</td><td>Resin volatility</td><td><span class="badge by">Renegotiate</span></td></tr>
+                        <tr><td class="fw">Labels (printed)</td><td><span class="badge bp">PM</span></td><td>₹1.4</td><td>₹0.90/unit</td><td>₹0.80/unit</td><td class="neg">+12.5%</td><td>Adhesive imports</td><td><span class="badge by">Renegotiate</span></td></tr>
+                        <tr><td class="fw">Glycerin (USP)</td><td><span class="badge bb">RM</span></td><td>₹3.5</td><td>₹85/kg</td><td>₹78/kg</td><td class="neg">+9.0%</td><td>Logistics surcharge</td><td><span class="badge by">Renegotiate</span></td></tr>
+                        <tr><td class="fw">Closures / caps</td><td><span class="badge bp">PM</span></td><td>₹2.1</td><td>₹1.20/unit</td><td>₹1.10/unit</td><td class="neg">+9.1%</td><td>Mold maintenance</td><td><span class="badge by">Renegotiate</span></td></tr>
+                        <tr><td class="fw">Cartons</td><td><span class="badge bp">PM</span></td><td>₹3.2</td><td>₹14.0/unit</td><td>₹13.5/unit</td><td class="neu">+3.7%</td><td>Paper pulp</td><td><span class="badge bg">Valid</span></td></tr>
+                        <tr><td class="fw">Fragrance compound</td><td><span class="badge bb">RM</span></td><td>₹2.8</td><td>₹2,400/kg</td><td>₹2,350/kg</td><td class="neu">+2.1%</td><td>Custom blend</td><td><span class="badge bg">Valid</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- S12 — MANUFACTURER BENCHMARKING -->
+            <div class="tbc">
+                <div class="ch">
+                    <div>
+                        <div class="ct">Manufacturer Benchmarking — 20 Suppliers Sorted by ROC</div>
+                        <div class="cs">Real Indian contract manufacturers · illustrative financials · "Negotiation Room: High" auto-flagged when ROC &gt; 30%</div>
+                    </div>
+                    <span class="badge ba">Illustrative financials</span>
+                </div>
+                <div class="scroll-wrap">
+                    <table>
+                        <thead><tr><th>Manufacturer</th><th>Category Supplied</th><th>mcA Spend ₹Cr</th><th>Reported Rev ₹Cr</th><th>Working Capital ₹Cr</th><th>ROC %</th><th>Negotiation Room</th></tr></thead>
+                        <tbody id="mfr-tbody">
+                            <!-- populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- S13 — CM1 CALLOUT STRIP -->
+            <div class="mg">
+                <div class="mc">
+                    <div class="mc-l">CM1 (FY25)</div>
+                    <div class="mc-v" style="color:var(--green)">₹173 Cr</div>
+                    <div class="mc-c pos">Net Sales − COGS</div>
+                </div>
+                <div class="mc">
+                    <div class="mc-l">CM1 % of Net Sales</div>
+                    <div class="mc-v" style="color:var(--green)">72.5%</div>
+                    <div class="mc-c pos">↑ 3.9 pp vs FY24 · matches audited GM</div>
+                </div>
+                <div class="mc">
+                    <div class="mc-l">RM + PM as % of COGS</div>
+                    <div class="mc-v" style="color:var(--yellow)">67%</div>
+                    <div class="mc-c neu">₹44 Cr — primary negotiation lever</div>
+                </div>
+                <div class="mc">
+                    <div class="mc-l">High-ROC Suppliers</div>
+                    <div class="mc-v" style="color:var(--accent-l)">5 of 20</div>
+                    <div class="mc-c neu">ROC &gt; 30% — negotiation candidates</div>
+                </div>
+            </div>
+
+            <!-- DIVIDER: FULFILMENT LAYER -->
+            <div class="div-label"><div class="dl-line"></div><div class="dl-t">Fulfilment Layer · Last-Mile · Warehousing</div><div class="dl-line"></div></div>
+
+            <!-- S14 — FULFILMENT BY CHANNEL -->
+            <div class="tc">
+                <div class="cc">
+                    <div class="ct">Fulfilment Cost % of NMV by Channel</div>
+                    <div class="cs">Warehouse vs Last-mile · QC structurally lowest (dark-store proximity)</div>
+                    <div class="cw"><canvas id="c-fulfil-pct" height="200"></canvas></div>
+                </div>
+                <div class="cc">
+                    <div class="ct">Absolute Fulfilment Spend by Channel</div>
+                    <div class="cs">₹ Cr · D2C dominates absolute fulfilment burn</div>
+                    <div class="cw"><canvas id="c-fulfil-abs" height="200"></canvas></div>
+                </div>
+            </div>
+
+            <!-- S15 — LAST-MILE PARTNERS -->
+            <div class="tbc">
+                <div class="ch">
+                    <div>
+                        <div class="ct">Last-Mile Partner Panel — Contract Reality Check</div>
+                        <div class="cs">Public results + contracted vs observed credit days + fuel-hike pass-through credibility</div>
+                    </div>
+                    <span class="badge ba">5 carriers · 100% of mcA last-mile volume</span>
+                </div>
+                <table>
+                    <thead><tr><th>Carrier</th><th>Public Snapshot</th><th>Contract Days</th><th>Observed Days</th><th>Slip</th><th>Fuel Pass-Through</th><th>Credibility</th><th>mcA Volume Share</th></tr></thead>
+                    <tbody id="lm-tbody">
+                        <!-- populated by JS -->
+                    </tbody>
+                </table>
+                <div class="insight" style="margin-top:14px;margin-bottom:0">
+                    💡 <strong>Shadowfax + Shiprocket = high-credibility anchors</strong> with &lt;10-day credit slip. Ecom Express's 28-day slip + 15% fuel pass-through warrants either volume reduction or contract renegotiation. Delhivery as listed entity has audited margin pressure data — leverage that in the next quarterly review.
+                </div>
+            </div>
+
+            <!-- S16 — CM2 SUMMARY + ARITHMETIC -->
+            <div class="tbc">
+                <div class="ch">
+                    <div>
+                        <div class="ct">P&amp;L Waterfall Arithmetic — FY25 Reconciliation</div>
+                        <div class="cs">Step-by-step from GMV to CM2 · every line ties to S2 chart + S1 KPI tiles</div>
+                    </div>
+                    <span class="badge bg">Reconciles</span>
+                </div>
+                <table>
+                    <thead><tr><th>Step</th><th>₹ Cr</th><th>% of GMV</th><th>% of Net Sales</th><th>Notes</th></tr></thead>
+                    <tbody>
+                        <tr><td class="fw">GMV</td><td class="fw" style="color:var(--accent-l)">₹315.0</td><td>100.0%</td><td>131.8%</td><td>D2C ₹189 · Horz ₹54 · Nyk ₹47 · QC ₹25</td></tr>
+                        <tr><td>(−) Discounts</td><td class="neg">−₹60.0</td><td>−19.0%</td><td>−25.1%</td><td>Channel-weighted average 19%</td></tr>
+                        <tr><td class="fw">= Net Revenue</td><td class="fw" style="color:var(--teal)">₹255.0</td><td>81.0%</td><td>106.7%</td><td>Post-discount</td></tr>
+                        <tr><td>(−) Returns &amp; Cancellations</td><td class="neg">−₹16.0</td><td>−5.1%</td><td>−6.7%</td><td>Horizontal drives 41% of leakage</td></tr>
+                        <tr><td class="fw">= Net Sales</td><td class="fw" style="color:var(--accent-l)">₹239.0</td><td>75.9%</td><td>100.0%</td><td>↔ Audited FY25 Revenue from Operations</td></tr>
+                        <tr><td>(−) COGS</td><td class="neg">−₹66.0</td><td>−21.0%</td><td>−27.6%</td><td>RM 26 · PM 18 · Conv 14 · Labour 8</td></tr>
+                        <tr><td class="fw">= CM1</td><td class="fw" style="color:var(--green)">₹173.0</td><td>54.9%</td><td>72.4%</td><td>↔ Audited Gross Margin 72.5%</td></tr>
+                        <tr><td>(−) Fulfilment</td><td class="neg">−₹31.0</td><td>−9.8%</td><td>−13.0%</td><td>Last-mile + warehouse</td></tr>
+                        <tr class="self-row"><td class="fw">= CM2</td><td class="fw" style="color:var(--accent-l)">₹142.0</td><td class="fw">45.1%</td><td class="fw">59.4%</td><td class="fw">Final landing — top-of-the-house margin</td></tr>
+                    </tbody>
+                </table>
+                <div class="alert-b" id="recon-banner" style="margin-top:14px;margin-bottom:0">
+                    🔒 <strong>Reconciliation:</strong> <span id="recon-status">checking…</span>
+                </div>
             </div>
 
         </div>
@@ -864,6 +1187,8 @@ Chart.defaults.color = '#707090';
 Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
 Chart.defaults.font.family = 'Inter';
 Chart.defaults.font.size = 11;
+Chart.register(ChartDataLabels);
+Chart.defaults.plugins.datalabels = { display:false }; // off by default; opt-in per chart
 
 const A='#c8944a', AL='#e8b06e';
 const G='#4ade80', R='#f87171', B='#60a5fa';
@@ -872,66 +1197,465 @@ const GR={color:'rgba(255,255,255,0.04)',drawBorder:false};
 const NG={display:false};
 const crore = v => '₹'+v+'Cr';
 
-/* ════ MODULE 1 ════ */
+/* ── P&L WATERFALL DATA — single source of truth ── */
+const plData = {
+    fy: 'FY25',
+    totals: { gmv:315, discounts:60, netRev:255, returnsCancel:16,
+              netSales:239, cogs:66, cm1:173, fulfilment:31, cm2:142 },
+    channels: [
+        { key:'d2c',  name:'D2C',                          share:0.60,
+          gmv:{fy23:120,fy24:148,fy25:189},
+          discountPct:{fy24:0.20,fy25:0.18}, netRev:155,
+          returnsValue:5.5, cancelValue:2.0,
+          adspend:48, mer:3.07, cac:480,
+          fulfilWhPct:0.05, fulfilLmPct:0.09, fulfilAbs:21 },
+        { key:'horz', name:'Horizontal (Amazon/Flipkart)', share:0.17,
+          gmv:{fy23:42,fy24:47,fy25:54},
+          discountPct:{fy24:0.13,fy25:0.15}, netRev:45.9,
+          returnsValue:5.6, cancelValue:1.0,
+          adspend:28, mer:1.40, cac:720,
+          fulfilWhPct:0.04, fulfilLmPct:0.10, fulfilAbs:5.5 },
+        { key:'nyk',  name:'Vertical (Nykaa/Tira)',        share:0.15,
+          gmv:{fy23:33,fy24:39,fy25:47},
+          discountPct:{fy24:0.24,fy25:0.22}, netRev:36.7,
+          returnsValue:1.2, cancelValue:0.3,
+          adspend:14, mer:2.51, cac:560,
+          fulfilWhPct:0.04, fulfilLmPct:0.07, fulfilAbs:3.5 },
+        { key:'qc',   name:'Quick Commerce',               share:0.08,
+          gmv:{fy23:6,fy24:14,fy25:25},
+          discountPct:{fy24:0.32,fy25:0.30}, netRev:17.5,
+          returnsValue:0.3, cancelValue:0.1,
+          adspend:6, mer:2.85, cac:380,
+          fulfilWhPct:0.03, fulfilLmPct:0.04, fulfilAbs:1.0 }
+    ],
+    cogs: {
+        fy23:{rm:23,pm:17,conversion:13,labour:7.2},
+        fy24:{rm:24,pm:17.5,conversion:13.5,labour:7},
+        fy25:{rm:26,pm:18,conversion:14,labour:8}
+    },
+    benchmarks: {
+        returnsPct:   { d2c:0.05, horz:0.08, nyk:0.04, qc:0.02 },
+        discountPct:  { d2c:0.18, horz:0.13, nyk:0.20, qc:0.25 }
+    },
+    discountTrend: { // 8 quarters
+        labels:['Q1F24','Q2F24','Q3F24','Q4F24','Q1F25','Q2F25','Q3F25','Q4F25'],
+        d2c: [19,20,20,21,19,18,18,17],
+        horz:[12,13,14,14,15,15,16,16],
+        nyk: [25,24,24,23,23,22,21,21],
+        qc:  [34,33,32,32,31,30,30,29]
+    },
+    manufacturers: [
+        // Real Indian CMs · illustrative ₹Cr figures · sorted ROC desc
+        { name:'S H Kelkar & Co',          cat:'Fragrance compounds',         spend:3.5, rev:1850, wc:280, roc:38, notes:'Premium aroma supplier; high ROC = margin headroom' },
+        { name:'Galaxy Surfactants',       cat:'Surfactants / SLES blends',   spend:5.2, rev:4200, wc:850, roc:36, notes:'Listed; dominant pricing power' },
+        { name:'Fine Organics',            cat:'Emollients / additives',      spend:2.1, rev:2150, wc:380, roc:35, notes:'Specialty additives; renegotiate slabs' },
+        { name:'Vinati Organics',          cat:'Specialty actives',           spend:1.8, rev:1900, wc:320, roc:35, notes:'Listed; strong margin profile' },
+        { name:'Tatva Chintan',            cat:'Specialty chemistries',       spend:0.9, rev:380,  wc:95,  roc:33, notes:'Boutique supplier; small but profitable' },
+        { name:'Privi Speciality Chemicals',cat:'Aroma chemicals',            spend:1.5, rev:1450, wc:290, roc:30, notes:'Threshold for negotiation flag' },
+        { name:'Anupam Rasayan',           cat:'Performance chemistries',     spend:1.2, rev:1280, wc:340, roc:28, notes:'Contract-manufactured intermediates' },
+        { name:'Ami Organics',             cat:'Specialty intermediates',     spend:0.8, rev:710,  wc:220, roc:26, notes:'Niche supplier' },
+        { name:'AGI Greenpac',             cat:'Glass bottles (premium SKUs)',spend:1.4, rev:2100, wc:540, roc:24, notes:'Glass — limited alternates' },
+        { name:'Manjushree Technopack',    cat:'PET bottles (250–500ml)',     spend:5.6, rev:2080, wc:580, roc:23, notes:'Volume PM partner' },
+        { name:'EPL Limited',              cat:'Tubes (laminated/PE)',        spend:3.8, rev:4100, wc:1200,roc:22, notes:'Global tube leader' },
+        { name:'Hindustan Foods Ltd',      cat:'Contract manufacturing — bulk',spend:12.0,rev:3900,wc:980, roc:22, notes:'Largest CM partner; volume-led' },
+        { name:'Goodluck Industries',      cat:'Caps and closures',           spend:2.1, rev:520,  wc:180, roc:20, notes:'Cap supplier · price taker on PP resin' },
+        { name:'Mold-Tek Packaging',       cat:'Rigid plastic packaging',     spend:1.7, rev:840,  wc:310, roc:19, notes:'Premium rigid line' },
+        { name:'EPL Sigma Ltd',            cat:'Pumps / dispensers',          spend:4.3, rev:780,  wc:290, roc:18, notes:'Dispenser pumps — single-source risk' },
+        { name:'Time Technoplast',         cat:'PET preforms',                spend:1.2, rev:4900, wc:1500,roc:16, notes:'Diversified plastics player' },
+        { name:'UFlex',                    cat:'Flexible packaging / labels', spend:2.2, rev:14000,wc:4200,roc:14, notes:'Scale player; low ROC' },
+        { name:'Bilcare Ltd',              cat:'Pharma-grade packaging',      spend:1.7, rev:1100, wc:450, roc:12, notes:'Diversified packaging' },
+        { name:'Borosil Glass Works',      cat:'Glass containers',            spend:0.6, rev:950,  wc:380, roc:11, notes:'Premium-only volumes' },
+        { name:'Vivimed Labs',             cat:'Personal-care actives',       spend:0.4, rev:540,  wc:220, roc:9,  notes:'Long tail; low priority' }
+    ],
+    lastMile: [
+        { name:'Delhivery',     pub:'Listed · FY25 Rev ₹8.9k Cr · margin pressure',           contracted:45, observed:62, fuelPt:30, volSharePct:32 },
+        { name:'Shadowfax',     pub:'Private · FY24 Rev ₹2.1k Cr · SoftBank-backed',          contracted:30, observed:38, fuelPt:25, volSharePct:24 },
+        { name:'Xpressbees',    pub:'Private · FY24 Rev ₹2.4k Cr · profitable',               contracted:30, observed:41, fuelPt:35, volSharePct:18 },
+        { name:'Ecom Express',  pub:'Private · FY24 Rev ₹2.7k Cr · loss-making',              contracted:30, observed:58, fuelPt:15, volSharePct:14 },
+        { name:'Shiprocket',    pub:'Aggregator · FY24 Rev ₹1.3k Cr · IPO filed',             contracted:7,  observed:12, fuelPt:0,  volSharePct:12 }
+    ]
+};
 
-// Revenue + Loss (combined bar+line)
-new Chart('c-rev-loss',{type:'bar',
+/* ── helpers ── */
+const plSum = (field, sub) => plData.channels.reduce((s,c)=>s+(sub?c[field][sub]:c[field]),0);
+const plPct = (n,d) => d===0?0:n/d;
+const plCredibility = (c, o) => { const d=o-c; return d<=10?'high':d<=25?'medium':'low'; };
+const plNegRoom = roc => roc>30?'high':roc>20?'medium':'low';
+const plBadge = lvl => ({high:'by',medium:'bb',low:'bg'}[lvl]);
+const plCredBadge = lvl => ({high:'bg',medium:'by',low:'br'}[lvl]);
+const plCredLabel = lvl => ({high:'High',medium:'Medium',low:'Low'}[lvl]);
+
+/* ── consistency checks (devtools console.assert) ── */
+(function(){
+    const t = plData.totals;
+    const cogsSum = ['rm','pm','conversion','labour'].reduce((s,k)=>s+plData.cogs.fy25[k],0);
+    const checks = [
+        ['Σ channel.gmv.fy25 == totals.gmv',          Math.abs(plSum('gmv','fy25')-t.gmv)<=0.5],
+        ['Σ channel.netRev   == totals.netRev',       Math.abs(plSum('netRev')-t.netRev)<=0.5],
+        ['Σ channel.fulfilAbs== totals.fulfilment',   Math.abs(plSum('fulfilAbs')-t.fulfilment)<=0.5],
+        ['gmv - discounts == netRev',                 Math.abs(t.gmv-t.discounts-t.netRev)<=0.5],
+        ['netRev - r&c    == netSales',               Math.abs(t.netRev-t.returnsCancel-t.netSales)<=0.5],
+        ['netSales - cogs == cm1',                    Math.abs(t.netSales-t.cogs-t.cm1)<=0.5],
+        ['cm1 - fulfilment== cm2',                    Math.abs(t.cm1-t.fulfilment-t.cm2)<=0.5],
+        ['Σ cogs sub-lines== totals.cogs',            Math.abs(cogsSum-t.cogs)<=0.5],
+        ['netSales matches audited ₹239 Cr',          t.netSales===239]
+    ];
+    const failed = checks.filter(c=>!c[1]);
+    checks.forEach(c => console.assert(c[1], 'P&L reconciliation:', c[0]));
+    const banner = document.getElementById('recon-status');
+    if (banner) banner.textContent = failed.length===0
+        ? 'All 9 reconciliations pass · channel sums tie · audited Net Sales ₹239 Cr tie'
+        : `${failed.length} reconciliation failure(s): ${failed.map(f=>f[0]).join(' · ')}`;
+})();
+
+/* ════ MODULE 1 — P&L WATERFALL ════ */
+
+/* ── TAB SWITCHER (S6) ── */
+function plTab(btn, key){
+    document.querySelectorAll('.cc-tab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tp-'+key).classList.add('active');
+}
+
+/* ── S2: MASTER WATERFALL ── */
+const wfSteps = [
+    {label:'GMV',         kind:'total',    value:plData.totals.gmv},
+    {label:'Discounts',   kind:'sub',      value:plData.totals.discounts},
+    {label:'Net Revenue', kind:'subtotal', value:plData.totals.netRev},
+    {label:'R&C',         kind:'sub',      value:plData.totals.returnsCancel},
+    {label:'Net Sales',   kind:'subtotal', value:plData.totals.netSales},
+    {label:'COGS',        kind:'sub',      value:plData.totals.cogs},
+    {label:'CM1',         kind:'subtotal', value:plData.totals.cm1},
+    {label:'Fulfilment',  kind:'sub',      value:plData.totals.fulfilment},
+    {label:'CM2',         kind:'subtotal', value:plData.totals.cm2}
+];
+const wfFloor=[], wfBar=[], wfColor=[];
+let wfRun = 0;
+wfSteps.forEach((s,i)=>{
+    if (s.kind==='total'){ wfFloor.push(0); wfBar.push(s.value); wfRun=s.value; wfColor.push(A); }
+    else if (s.kind==='subtotal'){ wfFloor.push(0); wfBar.push(s.value); wfRun=s.value; wfColor.push(T); }
+    else { wfFloor.push(wfRun - s.value); wfBar.push(s.value); wfRun -= s.value; wfColor.push(R); }
+});
+
+// connector lines plugin
+const wfConnector = {
+    id:'wfConnector',
+    afterDatasetsDraw(chart){
+        const meta = chart.getDatasetMeta(1);
+        if (!meta || !meta.data || meta.data.length<2) return;
+        const ctx = chart.ctx;
+        ctx.save();
+        ctx.strokeStyle='rgba(160,160,192,.35)';
+        ctx.setLineDash([3,3]);
+        ctx.lineWidth=1;
+        for (let i=0;i<meta.data.length-1;i++){
+            const a = meta.data[i], b = meta.data[i+1];
+            if (!a||!b) continue;
+            const top = wfSteps[i].kind==='sub' ? a.y : a.y; // top of bar i
+            const right = a.x + a.width/2;
+            const left  = b.x - b.width/2;
+            ctx.beginPath();
+            ctx.moveTo(right, top);
+            ctx.lineTo(left,  top);
+            ctx.stroke();
+        }
+        ctx.restore();
+    }
+};
+
+new Chart('c-wf',{type:'bar',
     data:{
-        labels:['FY21','FY22','FY23','FY24','FY25','FY26 (proj.)'],
+        labels:wfSteps.map(s=>s.label),
         datasets:[
-            {label:'Revenue (₹Cr)', data:[80,160,205,197,239,275], backgroundColor:'rgba(200,148,74,0.55)', borderRadius:4, yAxisID:'y'},
-            {label:'Net Loss (₹Cr)', data:[40,65,91.6,85.4,17.6,8], type:'line', borderColor:R, backgroundColor:'rgba(248,113,113,0.1)', fill:true, tension:.4, borderWidth:2, pointRadius:4, yAxisID:'y2'},
+            {label:'floor',data:wfFloor,backgroundColor:'transparent',stack:'wf',borderWidth:0,datalabels:{display:false}},
+            {label:'value',data:wfBar,backgroundColor:wfColor,stack:'wf',borderRadius:5,borderSkipped:false}
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'}},
-        scales:{
-            y:{position:'left',grid:GR,ticks:{callback:crore}},
-            y2:{position:'right',grid:{display:false},ticks:{callback:crore},title:{display:true,text:'Net Loss ₹Cr',font:{size:10},color:'#f87171'}}
-        }
+        plugins:{
+            legend:{display:false},
+            tooltip:{callbacks:{label:ctx=>{
+                if (ctx.datasetIndex===0) return null;
+                const s = wfSteps[ctx.dataIndex];
+                return (s.kind==='sub'?'− ':'')+'₹'+s.value+' Cr';
+            }}},
+            datalabels:{
+                display:(ctx)=>ctx.datasetIndex===1,
+                anchor:(ctx)=>{ const k=wfSteps[ctx.dataIndex].kind; return k==='sub'?'center':'end'; },
+                align: (ctx)=>{ const k=wfSteps[ctx.dataIndex].kind; return k==='sub'?'center':'top'; },
+                color: (ctx)=>{ const k=wfSteps[ctx.dataIndex].kind; return k==='sub'?'#fff':(k==='total'?AL:T); },
+                font:{weight:'700',size:11},
+                formatter:(v,ctx)=>{ const s=wfSteps[ctx.dataIndex]; return (s.kind==='sub'?'−':'')+'₹'+s.value; }
+            }
+        },
+        scales:{x:{stacked:true,grid:NG,ticks:{font:{weight:'600',size:11}}},y:{stacked:true,grid:GR,ticks:{callback:crore},title:{display:true,text:'₹ Crore',font:{size:10},color:'#606080'}}}
+    },
+    plugins:[wfConnector]
+});
+
+/* ── S3: GMV BY CHANNEL ── */
+const chFy=['fy23','fy24','fy25'], chLabels=['FY23','FY24','FY25'];
+new Chart('c-gmv-trend',{type:'bar',
+    data:{
+        labels:chLabels,
+        datasets: plData.channels.map((c,i)=>({
+            label:c.name,
+            data:chFy.map(f=>c.gmv[f]),
+            backgroundColor:[A,B,P,T][i],
+            borderRadius:4
+        }))
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top',labels:{boxWidth:10,padding:8,font:{size:10.5}}}},
+        scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:crore}}}
+    }
+});
+new Chart('c-gmv-mix',{type:'doughnut',
+    data:{
+        labels:plData.channels.map(c=>c.name),
+        datasets:[{data:plData.channels.map(c=>c.gmv.fy25),backgroundColor:[A,B,P,T],borderWidth:0}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{
+            legend:{position:'bottom',labels:{boxWidth:10,padding:7,font:{size:10}}},
+            tooltip:{callbacks:{label:ctx=>ctx.label+': ₹'+ctx.raw+' Cr ('+Math.round(ctx.raw/plData.totals.gmv*100)+'%)'}}
+        },
+        cutout:'62%'
     }
 });
 
-// Channel Mix
-new Chart('c-chanmix',{type:'doughnut',
+/* ── S4: DISCOUNTS ── */
+new Chart('c-disc-rate',{type:'bar',
     data:{
-        labels:['Amazon','Nykaa','D2C Site','Flipkart','Quick Commerce','Offline GT'],
-        datasets:[{data:[30,25,20,12,8,5],backgroundColor:[B,P,A,G,T,Y],borderWidth:0}]
-    },
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:9}}},cutout:'65%'}
-});
-
-// Cost Structure 3yr stacked bar
-new Chart('c-coststr',{type:'bar',
-    data:{
-        labels:['FY23','FY24','FY25'],
+        labels:plData.channels.map(c=>c.name.replace(' (Amazon/Flipkart)','').replace(' (Nykaa/Tira)','')),
         datasets:[
-            {label:'COGS',data:[60.2,62,65.7],backgroundColor:'rgba(96,165,250,0.6)',borderRadius:4},
-            {label:'Marketing',data:[120,111,95.8],backgroundColor:'rgba(248,113,113,0.55)',borderRadius:4},
-            {label:'Employee',data:[39.7,38.5,26.6],backgroundColor:'rgba(167,139,250,0.55)',borderRadius:4},
-            {label:'Other Ops',data:[76.7,75,62.3],backgroundColor:'rgba(251,191,36,0.4)',borderRadius:4},
+            {label:'FY24 %',data:plData.channels.map(c=>+(c.discountPct.fy24*100).toFixed(1)),backgroundColor:'rgba(96,165,250,0.55)',borderRadius:4},
+            {label:'FY25 %',data:plData.channels.map(c=>+(c.discountPct.fy25*100).toFixed(1)),backgroundColor:'rgba(248,113,113,0.65)',borderRadius:4}
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
         plugins:{legend:{position:'top'}},
+        scales:{x:{grid:NG},y:{grid:GR,ticks:{callback:v=>v+'%'},min:0,max:35}}
+    }
+});
+new Chart('c-disc-trend',{type:'line',
+    data:{
+        labels:plData.discountTrend.labels,
+        datasets:[
+            {label:'D2C',                 data:plData.discountTrend.d2c, borderColor:A, backgroundColor:'rgba(200,148,74,0.08)', tension:.3, borderWidth:2, pointRadius:3},
+            {label:'Horizontal',          data:plData.discountTrend.horz,borderColor:B, backgroundColor:'rgba(96,165,250,0.08)', tension:.3, borderWidth:2, pointRadius:3},
+            {label:'Vertical',            data:plData.discountTrend.nyk, borderColor:P, backgroundColor:'rgba(167,139,250,0.08)',tension:.3, borderWidth:2, pointRadius:3},
+            {label:'Quick Commerce',      data:plData.discountTrend.qc,  borderColor:T, backgroundColor:'rgba(45,212,191,0.08)',  tension:.3, borderWidth:2, pointRadius:3}
+        ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top',labels:{boxWidth:10,padding:8}}},
+        scales:{x:{grid:NG},y:{grid:GR,ticks:{callback:v=>v+'%'}}}
+    }
+});
+
+/* ── S6: DRILLDOWN CHARTS ── */
+new Chart('c-dd-qc',{type:'bar',
+    data:{
+        labels:['Blinkit','Zepto','Instamart'],
+        datasets:[{label:'GMV ₹Cr',data:[11,9,5],backgroundColor:T,borderRadius:4}]
+    },
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'₹'+ctx.raw+' Cr'}}},
+        scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG}}
+    }
+});
+new Chart('c-dd-nyk',{type:'bar',
+    data:{
+        labels:['Nykaa','Tira (Reliance)'],
+        datasets:[{label:'GMV ₹Cr',data:[43.2,3.8],backgroundColor:P,borderRadius:4}]
+    },
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'₹'+ctx.raw+' Cr'}}},
+        scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG}}
+    }
+});
+new Chart('c-dd-horz',{type:'bar',
+    data:{
+        labels:['Amazon','Flipkart'],
+        datasets:[{label:'GMV ₹Cr',data:[38,16],backgroundColor:B,borderRadius:4}]
+    },
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'₹'+ctx.raw+' Cr'}}},
+        scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG}}
+    }
+});
+
+/* ── S7: NET REVENUE BY CHANNEL ── */
+// Derive net revenue per channel from GMV × (1−disc) for FY23/24/25
+const fy25disc = { d2c:0.18, horz:0.15, nyk:0.22, qc:0.30 };
+const fy24disc = { d2c:0.20, horz:0.13, nyk:0.24, qc:0.32 };
+const fy23disc = { d2c:0.22, horz:0.12, nyk:0.26, qc:0.34 };
+const nrYears = plData.channels.map(c => [
+    +(c.gmv.fy23 * (1-fy23disc[c.key])).toFixed(1),
+    +(c.gmv.fy24 * (1-fy24disc[c.key])).toFixed(1),
+    +(c.gmv.fy25 * (1-fy25disc[c.key])).toFixed(1)
+]);
+new Chart('c-netrev',{type:'bar',
+    data:{
+        labels:chLabels,
+        datasets: plData.channels.map((c,i)=>({
+            label:c.name,
+            data: nrYears[i],
+            backgroundColor:[A,B,P,T][i],
+            borderRadius:4
+        }))
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top',labels:{boxWidth:10,padding:8,font:{size:10.5}}}},
         scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:crore}}}
     }
 });
 
-// Unit Economics
-new Chart('c-uniteco',{type:'line',
+/* ── S8: ADSPEND LINKAGE ── */
+new Chart('c-mer',{type:'bar',
     data:{
-        labels:['FY23','FY24','FY25','FY26 (target)','FY27 (target)'],
+        labels:plData.channels.map(c=>c.name.split(' (')[0]),
         datasets:[
-            {label:'₹ spent per ₹1 revenue',data:[1.45,1.50,1.06,0.95,0.88],borderColor:A,backgroundColor:'rgba(200,148,74,0.12)',fill:true,tension:.4,borderWidth:2.5,pointRadius:5,pointBackgroundColor:A},
-            {label:'Breakeven (₹1.00)',data:[1,1,1,1,1],borderColor:G,borderDash:[5,5],fill:false,borderWidth:1.5,pointRadius:0},
+            {label:'MER (Net Sales ÷ Adspend)',data:plData.channels.map(c=>c.mer),backgroundColor:plData.channels.map(c=>c.mer>=2?G:Y),borderRadius:4},
+            {label:'Bench (2.0)',data:plData.channels.map(()=>2),type:'line',borderColor:'rgba(96,165,250,.55)',borderDash:[5,5],borderWidth:1.5,pointRadius:0,fill:false}
+        ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top'},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+(typeof ctx.raw==='number'?ctx.raw.toFixed(2):ctx.raw)}}},
+        scales:{x:{grid:NG},y:{grid:GR,min:0,suggestedMax:4}}
+    }
+});
+new Chart('c-cac',{type:'bar',
+    data:{
+        labels:plData.channels.map(c=>c.name.split(' (')[0]),
+        datasets:[{label:'CAC (₹/new customer)',data:plData.channels.map(c=>c.cac),backgroundColor:[A,B,P,T],borderRadius:4}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'₹'+ctx.raw+' / cust'}}},
+        scales:{x:{grid:NG},y:{grid:GR,ticks:{callback:v=>'₹'+v}}}
+    }
+});
+
+/* ── S9: R&C ── */
+new Chart('c-rc',{type:'bar',
+    data:{
+        labels:plData.channels.map(c=>c.name.split(' (')[0]),
+        datasets:[
+            {label:'Actual % of Net Rev', data:plData.channels.map(c=>+(((c.returnsValue+c.cancelValue)/c.netRev)*100).toFixed(1)),
+             backgroundColor:plData.channels.map(c=>{
+                 const actual=(c.returnsValue+c.cancelValue)/c.netRev;
+                 return actual > plData.benchmarks.returnsPct[c.key] ? R : G;
+             }), borderRadius:4},
+            {label:'Industry Benchmark %', data:plData.channels.map(c=>+(plData.benchmarks.returnsPct[c.key]*100).toFixed(1)),
+             backgroundColor:'rgba(96,165,250,0.35)', borderRadius:4}
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
         plugins:{legend:{position:'top'}},
-        scales:{y:{grid:GR,min:0.7,ticks:{callback:v=>'₹'+v.toFixed(2)}},x:{grid:NG}}
+        scales:{x:{grid:NG},y:{grid:GR,ticks:{callback:v=>v+'%'}}}
     }
 });
+
+/* ── S10: COGS BREAKDOWN ── */
+new Chart('c-cogs-split',{type:'bar',
+    data:{
+        labels:chLabels,
+        datasets:[
+            {label:'Raw Material',  data:chFy.map(f=>plData.cogs[f].rm),         backgroundColor:'rgba(96,165,250,0.65)', borderRadius:4},
+            {label:'Packaging',     data:chFy.map(f=>plData.cogs[f].pm),         backgroundColor:'rgba(167,139,250,0.65)',borderRadius:4},
+            {label:'Conversion',    data:chFy.map(f=>plData.cogs[f].conversion), backgroundColor:'rgba(251,191,36,0.55)', borderRadius:4},
+            {label:'Labour',        data:chFy.map(f=>plData.cogs[f].labour),     backgroundColor:'rgba(45,212,191,0.55)',  borderRadius:4}
+        ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top',labels:{boxWidth:10,padding:8}}},
+        scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:crore}}}
+    }
+});
+new Chart('c-cogs-mix',{type:'doughnut',
+    data:{
+        labels:['Raw Material','Packaging','Conversion','Labour'],
+        datasets:[{data:[plData.cogs.fy25.rm,plData.cogs.fy25.pm,plData.cogs.fy25.conversion,plData.cogs.fy25.labour],backgroundColor:[B,P,Y,T],borderWidth:0}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{
+            legend:{position:'bottom',labels:{boxWidth:10,padding:7,font:{size:10}}},
+            tooltip:{callbacks:{label:ctx=>ctx.label+': ₹'+ctx.raw+' Cr ('+Math.round(ctx.raw/plData.totals.cogs*100)+'%)'}}
+        },
+        cutout:'62%'
+    }
+});
+
+/* ── S12: MANUFACTURER TABLE (rendered from data) ── */
+(function renderMfr(){
+    const tb = document.getElementById('mfr-tbody');
+    if (!tb) return;
+    tb.innerHTML = plData.manufacturers.map(m=>{
+        const lvl = plNegRoom(m.roc);
+        const badge = plBadge(lvl);
+        const label = lvl==='high'?'High':lvl==='medium'?'Medium':'Low';
+        const rocColor = m.roc>30?'var(--accent-l)':m.roc>20?'var(--yellow)':'var(--t1)';
+        return `<tr>
+            <td class="fw">${m.name}</td>
+            <td style="color:var(--t1);font-size:12px">${m.cat}</td>
+            <td>₹${m.spend}</td>
+            <td>₹${m.rev.toLocaleString('en-IN')}</td>
+            <td>₹${m.wc.toLocaleString('en-IN')}</td>
+            <td class="fw" style="color:${rocColor}">${m.roc}%</td>
+            <td><span class="badge ${badge}">${label}</span> <span style="color:var(--t2);font-size:10.5px">· ${m.notes}</span></td>
+        </tr>`;
+    }).join('');
+})();
+
+/* ── S14: FULFILMENT ── */
+new Chart('c-fulfil-pct',{type:'bar',
+    data:{
+        labels:plData.channels.map(c=>c.name.split(' (')[0]),
+        datasets:[
+            {label:'Warehouse %',  data:plData.channels.map(c=>+(c.fulfilWhPct*100).toFixed(1)), backgroundColor:'rgba(167,139,250,0.65)',borderRadius:4},
+            {label:'Last-mile %',  data:plData.channels.map(c=>+(c.fulfilLmPct*100).toFixed(1)), backgroundColor:'rgba(248,113,113,0.65)',borderRadius:4}
+        ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top'}},
+        scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:v=>v+'%'}}}
+    }
+});
+new Chart('c-fulfil-abs',{type:'bar',
+    data:{
+        labels:plData.channels.map(c=>c.name.split(' (')[0]),
+        datasets:[{label:'Fulfilment ₹Cr',data:plData.channels.map(c=>c.fulfilAbs),backgroundColor:[A,B,P,T],borderRadius:4}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'₹'+ctx.raw+' Cr'}}},
+        scales:{x:{grid:NG},y:{grid:GR,ticks:{callback:crore}}}
+    }
+});
+
+/* ── S15: LAST-MILE TABLE (rendered from data) ── */
+(function renderLastMile(){
+    const tb = document.getElementById('lm-tbody');
+    if (!tb) return;
+    tb.innerHTML = plData.lastMile.map(p=>{
+        const slip = p.observed - p.contracted;
+        const cred = plCredibility(p.contracted, p.observed);
+        const credBadge = plCredBadge(cred);
+        const slipColor = slip<=10?'var(--green)':slip<=25?'var(--yellow)':'var(--red)';
+        const fuel = p.fuelPt===0 ? '<span style="color:var(--t2);font-size:11px">N/A (aggregator)</span>' : p.fuelPt+'%';
+        return `<tr>
+            <td class="fw">${p.name}</td>
+            <td style="color:var(--t1);font-size:12px">${p.pub}</td>
+            <td>${p.contracted}d</td>
+            <td>${p.observed}d</td>
+            <td class="fw" style="color:${slipColor}">+${slip}d</td>
+            <td>${fuel}</td>
+            <td><span class="badge ${credBadge}">${plCredLabel(cred)}</span></td>
+            <td><span class="badge ba">${p.volSharePct}%</span></td>
+        </tr>`;
+    }).join('');
+})();
 
 /* ════ MODULE 2 ════ */
 
