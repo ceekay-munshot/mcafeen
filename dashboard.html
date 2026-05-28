@@ -168,15 +168,6 @@
             background:linear-gradient(90deg, transparent, rgba(212,160,94,0.22) 40%, rgba(212,160,94,0.12) 60%, transparent);
         }
         .tb-title { font-size:14.5px; font-weight:600; flex:1; letter-spacing:-0.01em; }
-        .phase-pill {
-            background:linear-gradient(135deg, rgba(212,160,94,0.20), rgba(212,160,94,0.08));
-            border:1px solid rgba(212,160,94,0.30);
-            color:var(--accent-l);
-            font-size:10px; font-weight:700;
-            padding:5px 11px; border-radius:var(--r-pill);
-            letter-spacing:0.4px; white-space:nowrap;
-            box-shadow:inset 0 1px 0 rgba(255,255,255,0.06), 0 0 18px rgba(212,160,94,0.10);
-        }
         .date-strip { display:flex; gap:4px; background:rgba(255,255,255,0.02); padding:3px; border-radius:8px; border:1px solid var(--border); }
         .db {
             padding:5px 11px; border-radius:5px;
@@ -210,33 +201,6 @@
         ::-webkit-scrollbar-track { background:transparent; }
         ::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.08); border-radius:3px; }
         ::-webkit-scrollbar-thumb:hover { background:rgba(255,255,255,0.16); }
-
-        /* ── PHASE BANNER ── */
-        .phase-banner {
-            background:
-                radial-gradient(600px 100% at 0% 50%, rgba(212,160,94,0.08), transparent 70%),
-                linear-gradient(135deg, rgba(212,160,94,0.04), rgba(212,160,94,0.01));
-            border:1px solid rgba(212,160,94,0.18);
-            border-radius:var(--r-md);
-            padding:14px 20px; display:flex; align-items:center; gap:20px;
-            margin-bottom:20px;
-            box-shadow:var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.04);
-        }
-        .pl { font-size:10px; color:var(--t2); white-space:nowrap; }
-        .pl strong { display:block; font-size:12px; color:var(--accent-l); margin-bottom:3px; letter-spacing:0.2px; }
-        .pt { flex:1; display:flex; align-items:center; }
-        .ps { flex:1; display:flex; align-items:center; font-size:11px; gap:6px; }
-        .pn {
-            width:22px; height:22px; border-radius:50%;
-            display:flex; align-items:center; justify-content:center;
-            font-size:10.5px; font-weight:700; flex-shrink:0;
-        }
-        .ps.done .pn { background:var(--gd); color:var(--green); box-shadow:0 0 12px rgba(94,234,212,0.15); }
-        .ps.cur .pn { background:var(--accent-dim); color:var(--accent); box-shadow:0 0 14px rgba(212,160,94,0.25); }
-        .ps.cur span { color:var(--accent-l); font-weight:600; }
-        .ps.pend .pn { background:var(--bg-3); color:var(--t3); border:1px solid var(--border); }
-        .ps.pend span { color:var(--t3); }
-        .pa { color:var(--t3); font-size:11px; margin:0 4px; }
 
         /* ── GRIDS ── */
         .mg { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:18px; }
@@ -662,6 +626,204 @@
             outline:2px solid var(--accent);
             outline-offset:2px; border-radius:4px;
         }
+
+        /* ═══════════ SUB-TABS (intra-module navigation) ═══════════ */
+        .subtab-nav {
+            display:flex; gap:2px; margin-bottom:16px;
+            border-bottom:1px solid var(--border);
+            padding:0 4px; overflow-x:auto;
+        }
+        .subtab {
+            display:inline-flex; align-items:center; gap:8px;
+            padding:11px 16px; border:none; background:transparent;
+            font-size:12.5px; font-weight:600; color:var(--t2);
+            cursor:pointer; font-family:inherit; position:relative;
+            transition:color var(--t-fast); white-space:nowrap;
+        }
+        .subtab .icon { width:13px; height:13px; }
+        .subtab:hover { color:var(--t0); }
+        .subtab.active { color:var(--accent-l); }
+        .subtab.active::after {
+            content:''; position:absolute; left:14px; right:14px; bottom:-1px; height:2px;
+            background:linear-gradient(90deg, var(--accent-l), var(--accent));
+            border-radius:2px 2px 0 0;
+            box-shadow:0 0 14px rgba(212,160,94,0.55);
+        }
+        .subpane { display:none; animation:fadeIn 260ms var(--ease-out); }
+        .subpane.active { display:block; }
+
+        /* ═══════════ CHIP CONTROLS (Channel Explorer) ═══════════ */
+        .x-controls {
+            background:linear-gradient(180deg, rgba(255,255,255,0.018), transparent), var(--bg-1);
+            border:1px solid var(--border);
+            border-radius:var(--r-md);
+            padding:12px 14px; margin:6px 0 14px;
+        }
+        .chip-row {
+            display:flex; gap:6px; flex-wrap:wrap; align-items:center;
+            padding:4px 0;
+        }
+        .chip-row + .chip-row { margin-top:6px; border-top:1px dashed var(--border); padding-top:10px; }
+        .chip-label {
+            font-size:9.5px; letter-spacing:1.8px; text-transform:uppercase;
+            color:var(--t3); font-weight:700; margin-right:10px;
+            display:inline-block; min-width:54px;
+        }
+        .chip-divider {
+            width:1px; height:18px; background:var(--border-l); margin:0 6px;
+        }
+        .chip {
+            padding:5px 11px; border-radius:6px;
+            font-size:11px; font-weight:600;
+            cursor:pointer; border:1px solid var(--border-l);
+            background:transparent; color:var(--t1);
+            font-family:inherit;
+            transition:all var(--t-fast) var(--ease);
+            display:inline-flex; align-items:center; gap:6px;
+            font-variant-numeric:tabular-nums;
+        }
+        .chip:hover { color:var(--t0); border-color:var(--accent); }
+        .chip.active {
+            background:linear-gradient(180deg, var(--accent), var(--accent-d));
+            color:#fff; border-color:var(--accent);
+            box-shadow:0 1px 3px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.18);
+        }
+        .chip.toggleable .dot {
+            width:7px; height:7px; border-radius:50%;
+            background:var(--cd, currentColor);
+            box-shadow:0 0 8px var(--cd, currentColor);
+        }
+        .chip.toggleable:not(.active) {
+            opacity:0.42;
+        }
+        .chip.toggleable:not(.active) .dot {
+            background:transparent; box-shadow:none;
+            border:1px solid var(--cd);
+        }
+        .chip.toggleable.active {
+            background:transparent; color:var(--t0);
+            border-color:var(--cd);
+        }
+
+        /* ── Explorer KPI strip (auto-derived) ── */
+        .x-kpis {
+            display:grid; grid-template-columns:repeat(4,1fr); gap:10px;
+            margin-bottom:10px;
+        }
+        .xk {
+            background:linear-gradient(180deg, rgba(255,255,255,0.018), transparent 60%), var(--bg-1);
+            border:1px solid var(--border);
+            border-radius:var(--r-sm);
+            padding:10px 14px;
+            position:relative;
+            overflow:hidden;
+        }
+        .xk::before {
+            content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+            background:var(--xc, var(--accent));
+            box-shadow:0 0 10px var(--xc, var(--accent));
+        }
+        .xk-l {
+            font-size:9.5px; text-transform:uppercase; letter-spacing:1.2px;
+            color:var(--t3); margin-bottom:4px; font-weight:600;
+            display:flex; align-items:center; gap:6px;
+        }
+        .xk-l .xk-dot {
+            width:6px; height:6px; border-radius:50%; background:var(--xc, var(--accent));
+        }
+        .xk-v {
+            font-size:17px; font-weight:700;
+            color:var(--t0); letter-spacing:-0.015em;
+            font-variant-numeric:tabular-nums;
+        }
+        .xk-c { font-size:10.5px; color:var(--t2); margin-top:2px; }
+
+        .x-insight {
+            margin-top:12px; padding:10px 14px;
+            background:radial-gradient(400px 100% at 0% 50%, rgba(212,160,94,0.08), transparent 70%), rgba(212,160,94,0.04);
+            border:1px solid rgba(212,160,94,0.20);
+            border-radius:var(--r-sm);
+            font-size:11.5px; color:var(--accent-l); line-height:1.6;
+        }
+        .x-insight strong { color:var(--t0); }
+
+        /* ═══════════ PLATFORM BREAKDOWN ═══════════ */
+        .pf-list {
+            display:flex; flex-direction:column; gap:12px;
+        }
+        .pf-channel {
+            padding:14px 16px;
+            background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent 70%), var(--bg-1);
+            border:1px solid var(--border);
+            border-left:3px solid var(--ch-color, var(--accent));
+            border-radius:var(--r-md);
+            box-shadow:var(--shadow-sm);
+        }
+        .pf-channel-head {
+            display:flex; align-items:center; gap:12px;
+            margin-bottom:12px;
+            padding-bottom:10px;
+            border-bottom:1px solid var(--border);
+        }
+        .pf-channel-icon {
+            width:34px; height:34px; border-radius:8px;
+            background:rgba(255,255,255,0.04);
+            display:flex; align-items:center; justify-content:center;
+            color:var(--ch-color, var(--accent));
+            border:1px solid var(--border-l);
+        }
+        .pf-channel-icon .icon { width:18px; height:18px; }
+        .pf-channel-meta { flex:1; }
+        .pf-channel-name { font-size:13.5px; font-weight:600; color:var(--t0); letter-spacing:-0.01em; }
+        .pf-channel-stats { font-size:11px; color:var(--t2); margin-top:2px; }
+        .pf-channel-share {
+            display:inline-flex; align-items:center; gap:4px;
+            padding:3px 8px; border-radius:5px;
+            background:rgba(255,255,255,0.05);
+            font-size:10.5px; font-weight:700; color:var(--ch-color, var(--accent));
+            margin-left:auto;
+        }
+        .pf-rows { display:flex; flex-direction:column; gap:8px; }
+        .pf-row {
+            display:grid;
+            grid-template-columns:160px 1fr 70px 60px 60px 160px 1fr;
+            align-items:center; gap:12px;
+            padding:8px 0;
+            font-size:11.5px;
+            transition:background var(--t-fast);
+            border-radius:var(--r-sm);
+        }
+        .pf-row:hover { background:rgba(255,255,255,0.02); }
+        .pf-name { color:var(--t0); font-weight:600; padding-left:6px; }
+        .pf-barwrap {
+            background:rgba(255,255,255,0.04);
+            border-radius:3px; height:7px; overflow:hidden;
+        }
+        .pf-bar {
+            height:100%; border-radius:3px;
+            box-shadow:inset 0 1px 0 rgba(255,255,255,0.18);
+            transition:width 0.5s var(--ease-out);
+        }
+        .pf-gmv {
+            font-weight:700; font-variant-numeric:tabular-nums;
+            text-align:right; color:var(--t0);
+        }
+        .pf-tag {
+            display:inline-block;
+            background:rgba(255,255,255,0.05);
+            padding:2px 7px; border-radius:4px;
+            font-size:10px; color:var(--t1); font-weight:600;
+            font-variant-numeric:tabular-nums;
+        }
+        .pf-contract { color:var(--t2); font-size:10.5px; font-variant-numeric:tabular-nums; }
+        .pf-sku { color:var(--t1); font-size:11px; padding-right:6px; }
+
+        @media (max-width: 1280px) {
+            .pf-row {
+                grid-template-columns:140px 1fr 60px 50px 50px 130px 1fr;
+                gap:8px; font-size:11px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -732,7 +894,6 @@
 <main class="main">
     <header class="topbar">
         <div class="tb-title" id="tb-title">P&amp;L &amp; Cash Flow</div>
-        <span class="phase-pill">① Design Mockup — Real Data Layer</span>
         <div class="date-strip">
             <button class="db">FY23</button>
             <button class="db">FY24</button>
@@ -744,26 +905,20 @@
 
     <div class="content">
 
-        <!-- Phase Banner -->
-        <div class="phase-banner">
-            <div class="pl"><strong>Build Roadmap</strong>Design → Deploy</div>
-            <div class="pt">
-                <div class="ps cur"><div class="pn">1</div><span>Designing</span></div>
-                <div class="pa">→</div>
-                <div class="ps pend"><div class="pn">2</div><span>Live Data</span></div>
-                <div class="pa">→</div>
-                <div class="ps pend"><div class="pn">3</div><span>Fact Check</span></div>
-                <div class="pa">→</div>
-                <div class="ps pend"><div class="pn">4</div><span>Deploy</span></div>
-            </div>
-        </div>
-
         <!-- ══════════════════════════════════════
              MODULE 1 · P&L & CASH FLOW
         ══════════════════════════════════════ -->
         <div class="module active" id="mod-pl">
 
-            <!-- S0 — WATERFALL RIBBON (sticky) -->
+            <!-- SUB-TAB NAV -->
+            <div class="subtab-nav">
+                <button class="subtab active" onclick="setSubTab(this,'overview')"><svg class="icon"><use href="#i-eye"/></svg>Overview &amp; Channels</button>
+                <button class="subtab" onclick="setSubTab(this,'cogs')"><svg class="icon"><use href="#i-beaker"/></svg>COGS &amp; Manufacturers</button>
+                <button class="subtab" onclick="setSubTab(this,'fulfil')"><svg class="icon"><use href="#i-store"/></svg>Fulfilment &amp; Last-Mile</button>
+                <button class="subtab" onclick="setSubTab(this,'recon')"><svg class="icon"><use href="#i-lock"/></svg>Reconciliation</button>
+            </div>
+
+            <!-- S0 — WATERFALL RIBBON (sticky · always visible across sub-tabs) -->
             <div class="wf-ribbon sticky">
                 <span class="wf-chip tot">GMV <span class="wfv">₹315</span></span>
                 <span class="wf-arrow">→</span>
@@ -783,6 +938,9 @@
                 <span class="wf-arrow">→</span>
                 <span class="wf-chip sub">CM2 <span class="wfv">₹142</span></span>
             </div>
+
+            <!-- ═══ SUB-PANE: OVERVIEW & CHANNELS ═══ -->
+            <div class="subpane active" id="sp-overview">
 
             <!-- S1 — TOP KPI STRIP -->
             <div class="mg">
@@ -808,10 +966,6 @@
                 </div>
             </div>
 
-            <div class="alert-a">
-                <svg class="icon"><use href="#i-compass"/></svg> <strong>Reading the waterfall:</strong> Top-to-bottom from GMV. Gold = totals · Teal = subtotals (Net Rev / Net Sales / CM1 / CM2) · Red = reductions. Channel layer drills down between Net Revenue and Adspend (S6). COGS layer surfaces vendor benchmarks (S11–S12). Fulfilment layer surfaces last-mile credibility (S15). Every number reconciles to S16. <em>Illustrative numbers anchored to audited FY25 Net Sales of ₹239 Cr.</em>
-            </div>
-
             <!-- S2 — MASTER WATERFALL (hero) -->
             <div class="cc hero" style="margin-bottom:16px">
                 <div class="cc-hero-head">
@@ -825,170 +979,84 @@
                 <div class="cw"><canvas id="c-wf" height="290"></canvas></div>
             </div>
 
-            <!-- S3 — GMV BY CHANNEL -->
-            <div class="cms">
-                <div class="cc">
-                    <div class="ct">GMV by Channel — 3-year Trend</div>
-                    <div class="cs">₹ Cr · D2C · Horizontal · Vertical Beauty · Quick Commerce</div>
-                    <div class="cw"><canvas id="c-gmv-trend" height="220"></canvas></div>
-                </div>
-                <div class="cc">
-                    <div class="ct">FY25 GMV Mix</div>
-                    <div class="cs">D2C anchor at 60% (whiteboard)</div>
-                    <div class="cw"><canvas id="c-gmv-mix" height="220"></canvas></div>
-                </div>
-            </div>
-            <div class="tbc">
-                <div class="ch"><div class="ct">Channel GMV Detail — FY25</div><span class="badge ba">Illustrative</span></div>
-                <table>
-                    <thead><tr><th>Channel</th><th>GMV ₹Cr</th><th>Share</th><th>YoY %</th><th>Platforms</th><th>Anchor</th></tr></thead>
-                    <tbody>
-                        <tr><td class="fw">D2C (own site + app)</td><td class="fw">₹189</td><td><span class="badge ba">60%</span></td><td class="pos">↑ 28%</td><td>Shopify · mcaffeine.com</td><td>Highest-margin channel</td></tr>
-                        <tr><td class="fw">Horizontal Marketplaces</td><td class="fw">₹54</td><td><span class="badge bb">17%</span></td><td class="pos">↑ 14%</td><td>Amazon · Flipkart</td><td>Highest take-rate (15–18%)</td></tr>
-                        <tr><td class="fw">Vertical Beauty</td><td class="fw">₹47</td><td><span class="badge bp">15%</span></td><td class="pos">↑ 19%</td><td>Nykaa · Tira</td><td>Curated discovery</td></tr>
-                        <tr><td class="fw">Quick Commerce</td><td class="fw">₹25</td><td><span class="badge bt">8%</span></td><td class="pos">↑ 84%</td><td>Blinkit · Zepto · Instamart</td><td>Fastest growing; dilutive</td></tr>
-                        <tr class="self-row"><td class="fw">Total</td><td class="fw" style="color:var(--accent-l)">₹315</td><td class="fw">100%</td><td class="pos fw">↑ 26%</td><td>—</td><td>—</td></tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- S4 — DISCOUNTS -->
-            <div class="tc">
-                <div class="cc">
-                    <div class="ct">Discount Rate by Channel</div>
-                    <div class="cs">FY24 vs FY25 · % of GMV deducted as discount</div>
-                    <div class="cw"><canvas id="c-disc-rate" height="200"></canvas></div>
-                </div>
-                <div class="cc">
-                    <div class="ct">Discount Trend — 8 Quarters</div>
-                    <div class="cs">Q1 FY24 → Q4 FY25 · channel-level discount creep</div>
-                    <div class="cw"><canvas id="c-disc-trend" height="200"></canvas></div>
-                </div>
-            </div>
-
-            <!-- S5 — MARGINS (PRE-COMPETITION) -->
-            <div class="tbc">
+            <!-- S3 — CHANNEL EXPLORER (unified — replaces 9 prior charts) -->
+            <div class="cc" id="explorer-card" style="margin-bottom:16px">
                 <div class="ch">
                     <div>
-                        <div class="ct">Structural Margin by Channel — pre-competition view</div>
-                        <div class="cs">List price index = 100 · Realised margin = (100 − take − discount) − benchmark</div>
+                        <div class="cc-eyebrow"><span class="dot"></span>Channel Explorer</div>
+                        <div class="ct">One chart · pick a metric · toggle channels · switch period</div>
+                        <div class="cs">All P&amp;L lines per channel over time — replaces GMV / Discount / Net Rev / R&amp;C / COGS / Fulfilment / Adspend / MER / CAC tiles</div>
                     </div>
-                    <span class="badge ba">mcAFFEINE-only</span>
                 </div>
+
+                <!-- Controls -->
+                <div class="x-controls">
+                    <div class="chip-row">
+                        <span class="chip-label">Metric</span>
+                        <button class="chip x-metric active" data-metric="gmv">GMV</button>
+                        <button class="chip x-metric" data-metric="netrev">Net Revenue</button>
+                        <button class="chip x-metric" data-metric="discount">Discount %</button>
+                        <button class="chip x-metric" data-metric="rcpct">R&amp;C %</button>
+                        <button class="chip x-metric" data-metric="cogs">COGS ₹</button>
+                        <button class="chip x-metric" data-metric="fulfil">Fulfilment ₹</button>
+                        <button class="chip x-metric" data-metric="adspend">Adspend ₹</button>
+                        <button class="chip x-metric" data-metric="mer">MER ×</button>
+                        <button class="chip x-metric" data-metric="cac">CAC ₹</button>
+                    </div>
+                    <div class="chip-row">
+                        <span class="chip-label">Period</span>
+                        <button class="chip x-period active" data-period="year">Yearly</button>
+                        <button class="chip x-period" data-period="quarter">Quarterly</button>
+                        <button class="chip x-period" data-period="month">Monthly</button>
+                        <span class="chip-divider"></span>
+                        <span class="chip-label" style="margin-left:0">Channels</span>
+                        <button class="chip toggleable active" data-channel="d2c"  style="--cd:#d4a05e"><span class="dot"></span>D2C</button>
+                        <button class="chip toggleable active" data-channel="horz" style="--cd:#7aa2f7"><span class="dot"></span>Horizontal</button>
+                        <button class="chip toggleable active" data-channel="nyk"  style="--cd:#b5a4f5"><span class="dot"></span>Vertical</button>
+                        <button class="chip toggleable active" data-channel="qc"   style="--cd:#4dd4be"><span class="dot"></span>Quick Commerce</button>
+                    </div>
+                </div>
+
+                <!-- KPI strip (driven by current metric × period × visible channels) -->
+                <div class="x-kpis" id="x-kpis">
+                    <!-- populated by JS -->
+                </div>
+
+                <div class="cw" style="margin-top:14px"><canvas id="c-explorer" height="280"></canvas></div>
+                <div class="x-insight" id="x-insight"></div>
+            </div>
+
+            <!-- Channel snapshot table (FY25 baseline) -->
+            <div class="tbc">
+                <div class="ch"><div class="ct">Channel Snapshot — FY25 baseline</div><span class="badge ba">Illustrative</span></div>
                 <table>
-                    <thead><tr><th>Channel</th><th>List Idx</th><th>Platform Take %</th><th>Discount %</th><th>Realised Margin %</th><th>Industry Bench</th><th>Gap</th></tr></thead>
+                    <thead><tr><th>Channel</th><th>GMV ₹Cr</th><th>Share</th><th>YoY %</th><th>Net Rev ₹Cr</th><th>Take %</th><th>Discount %</th><th>Realised Margin %</th></tr></thead>
                     <tbody>
-                        <tr><td class="fw">D2C</td><td>100</td><td>0%</td><td>18%</td><td class="pos fw">82%</td><td>78%</td><td class="pos">+4 pp</td></tr>
-                        <tr><td class="fw">Horizontal (Amazon/Flipkart)</td><td>100</td><td>17%</td><td>15%</td><td>68%</td><td>66%</td><td class="pos">+2 pp</td></tr>
-                        <tr><td class="fw">Vertical (Nykaa/Tira)</td><td>100</td><td>25%</td><td>22%</td><td>53%</td><td>58%</td><td class="neg">−5 pp</td></tr>
-                        <tr><td class="fw">Quick Commerce</td><td>100</td><td>28%</td><td>30%</td><td class="neg fw">42%</td><td>48%</td><td class="neg">−6 pp</td></tr>
+                        <tr><td class="fw">D2C</td><td class="fw">₹189</td><td><span class="badge ba">60%</span></td><td class="pos">↑ 28%</td><td>₹155</td><td>0%</td><td>18%</td><td class="pos fw">82%</td></tr>
+                        <tr><td class="fw">Horizontal (Amazon/Flipkart)</td><td class="fw">₹54</td><td><span class="badge bb">17%</span></td><td class="pos">↑ 14%</td><td>₹45.9</td><td>17%</td><td>15%</td><td>68%</td></tr>
+                        <tr><td class="fw">Vertical (Nykaa/Tira)</td><td class="fw">₹47</td><td><span class="badge bp">15%</span></td><td class="pos">↑ 19%</td><td>₹36.7</td><td>25%</td><td>22%</td><td>53%</td></tr>
+                        <tr><td class="fw">Quick Commerce</td><td class="fw">₹25</td><td><span class="badge bt">8%</span></td><td class="pos">↑ 84%</td><td>₹17.5</td><td>28%</td><td>30%</td><td class="neg fw">42%</td></tr>
+                        <tr class="self-row"><td class="fw">Total</td><td class="fw" style="color:var(--accent-l)">₹315</td><td class="fw">100%</td><td class="pos fw">↑ 26%</td><td class="fw">₹255</td><td>—</td><td>19%</td><td>—</td></tr>
                     </tbody>
                 </table>
             </div>
 
-            <!-- S6 — CHANNEL DRILLDOWNS -->
-            <div class="cc" style="margin-bottom:14px">
+            <!-- S6 — PLATFORM BREAKDOWN (replaces tab-based drilldown) -->
+            <div class="cc" style="margin-bottom:16px">
                 <div class="ch">
                     <div>
-                        <div class="ct">Channel Drilldown</div>
-                        <div class="cs">Platform-level GMV, take-rate, discount, contract terms · click tabs to switch</div>
+                        <div class="ct">Platform Detail — all channels, all platforms</div>
+                        <div class="cs">Per-platform GMV bars · take · discount · contract days · top SKU — no tabs, everything visible</div>
                     </div>
+                    <span class="badge ba">9 platforms · 4 channels</span>
                 </div>
-                <div class="cc-tabs">
-                    <button class="cc-tab active" onclick="plTab(this,'qc')"><svg class="icon"><use href="#i-bolt"/></svg>Quick Commerce</button>
-                    <button class="cc-tab" onclick="plTab(this,'nyk')"><svg class="icon"><use href="#i-sparkle"/></svg>Vertical Beauty (Nykaa)</button>
-                    <button class="cc-tab" onclick="plTab(this,'horz')"><svg class="icon"><use href="#i-store"/></svg>Horizontal (Amazon/Flipkart)</button>
-                </div>
-
-                <!-- QC PANE -->
-                <div class="tab-pane active" id="tp-qc">
-                    <div class="mk-row">
-                        <div class="mk"><div class="mk-l">GMV</div><div class="mk-v" style="color:var(--accent-l)">₹25 Cr</div><div class="mk-c">8% of total · ↑ 84% YoY</div></div>
-                        <div class="mk"><div class="mk-l">Net Revenue</div><div class="mk-v">₹17.5 Cr</div><div class="mk-c">After 30% discount</div></div>
-                        <div class="mk"><div class="mk-l">Avg Take Rate</div><div class="mk-v" style="color:var(--red)">28%</div><div class="mk-c">Highest among channels</div></div>
-                        <div class="mk"><div class="mk-l">Effective Margin</div><div class="mk-v" style="color:var(--red)">42%</div><div class="mk-c">−6 pp vs industry</div></div>
-                    </div>
-                    <div class="cw" style="height:180px"><canvas id="c-dd-qc"></canvas></div>
-                    <div class="alert-a" style="margin-top:12px;margin-bottom:0">
-                        <svg class="icon"><use href="#i-target"/></svg> <strong>Top SKU:</strong> Coffee Body Wash 200ml · ₹2.1 Cr GMV · 14% of QC mix. <strong>Contract:</strong> Blinkit T+30 contractual / T+58 observed (28d slip). Zepto demands 30%+ off promo windows; Instamart take 26%.
-                    </div>
-                </div>
-
-                <!-- NYKAA PANE -->
-                <div class="tab-pane" id="tp-nyk">
-                    <div class="mk-row">
-                        <div class="mk"><div class="mk-l">GMV</div><div class="mk-v" style="color:var(--accent-l)">₹47 Cr</div><div class="mk-c">15% of total · ↑ 19% YoY</div></div>
-                        <div class="mk"><div class="mk-l">Net Revenue</div><div class="mk-v">₹36.7 Cr</div><div class="mk-c">After 22% discount</div></div>
-                        <div class="mk"><div class="mk-l">Avg Take Rate</div><div class="mk-v" style="color:var(--yellow)">25%</div><div class="mk-c">Plus marketing services</div></div>
-                        <div class="mk"><div class="mk-l">Effective Margin</div><div class="mk-v" style="color:var(--yellow)">53%</div><div class="mk-c">−5 pp vs industry</div></div>
-                    </div>
-                    <div class="cw" style="height:180px"><canvas id="c-dd-nyk"></canvas></div>
-                    <div class="alert-a" style="margin-top:12px;margin-bottom:0">
-                        <svg class="icon"><use href="#i-target"/></svg> <strong>Top SKU:</strong> Caffeine Eye Cream 30ml · ₹3.4 Cr GMV · 18% of vertical mix. <strong>Contract:</strong> Nykaa T+45 contractual / T+72 observed. Marketing services fees absorb 6 pp of margin on top of 25% take. Tira (Reliance) emerging — currently 8% of vertical GMV at 22% take.
-                    </div>
-                </div>
-
-                <!-- HORZ PANE -->
-                <div class="tab-pane" id="tp-horz">
-                    <div class="mk-row">
-                        <div class="mk"><div class="mk-l">GMV</div><div class="mk-v" style="color:var(--accent-l)">₹54 Cr</div><div class="mk-c">17% of total · ↑ 14% YoY</div></div>
-                        <div class="mk"><div class="mk-l">Net Revenue</div><div class="mk-v">₹45.9 Cr</div><div class="mk-c">After 15% discount</div></div>
-                        <div class="mk"><div class="mk-l">Avg Take Rate</div><div class="mk-v" style="color:var(--blue)">17%</div><div class="mk-c">Plus ad fees (~8% of GMV)</div></div>
-                        <div class="mk"><div class="mk-l">Effective Margin</div><div class="mk-v" style="color:var(--green)">68%</div><div class="mk-c">+2 pp vs industry</div></div>
-                    </div>
-                    <div class="cw" style="height:180px"><canvas id="c-dd-horz"></canvas></div>
-                    <div class="alert-a" style="margin-top:12px;margin-bottom:0">
-                        <svg class="icon"><use href="#i-target"/></svg> <strong>Top SKU:</strong> Coffee Body Scrub 200g · ₹6.8 Cr GMV (Amazon) · #1 in category. <strong>Contract:</strong> Amazon T+15 (consistent) · Flipkart T+30 contractual / T+44 observed. Sponsored-ad spend absorbs additional 8% — true take effectively 25%.
-                    </div>
-                </div>
+                <div class="pf-list" id="pf-list"><!-- populated by JS --></div>
             </div>
 
-            <!-- S7 — NET REVENUE BY CHANNEL -->
-            <div class="cc" style="margin-bottom:14px">
-                <div class="ct">Net Revenue by Channel — FY23 to FY25</div>
-                <div class="cs">Identity: GMV − Discounts = Net Revenue · Σ channels = ₹255 Cr (FY25)</div>
-                <div class="cw"><canvas id="c-netrev" height="210"></canvas></div>
-            </div>
+            </div><!-- /sp-overview -->
 
-            <!-- S8 — ADSPEND LINKAGE -->
-            <div class="tc">
-                <div class="cc">
-                    <div class="ct">Marketing Efficiency Ratio (MER) by Channel</div>
-                    <div class="cs">Net Sales ÷ Adspend · higher is better · industry bench ~2.0</div>
-                    <div class="cw"><canvas id="c-mer" height="200"></canvas></div>
-                </div>
-                <div class="cc">
-                    <div class="ct">Customer Acquisition Cost (CAC)</div>
-                    <div class="cs">₹ per new customer · paid channels only</div>
-                    <div class="cw"><canvas id="c-cac" height="200"></canvas></div>
-                </div>
-            </div>
-            <div class="alert-a">
-                <svg class="icon"><use href="#i-chart"/></svg> <strong>Adspend linkage:</strong> Horizontal MER 1.40 — paid-led acquisition on Amazon/Flipkart is structurally diluting CM2 because of 8% sponsored-ad layer on top of 17% take. D2C MER 3.07 is the best lever; QC MER 2.85 looks acceptable but pairs with 30% discount and 28% take — true unit economics worse than the MER suggests.
-            </div>
-
-            <!-- S9 — R&C -->
-            <div class="cc" style="margin-bottom:14px">
-                <div class="ct">Returns &amp; Cancellations — Rate by Channel vs Benchmark</div>
-                <div class="cs">Actual % vs industry benchmark · QC structurally lowest (instant delivery); Horizontal highest (impulse buying)</div>
-                <div class="cw"><canvas id="c-rc" height="210"></canvas></div>
-            </div>
-            <div class="tbc">
-                <div class="ch"><div class="ct">R&amp;C Leakage Detail — FY25</div><span class="badge by">Optional layer · not the biggest lever</span></div>
-                <table>
-                    <thead><tr><th>Channel</th><th>Returns ₹Cr</th><th>Cancellations ₹Cr</th><th>Total Leakage ₹Cr</th><th>% of Net Rev</th><th>Benchmark</th><th>vs Bench</th></tr></thead>
-                    <tbody>
-                        <tr><td class="fw">D2C</td><td>₹5.5</td><td>₹2.0</td><td class="fw">₹7.5</td><td>4.8%</td><td>5.0%</td><td class="pos">↓ −0.2 pp</td></tr>
-                        <tr><td class="fw">Quick Commerce</td><td>₹0.3</td><td>₹0.1</td><td class="fw">₹0.4</td><td>2.3%</td><td>2.0%</td><td class="neg">↑ +0.3 pp</td></tr>
-                        <tr><td class="fw">Vertical (Nykaa/Tira)</td><td>₹1.2</td><td>₹0.3</td><td class="fw">₹1.5</td><td>4.1%</td><td>4.0%</td><td class="neg">↑ +0.1 pp</td></tr>
-                        <tr><td class="fw">Horizontal (Amazon/Flipkart)</td><td>₹5.6</td><td>₹1.0</td><td class="fw">₹6.6</td><td class="neg">14.4%</td><td>8.0%</td><td class="neg fw">↑ +6.4 pp</td></tr>
-                        <tr class="self-row"><td class="fw">Total</td><td class="fw">₹12.6</td><td class="fw">₹3.4</td><td class="fw" style="color:var(--accent-l)">₹16.0</td><td class="fw">6.3%</td><td>—</td><td>—</td></tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- DIVIDER: COGS LAYER -->
-            <div class="div-label"><div class="dl-line"></div><div class="dl-t">COGS Layer · Manufacturers · Raw Materials</div><div class="dl-line"></div></div>
+            <!-- ═══ SUB-PANE: COGS & MANUFACTURERS ═══ -->
+            <div class="subpane" id="sp-cogs">
 
             <!-- S10 — COGS BREAKDOWN -->
             <div class="tc">
@@ -1076,8 +1144,10 @@
                 </div>
             </div>
 
-            <!-- DIVIDER: FULFILMENT LAYER -->
-            <div class="div-label"><div class="dl-line"></div><div class="dl-t">Fulfilment Layer · Last-Mile · Warehousing</div><div class="dl-line"></div></div>
+            </div><!-- /sp-cogs -->
+
+            <!-- ═══ SUB-PANE: FULFILMENT & LAST-MILE ═══ -->
+            <div class="subpane" id="sp-fulfil">
 
             <!-- S14 — FULFILMENT BY CHANNEL -->
             <div class="tc">
@@ -1113,6 +1183,11 @@
                 </div>
             </div>
 
+            </div><!-- /sp-fulfil -->
+
+            <!-- ═══ SUB-PANE: RECONCILIATION ═══ -->
+            <div class="subpane" id="sp-recon">
+
             <!-- S16 — CM2 SUMMARY + ARITHMETIC -->
             <div class="tbc">
                 <div class="ch">
@@ -1140,6 +1215,8 @@
                     <svg class="icon"><use href="#i-lock"/></svg> <strong>Reconciliation:</strong> <span id="recon-status">checking…</span>
                 </div>
             </div>
+
+            </div><!-- /sp-recon -->
 
         </div>
 
@@ -1691,14 +1768,28 @@ Chart.defaults.plugins.tooltip.borderColor = 'rgba(212,160,94,0.32)';
 Chart.defaults.plugins.tooltip.borderWidth = 1;
 Chart.defaults.plugins.tooltip.titleColor = '#ecbe83';
 Chart.defaults.plugins.tooltip.bodyColor = '#f5f5fb';
+Chart.defaults.plugins.tooltip.footerColor = '#b4b4cf';
 Chart.defaults.plugins.tooltip.titleFont = { size: 11, weight: 700 };
 Chart.defaults.plugins.tooltip.bodyFont = { size: 12, weight: 500 };
+Chart.defaults.plugins.tooltip.footerFont = { size: 11, weight: 600 };
 Chart.defaults.plugins.tooltip.padding = 11;
 Chart.defaults.plugins.tooltip.cornerRadius = 8;
 Chart.defaults.plugins.tooltip.displayColors = true;
 Chart.defaults.plugins.tooltip.boxPadding = 5;
+Chart.defaults.plugins.tooltip.mode = 'index';
+Chart.defaults.plugins.tooltip.intersect = false;
 Chart.register(ChartDataLabels);
 Chart.defaults.plugins.datalabels = { display:false }; // off by default; opt-in per chart
+
+/* ── Tooltip formatters — exact-number helpers ── */
+const fCr  = v => '₹' + (+v).toLocaleString('en-IN', {maximumFractionDigits:2}) + ' Cr';
+const fCrk = v => '₹' + (+v).toLocaleString('en-IN') + ' Cr';
+const fPct = (v,d=1) => (+v).toFixed(d) + '%';
+const fNum = v => (+v).toLocaleString('en-IN');
+const fScore = v => (+v).toFixed(1) + ' / 5';
+// Stacked total footer
+const ttTotalCr = items => 'Σ Total: ' + fCr(items.reduce((s,i)=>s+(i.parsed.y ?? i.parsed.x ?? 0),0));
+const ttTotalPct = items => 'Σ Total: ' + fPct(items.reduce((s,i)=>s+(i.parsed.y ?? i.parsed.x ?? 0),0));
 
 const A='#d4a05e', AL='#ecbe83';
 const G='#5eead4', R='#fb7185', B='#7aa2f7';
@@ -1818,14 +1909,20 @@ const plCredLabel = lvl => ({high:'High',medium:'Medium',low:'Low'}[lvl]);
         : `${failed.length} reconciliation failure(s): ${failed.map(f=>f[0]).join(' · ')}`;
 })();
 
-/* ════ MODULE 1 — P&L WATERFALL ════ */
+/* ════ MODULE 1 — P&L ════ */
 
-/* ── TAB SWITCHER (S6) ── */
-function plTab(btn, key){
-    document.querySelectorAll('.cc-tab').forEach(b=>b.classList.remove('active'));
-    document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+/* ── SUB-TAB SWITCHER (Overview / COGS / Fulfilment / Reconciliation) ── */
+function setSubTab(btn, key){
+    document.querySelectorAll('.subtab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.subpane').forEach(p=>p.classList.remove('active'));
     btn.classList.add('active');
-    document.getElementById('tp-'+key).classList.add('active');
+    document.getElementById('sp-'+key).classList.add('active');
+    // Re-render charts when their pane becomes visible (avoids 0-size canvas issue)
+    requestAnimationFrame(()=>{
+        Object.values(Chart.instances || {}).forEach(c => {
+            if (c.canvas && c.canvas.offsetParent !== null) c.resize();
+        });
+    });
 }
 
 /* ── S2: MASTER WATERFALL ── */
@@ -1885,11 +1982,21 @@ new Chart('c-wf',{type:'bar',
     options:{responsive:true,maintainAspectRatio:false,
         plugins:{
             legend:{display:false},
-            tooltip:{callbacks:{label:ctx=>{
-                if (ctx.datasetIndex===0) return null;
-                const s = wfSteps[ctx.dataIndex];
-                return (s.kind==='sub'?'− ':'')+'₹'+s.value+' Cr';
-            }}},
+            tooltip:{
+                mode:'index', intersect:false, displayColors:false,
+                callbacks:{
+                    title: items => wfSteps[items[0].dataIndex].label,
+                    label: ctx => {
+                        if (ctx.datasetIndex===0) return null;
+                        const s = wfSteps[ctx.dataIndex];
+                        const kindLabel = s.kind==='total' ? 'Total (start)' : s.kind==='subtotal' ? 'Subtotal' : 'Reduction';
+                        return [
+                            `${kindLabel}: ${(s.kind==='sub'?'−':'')}${fCr(s.value)}`,
+                            `${(s.value/plData.totals.gmv*100).toFixed(1)}% of GMV` + (plData.totals.netSales ? ` · ${(s.value/plData.totals.netSales*100).toFixed(1)}% of Net Sales` : '')
+                        ];
+                    }
+                }
+            },
             datalabels:{
                 display:(ctx)=>ctx.datasetIndex===1,
                 anchor:(ctx)=>{ const k=wfSteps[ctx.dataIndex].kind; return k==='sub'?'center':'end'; },
@@ -1904,169 +2011,243 @@ new Chart('c-wf',{type:'bar',
     plugins:[wfConnector]
 });
 
-/* ── S3: GMV BY CHANNEL ── */
 const chFy=['fy23','fy24','fy25'], chLabels=['FY23','FY24','FY25'];
-new Chart('c-gmv-trend',{type:'bar',
-    data:{
-        labels:chLabels,
-        datasets: plData.channels.map((c,i)=>({
-            label:c.name,
-            data:chFy.map(f=>c.gmv[f]),
-            backgroundColor:[A,B,P,T][i],
-            borderRadius:4
-        }))
-    },
-    options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top',labels:{boxWidth:10,padding:8,font:{size:10.5}}}},
-        scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:crore}}}
-    }
-});
-new Chart('c-gmv-mix',{type:'doughnut',
-    data:{
-        labels:plData.channels.map(c=>c.name),
-        datasets:[{data:plData.channels.map(c=>c.gmv.fy25),backgroundColor:[A,B,P,T],borderWidth:0}]
-    },
-    options:{responsive:true,maintainAspectRatio:false,
-        plugins:{
-            legend:{position:'bottom',labels:{boxWidth:10,padding:7,font:{size:10}}},
-            tooltip:{callbacks:{label:ctx=>ctx.label+': ₹'+ctx.raw+' Cr ('+Math.round(ctx.raw/plData.totals.gmv*100)+'%)'}}
-        },
-        cutout:'62%'
-    }
-});
 
-/* ── S4: DISCOUNTS ── */
-new Chart('c-disc-rate',{type:'bar',
-    data:{
-        labels:plData.channels.map(c=>c.name.replace(' (Amazon/Flipkart)','').replace(' (Nykaa/Tira)','')),
-        datasets:[
-            {label:'FY24 %',data:plData.channels.map(c=>+(c.discountPct.fy24*100).toFixed(1)),backgroundColor:'rgba(96,165,250,0.55)',borderRadius:4},
-            {label:'FY25 %',data:plData.channels.map(c=>+(c.discountPct.fy25*100).toFixed(1)),backgroundColor:'rgba(248,113,113,0.65)',borderRadius:4}
-        ]
-    },
-    options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'}},
-        scales:{x:{grid:NG},y:{grid:GR,ticks:{callback:v=>v+'%'},min:0,max:35}}
-    }
-});
-new Chart('c-disc-trend',{type:'line',
-    data:{
-        labels:plData.discountTrend.labels,
-        datasets:[
-            {label:'D2C',                 data:plData.discountTrend.d2c, borderColor:A, backgroundColor:'rgba(200,148,74,0.08)', tension:.3, borderWidth:2, pointRadius:3},
-            {label:'Horizontal',          data:plData.discountTrend.horz,borderColor:B, backgroundColor:'rgba(96,165,250,0.08)', tension:.3, borderWidth:2, pointRadius:3},
-            {label:'Vertical',            data:plData.discountTrend.nyk, borderColor:P, backgroundColor:'rgba(167,139,250,0.08)',tension:.3, borderWidth:2, pointRadius:3},
-            {label:'Quick Commerce',      data:plData.discountTrend.qc,  borderColor:T, backgroundColor:'rgba(45,212,191,0.08)',  tension:.3, borderWidth:2, pointRadius:3}
-        ]
-    },
-    options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top',labels:{boxWidth:10,padding:8}}},
-        scales:{x:{grid:NG},y:{grid:GR,ticks:{callback:v=>v+'%'}}}
-    }
-});
+/* ═══════════ CHANNEL EXPLORER — one chart, many metrics ═══════════ */
 
-/* ── S6: DRILLDOWN CHARTS ── */
-new Chart('c-dd-qc',{type:'bar',
-    data:{
-        labels:['Blinkit','Zepto','Instamart'],
-        datasets:[{label:'GMV ₹Cr',data:[11,9,5],backgroundColor:T,borderRadius:4}]
+/* ── Timeline data (year/quarter/month) ── */
+const plTimeline = {
+    year: {
+        labels: ['FY23','FY24','FY25'],
+        gmv:      { d2c:[120,148,189], horz:[42,47,54],   nyk:[33,39,47],   qc:[6,14,25] },
+        netrev:   { d2c:[94,118,155],  horz:[37,41,46],   nyk:[24,30,37],   qc:[4,10,17.5] },
+        discount: { d2c:[22,20,18],    horz:[12,13,15],   nyk:[26,24,22],   qc:[34,32,30] },     // %
+        rcpct:    { d2c:[5.0,4.9,4.8], horz:[8.0,13.0,14.4], nyk:[3.8,4.0,4.1], qc:[1.5,2.0,2.3] }, // %
+        cogs:     { d2c:[34,36,40.7],  horz:[10.5,11.0,10.9], nyk:[7.5,8.6,9.7], qc:[1.3,3.5,4.7] },
+        fulfil:   { d2c:[17,18,21],    horz:[4.5,5.0,5.5], nyk:[2.8,3.2,3.5], qc:[0.4,0.7,1.0] },
+        adspend:  { d2c:[36,40,48],    horz:[24,26,28],   nyk:[12,13,14],   qc:[3,5,6] },
+        mer:      { d2c:[2.61,2.95,3.07], horz:[1.54,1.58,1.40], nyk:[2.00,2.31,2.51], qc:[1.33,2.00,2.85] },
+        cac:      { d2c:[520,500,480], horz:[800,750,720], nyk:[600,580,560], qc:[440,400,380] }
     },
-    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'₹'+ctx.raw+' Cr'}}},
-        scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG}}
-    }
-});
-new Chart('c-dd-nyk',{type:'bar',
-    data:{
-        labels:['Nykaa','Tira (Reliance)'],
-        datasets:[{label:'GMV ₹Cr',data:[43.2,3.8],backgroundColor:P,borderRadius:4}]
+    quarter: {
+        labels: ['Q1F24','Q2F24','Q3F24','Q4F24','Q1F25','Q2F25','Q3F25','Q4F25'],
+        gmv:      { d2c:[29,34,38,47,41,44,49,55], horz:[9,11,12,15,11,12,14,17], nyk:[8,9,10,12,9,11,12,15], qc:[1,3,4,6,4,6,7,8] },
+        netrev:   { d2c:[23,27,30,38,34,36,40,45], horz:[8,9,10,13,9,10,12,15],   nyk:[6,7,8,9,7,9,9,12],     qc:[0.7,2.0,2.7,4.2,2.8,4.2,4.9,5.6] },
+        discount: { d2c:[19,20,20,21,19,18,18,17], horz:[12,13,14,14,15,15,16,16], nyk:[25,24,24,23,23,22,21,21], qc:[34,33,32,32,31,30,30,29] },
+        rcpct:    { d2c:[5.1,5.0,4.9,4.8,4.9,4.8,4.8,4.7], horz:[12,13,13,14,14,14,14,15], nyk:[4.0,4.0,4.0,4.0,4.1,4.1,4.1,4.1], qc:[2.0,2.0,2.0,2.0,2.2,2.3,2.3,2.4] },
+        cogs:     { d2c:[8,9,9,10,9,10,10,11.7],   horz:[2.5,2.7,2.8,3.0,2.6,2.7,2.7,2.9], nyk:[1.9,2.1,2.2,2.4,2.2,2.3,2.4,2.8], qc:[0.6,0.8,1.0,1.1,1.1,1.1,1.2,1.3] },
+        fulfil:   { d2c:[4,4,5,5,5,5,5,6],         horz:[1.0,1.2,1.3,1.5,1.2,1.3,1.4,1.6], nyk:[0.7,0.8,0.8,0.9,0.8,0.9,0.9,0.9], qc:[0.1,0.2,0.2,0.2,0.2,0.3,0.3,0.2] },
+        adspend:  { d2c:[9,10,10,11,11,12,12,13],  horz:[6,6,7,7,7,7,7,7],         nyk:[3,3,3,4,3,4,4,3],       qc:[1,1,1,2,1,2,2,1] },
+        mer:      { d2c:[2.55,2.70,3.00,3.46,3.09,3.00,3.33,3.46], horz:[1.33,1.50,1.43,1.86,1.29,1.43,1.71,2.14], nyk:[2.00,2.33,2.67,2.25,2.33,2.25,2.25,4.00], qc:[0.70,2.00,2.70,2.10,2.80,2.10,2.45,5.60] },
+        cac:      { d2c:[510,505,500,495,490,485,480,475], horz:[770,760,750,740,730,725,720,715], nyk:[590,585,580,575,570,565,560,555], qc:[420,410,400,395,390,385,380,375] }
     },
-    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'₹'+ctx.raw+' Cr'}}},
-        scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG}}
+    month: {
+        labels: ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'],
+        gmv:      { d2c:[12,13,14,15,15,16,20,21,21,19,12,11], horz:[3,4,4,4,4,5,6,6,6,5,4,3], nyk:[3,3,3,4,4,4,5,5,5,5,3,3], qc:[1,1,2,2,2,2,3,3,3,3,2,1] },
+        netrev:   { d2c:[10,11,11,12,12,13,16,17,16,15,10,9], horz:[2.6,3.4,3.4,3.4,3.4,4.3,5.0,5.0,5.0,4.3,3.4,2.6], nyk:[2.3,2.3,2.3,3.1,3.1,3.1,3.9,3.9,3.8,3.9,2.3,2.3], qc:[0.7,0.7,1.4,1.4,1.4,1.4,2.1,2.1,2.1,2.1,1.4,0.7] },
+        discount: { d2c:[16,16,17,17,18,19,21,21,22,20,16,15], horz:[14,14,14,15,15,15,16,16,17,16,14,14], nyk:[20,21,21,21,22,22,23,23,24,22,21,20], qc:[28,28,29,29,30,30,31,31,32,31,29,28] },
+        rcpct:    { d2c:[4.6,4.6,4.7,4.7,4.8,4.8,4.9,4.9,5.0,4.9,4.7,4.6], horz:[13,13,14,14,14,14,15,15,15,15,14,13], nyk:[3.9,4.0,4.0,4.0,4.1,4.1,4.2,4.2,4.2,4.2,4.0,3.9], qc:[2.1,2.1,2.2,2.2,2.3,2.3,2.4,2.4,2.5,2.4,2.2,2.1] },
+        cogs:     { d2c:[2.6,2.7,2.8,3.0,3.0,3.2,4.1,4.4,4.4,4.0,2.6,2.4], horz:[0.7,0.8,0.8,0.8,0.8,0.9,1.1,1.2,1.2,1.1,0.8,0.7], nyk:[0.6,0.6,0.6,0.7,0.7,0.7,0.9,1.0,1.0,0.9,0.6,0.6], qc:[0.2,0.2,0.3,0.3,0.4,0.4,0.6,0.6,0.6,0.5,0.3,0.2] },
+        fulfil:   { d2c:[1.3,1.4,1.5,1.6,1.6,1.7,2.2,2.3,2.3,2.1,1.3,1.2], horz:[0.3,0.4,0.4,0.4,0.4,0.5,0.6,0.6,0.6,0.5,0.4,0.3], nyk:[0.2,0.2,0.2,0.3,0.3,0.3,0.4,0.4,0.4,0.4,0.2,0.2], qc:[0.05,0.05,0.08,0.08,0.08,0.08,0.12,0.12,0.12,0.12,0.08,0.05] },
+        adspend:  { d2c:[3.2,3.4,3.6,3.8,3.9,4.0,4.7,5.0,5.0,4.6,3.4,3.2], horz:[1.9,2.0,2.1,2.2,2.3,2.3,2.7,2.9,2.9,2.7,2.0,1.9], nyk:[0.9,1.0,1.0,1.1,1.1,1.2,1.4,1.5,1.5,1.4,1.0,0.9], qc:[0.4,0.4,0.4,0.5,0.5,0.5,0.6,0.6,0.6,0.6,0.4,0.4] },
+        mer:      { d2c:[3.13,3.24,3.06,3.16,3.08,3.25,3.40,3.40,3.20,3.26,2.94,2.81], horz:[1.37,1.70,1.62,1.55,1.48,1.87,1.85,1.72,1.72,1.59,1.70,1.37], nyk:[2.56,2.30,2.30,2.82,2.82,2.58,2.79,2.60,2.53,2.79,2.30,2.56], qc:[1.75,1.75,3.50,2.80,2.80,2.80,3.50,3.50,3.50,3.50,3.50,1.75] },
+        cac:      { d2c:[490,488,485,483,480,478,475,473,470,475,478,482], horz:[730,728,725,723,720,718,715,712,710,715,720,725], nyk:[570,568,565,563,560,558,555,553,550,555,560,565], qc:[395,390,385,380,378,375,370,368,365,370,375,382] }
     }
-});
-new Chart('c-dd-horz',{type:'bar',
-    data:{
-        labels:['Amazon','Flipkart'],
-        datasets:[{label:'GMV ₹Cr',data:[38,16],backgroundColor:B,borderRadius:4}]
-    },
-    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'₹'+ctx.raw+' Cr'}}},
-        scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG}}
-    }
-});
+};
 
-/* ── S7: NET REVENUE BY CHANNEL ── */
-// Derive net revenue per channel from GMV × (1−disc) for FY23/24/25
-const fy25disc = { d2c:0.18, horz:0.15, nyk:0.22, qc:0.30 };
-const fy24disc = { d2c:0.20, horz:0.13, nyk:0.24, qc:0.32 };
-const fy23disc = { d2c:0.22, horz:0.12, nyk:0.26, qc:0.34 };
-const nrYears = plData.channels.map(c => [
-    +(c.gmv.fy23 * (1-fy23disc[c.key])).toFixed(1),
-    +(c.gmv.fy24 * (1-fy24disc[c.key])).toFixed(1),
-    +(c.gmv.fy25 * (1-fy25disc[c.key])).toFixed(1)
-]);
-new Chart('c-netrev',{type:'bar',
-    data:{
-        labels:chLabels,
-        datasets: plData.channels.map((c,i)=>({
-            label:c.name,
-            data: nrYears[i],
-            backgroundColor:[A,B,P,T][i],
-            borderRadius:4
-        }))
-    },
-    options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top',labels:{boxWidth:10,padding:8,font:{size:10.5}}}},
-        scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:crore}}}
-    }
-});
+/* ── Metric metadata ── */
+const metricDefs = {
+    gmv:      { label:'GMV',           short:'GMV',          unit:'₹Cr',   stacked:true,  yticks:crore,        fmt:v=>`₹${(+v).toLocaleString('en-IN',{maximumFractionDigits:1})} Cr`, color:A },
+    netrev:   { label:'Net Revenue',   short:'Net Rev',      unit:'₹Cr',   stacked:true,  yticks:crore,        fmt:v=>`₹${(+v).toLocaleString('en-IN',{maximumFractionDigits:1})} Cr`, color:T },
+    discount: { label:'Discount %',    short:'Discount',     unit:'%',     stacked:false, yticks:v=>v+'%',     fmt:v=>`${(+v).toFixed(1)}%`, color:R },
+    rcpct:    { label:'R&C %',         short:'R&C %',        unit:'%',     stacked:false, yticks:v=>v+'%',     fmt:v=>`${(+v).toFixed(2)}%`, color:R },
+    cogs:     { label:'COGS',          short:'COGS',         unit:'₹Cr',   stacked:true,  yticks:crore,        fmt:v=>`₹${(+v).toLocaleString('en-IN',{maximumFractionDigits:2})} Cr`, color:B },
+    fulfil:   { label:'Fulfilment',    short:'Fulfilment',   unit:'₹Cr',   stacked:true,  yticks:crore,        fmt:v=>`₹${(+v).toLocaleString('en-IN',{maximumFractionDigits:2})} Cr`, color:P },
+    adspend:  { label:'Adspend',       short:'Adspend',      unit:'₹Cr',   stacked:true,  yticks:crore,        fmt:v=>`₹${(+v).toLocaleString('en-IN',{maximumFractionDigits:1})} Cr`, color:Y },
+    mer:      { label:'MER',           short:'MER',          unit:'×',     stacked:false, yticks:v=>v.toFixed(1)+'×', fmt:v=>`${(+v).toFixed(2)}×`, color:G },
+    cac:      { label:'CAC',           short:'CAC',          unit:'₹',     stacked:false, yticks:v=>'₹'+v,     fmt:v=>`₹${(+v).toLocaleString('en-IN')}`, color:AL }
+};
 
-/* ── S8: ADSPEND LINKAGE ── */
-new Chart('c-mer',{type:'bar',
-    data:{
-        labels:plData.channels.map(c=>c.name.split(' (')[0]),
-        datasets:[
-            {label:'MER (Net Sales ÷ Adspend)',data:plData.channels.map(c=>c.mer),backgroundColor:plData.channels.map(c=>c.mer>=2?G:Y),borderRadius:4},
-            {label:'Bench (2.0)',data:plData.channels.map(()=>2),type:'line',borderColor:'rgba(96,165,250,.55)',borderDash:[5,5],borderWidth:1.5,pointRadius:0,fill:false}
-        ]
-    },
-    options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+(typeof ctx.raw==='number'?ctx.raw.toFixed(2):ctx.raw)}}},
-        scales:{x:{grid:NG},y:{grid:GR,min:0,suggestedMax:4}}
-    }
-});
-new Chart('c-cac',{type:'bar',
-    data:{
-        labels:plData.channels.map(c=>c.name.split(' (')[0]),
-        datasets:[{label:'CAC (₹/new customer)',data:plData.channels.map(c=>c.cac),backgroundColor:[A,B,P,T],borderRadius:4}]
-    },
-    options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'₹'+ctx.raw+' / cust'}}},
-        scales:{x:{grid:NG},y:{grid:GR,ticks:{callback:v=>'₹'+v}}}
-    }
-});
+const channelMeta = {
+    d2c:  { name:'D2C',                          color:A },
+    horz: { name:'Horizontal (Amazon/Flipkart)', color:B },
+    nyk:  { name:'Vertical (Nykaa/Tira)',        color:P },
+    qc:   { name:'Quick Commerce',               color:T }
+};
 
-/* ── S9: R&C ── */
-new Chart('c-rc',{type:'bar',
-    data:{
-        labels:plData.channels.map(c=>c.name.split(' (')[0]),
-        datasets:[
-            {label:'Actual % of Net Rev', data:plData.channels.map(c=>+(((c.returnsValue+c.cancelValue)/c.netRev)*100).toFixed(1)),
-             backgroundColor:plData.channels.map(c=>{
-                 const actual=(c.returnsValue+c.cancelValue)/c.netRev;
-                 return actual > plData.benchmarks.returnsPct[c.key] ? R : G;
-             }), borderRadius:4},
-            {label:'Industry Benchmark %', data:plData.channels.map(c=>+(plData.benchmarks.returnsPct[c.key]*100).toFixed(1)),
-             backgroundColor:'rgba(96,165,250,0.35)', borderRadius:4}
-        ]
-    },
-    options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'}},
-        scales:{x:{grid:NG},y:{grid:GR,ticks:{callback:v=>v+'%'}}}
+/* ── Explorer state + factory ── */
+const xState = {
+    metric:  'gmv',
+    period:  'year',
+    channels:{ d2c:true, horz:true, nyk:true, qc:true }
+};
+let xChart = null;
+
+function buildExplorer(){
+    if (xChart) xChart.destroy();
+    const meta = metricDefs[xState.metric];
+    const tl   = plTimeline[xState.period];
+    const visibleKeys = Object.keys(xState.channels).filter(k => xState.channels[k]);
+    const datasets = visibleKeys.map(k => ({
+        label: channelMeta[k].name,
+        data: tl[xState.metric][k],
+        backgroundColor: channelMeta[k].color,
+        borderColor: channelMeta[k].color,
+        borderRadius: 4,
+        ...(meta.stacked ? {} : { borderRadius:5 })
+    }));
+
+    xChart = new Chart('c-explorer', {
+        type: 'bar',
+        data: { labels: tl.labels, datasets },
+        options: {
+            responsive:true, maintainAspectRatio:false,
+            interaction:{ mode:'index', intersect:false },
+            plugins:{
+                legend:{ display:false },
+                tooltip:{
+                    callbacks:{
+                        title: items => items[0].label + ' · ' + meta.label,
+                        label: ctx => `  ${ctx.dataset.label}: ${meta.fmt(ctx.parsed.y)}`,
+                        footer: items => {
+                            if (!meta.stacked) return null;
+                            const total = items.reduce((s,i)=>s+i.parsed.y, 0);
+                            return `Σ Total: ${meta.fmt(total)}`;
+                        }
+                    }
+                }
+            },
+            scales:{
+                x:{ stacked:meta.stacked, grid:NG, ticks:{font:{weight:'500',size:11}} },
+                y:{ stacked:meta.stacked, grid:GR, ticks:{callback:meta.yticks, font:{size:10.5}}, beginAtZero:true }
+            }
+        }
+    });
+
+    updateXKpis();
+    updateXInsight();
+}
+
+/* ── KPI strip auto-derived from current metric × visible channels × last period ── */
+function updateXKpis(){
+    const el = document.getElementById('x-kpis');
+    if (!el) return;
+    const meta = metricDefs[xState.metric];
+    const tl   = plTimeline[xState.period];
+    const last = tl.labels.length - 1;
+    const visibleKeys = Object.keys(xState.channels).filter(k => xState.channels[k]);
+    el.innerHTML = visibleKeys.map(k => {
+        const series = tl[xState.metric][k];
+        const cur  = series[last];
+        const prev = series[last-1];
+        const delta = prev !== undefined && prev !== 0 ? ((cur-prev)/Math.abs(prev)*100) : null;
+        const deltaStr = delta === null ? '' :
+            (delta >= 0 ? '<span class="pos">↑ ' : '<span class="neg">↓ ') + Math.abs(delta).toFixed(1) + '%</span>';
+        return `<div class="xk" style="--xc:${channelMeta[k].color}">
+            <div class="xk-l"><span class="xk-dot"></span>${channelMeta[k].name.split(' (')[0]}</div>
+            <div class="xk-v">${meta.fmt(cur)}</div>
+            <div class="xk-c">${tl.labels[last]} ${deltaStr ? '· '+deltaStr : ''}</div>
+        </div>`;
+    }).join('');
+}
+
+/* ── Smart insight text ── */
+function updateXInsight(){
+    const el = document.getElementById('x-insight');
+    if (!el) return;
+    const meta = metricDefs[xState.metric];
+    const tl = plTimeline[xState.period];
+    const last = tl.labels.length - 1;
+    const visibleKeys = Object.keys(xState.channels).filter(k => xState.channels[k]);
+    if (visibleKeys.length === 0) { el.innerHTML = '<strong>No channels selected.</strong> Toggle channel chips above to see data.'; return; }
+    if (meta.stacked) {
+        const total = visibleKeys.reduce((s,k)=>s + tl[xState.metric][k][last], 0);
+        const top = visibleKeys.map(k=>[k, tl[xState.metric][k][last]]).sort((a,b)=>b[1]-a[1])[0];
+        el.innerHTML = `<strong>${tl.labels[last]} ${meta.label}:</strong> Σ ${meta.fmt(total)} across selected channels. ${channelMeta[top[0]].name} leads at ${meta.fmt(top[1])} (${(top[1]/total*100).toFixed(1)}% share).`;
+    } else {
+        const ranked = visibleKeys.map(k=>[k, tl[xState.metric][k][last]]).sort((a,b)=>b[1]-a[1]);
+        const high = ranked[0], low = ranked[ranked.length-1];
+        el.innerHTML = `<strong>${tl.labels[last]} ${meta.label}:</strong> ${channelMeta[high[0]].name} highest at ${meta.fmt(high[1])} · ${channelMeta[low[0]].name} lowest at ${meta.fmt(low[1])}.`;
     }
-});
+}
+
+/* ── Wire up chip event handlers ── */
+document.querySelectorAll('.x-metric').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.x-metric').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    xState.metric = btn.dataset.metric;
+    buildExplorer();
+}));
+document.querySelectorAll('.x-period').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.x-period').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    xState.period = btn.dataset.period;
+    buildExplorer();
+}));
+document.querySelectorAll('.chip.toggleable').forEach(btn => btn.addEventListener('click', () => {
+    const k = btn.dataset.channel;
+    xState.channels[k] = !xState.channels[k];
+    btn.classList.toggle('active', xState.channels[k]);
+    buildExplorer();
+}));
+
+buildExplorer();
+
+/* ═══════════ PLATFORM BREAKDOWN — unified per-platform table ═══════════ */
+const platformData = [
+    { key:'d2c',  name:'D2C',                          icon:'wallet', color:A, gmv:189, share:60, yoy:'↑ 28%',
+      platforms:[
+        { name:'Shopify (mcaffeine.com)', gmv:170, take:0, disc:18, contract:'N/A (own site)',         sku:'Coffee Body Scrub 100g · ₹14 Cr' },
+        { name:'Mobile app + others',     gmv:19,  take:0, disc:17, contract:'N/A (own app)',          sku:'Sweet Escape Lotion · ₹2.1 Cr' }
+      ]},
+    { key:'horz', name:'Horizontal (Amazon/Flipkart)', icon:'store',  color:B, gmv:54,  share:17, yoy:'↑ 14%',
+      platforms:[
+        { name:'Amazon',   gmv:38, take:17, disc:14, contract:'T+15d (consistent)',          sku:'Coffee Body Scrub 200g · ₹6.8 Cr · #1' },
+        { name:'Flipkart', gmv:16, take:18, disc:17, contract:'T+30d ctr / T+44d obs',       sku:'Coffee Eye Patches · ₹2.0 Cr' }
+      ]},
+    { key:'nyk',  name:'Vertical Beauty (Nykaa/Tira)', icon:'sparkle',color:P, gmv:47,  share:15, yoy:'↑ 19%',
+      platforms:[
+        { name:'Nykaa',           gmv:43.2, take:25, disc:22, contract:'T+45d ctr / T+72d obs', sku:'Caffeine Eye Cream 30ml · ₹3.4 Cr' },
+        { name:'Tira (Reliance)', gmv:3.8,  take:22, disc:20, contract:'T+45d ctr',             sku:'Coffee Face Wash · ₹0.6 Cr' }
+      ]},
+    { key:'qc',   name:'Quick Commerce',               icon:'bolt',   color:T, gmv:25,  share:8,  yoy:'↑ 84%',
+      platforms:[
+        { name:'Blinkit',   gmv:11, take:28, disc:30, contract:'T+30d ctr / T+58d obs', sku:'Coffee Body Wash 200ml · ₹2.1 Cr' },
+        { name:'Zepto',     gmv:9,  take:30, disc:32, contract:'T+30d ctr / T+45d obs', sku:'Caffeine Face Wash · ₹1.6 Cr' },
+        { name:'Instamart', gmv:5,  take:26, disc:28, contract:'T+30d ctr / T+40d obs', sku:'Coffee Body Lotion · ₹0.9 Cr' }
+      ]}
+];
+
+(function renderPlatforms(){
+    const el = document.getElementById('pf-list');
+    if (!el) return;
+    const maxGmv = Math.max(...platformData.flatMap(c => c.platforms.map(p => p.gmv)));
+    el.innerHTML = platformData.map(c => `
+        <div class="pf-channel" style="--ch-color:${c.color}">
+            <div class="pf-channel-head">
+                <span class="pf-channel-icon"><svg class="icon"><use href="#i-${c.icon}"/></svg></span>
+                <div class="pf-channel-meta">
+                    <div class="pf-channel-name">${c.name}</div>
+                    <div class="pf-channel-stats">₹${c.gmv} Cr · ${c.share}% of total GMV · YoY ${c.yoy}</div>
+                </div>
+                <span class="pf-channel-share">${c.share}%</span>
+            </div>
+            <div class="pf-rows">
+                ${c.platforms.map(p => `
+                    <div class="pf-row" title="${p.name} · ₹${p.gmv} Cr · ${(p.gmv/c.gmv*100).toFixed(0)}% of channel">
+                        <div class="pf-name">${p.name}</div>
+                        <div class="pf-barwrap"><div class="pf-bar" style="width:${(p.gmv/maxGmv*100).toFixed(1)}%;background:${c.color}"></div></div>
+                        <div class="pf-gmv">₹${p.gmv} Cr</div>
+                        <div><span class="pf-tag">T ${p.take}%</span></div>
+                        <div><span class="pf-tag">D ${p.disc}%</span></div>
+                        <div class="pf-contract">${p.contract}</div>
+                        <div class="pf-sku">${p.sku}</div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `).join('');
+})();
 
 /* ── S10: COGS BREAKDOWN ── */
 new Chart('c-cogs-split',{type:'bar',
@@ -2080,7 +2261,17 @@ new Chart('c-cogs-split',{type:'bar',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top',labels:{boxWidth:10,padding:8}}},
+        plugins:{
+            legend:{position:'top',labels:{boxWidth:10,padding:8}},
+            tooltip:{
+                mode:'index', intersect:false,
+                callbacks:{
+                    title: items => items[0].label + ' · COGS Breakdown',
+                    label: ctx => `  ${ctx.dataset.label}: ${fCr(ctx.parsed.y)}`,
+                    footer: ttTotalCr
+                }
+            }
+        },
         scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:crore}}}
     }
 });
@@ -2092,7 +2283,12 @@ new Chart('c-cogs-mix',{type:'doughnut',
     options:{responsive:true,maintainAspectRatio:false,
         plugins:{
             legend:{position:'bottom',labels:{boxWidth:10,padding:7,font:{size:10}}},
-            tooltip:{callbacks:{label:ctx=>ctx.label+': ₹'+ctx.raw+' Cr ('+Math.round(ctx.raw/plData.totals.cogs*100)+'%)'}}
+            tooltip:{
+                callbacks:{
+                    label: ctx => ` ${ctx.label}: ${fCr(ctx.raw)} · ${fPct(ctx.raw/plData.totals.cogs*100)} of FY25 COGS`,
+                    footer: () => 'Total FY25 COGS: ' + fCr(plData.totals.cogs)
+                }
+            }
         },
         cutout:'62%'
     }
@@ -2129,7 +2325,17 @@ new Chart('c-fulfil-pct',{type:'bar',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'}},
+        plugins:{
+            legend:{position:'top'},
+            tooltip:{
+                mode:'index', intersect:false,
+                callbacks:{
+                    title: items => items[0].label + ' · Fulfilment % of NMV',
+                    label: ctx => `  ${ctx.dataset.label}: ${fPct(ctx.parsed.y)}`,
+                    footer: items => 'Total Fulfilment: ' + fPct(items.reduce((s,i)=>s+i.parsed.y,0))
+                }
+            }
+        },
         scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:v=>v+'%'}}}
     }
 });
@@ -2139,7 +2345,16 @@ new Chart('c-fulfil-abs',{type:'bar',
         datasets:[{label:'Fulfilment ₹Cr',data:plData.channels.map(c=>c.fulfilAbs),backgroundColor:[A,B,P,T],borderRadius:4}]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'₹'+ctx.raw+' Cr'}}},
+        plugins:{
+            legend:{display:false},
+            tooltip:{
+                callbacks:{
+                    title: items => items[0].label + ' · Absolute Fulfilment',
+                    label: ctx => `  ${fCr(ctx.parsed.y)} · ${fPct(ctx.parsed.y/plData.totals.fulfilment*100)} of total fulfilment`,
+                    footer: () => 'Total fulfilment burn: ' + fCr(plData.totals.fulfilment)
+                }
+            }
+        },
         scales:{x:{grid:NG},y:{grid:GR,ticks:{callback:crore}}}
     }
 });
@@ -2175,8 +2390,23 @@ new Chart('c-revc',{type:'bar',
         datasets:[{label:'Revenue ₹Cr',data:[233,239,200,350,350,500,1970],backgroundColor:[B,A,B,B,T,B,B],borderRadius:4}]
     },
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false}},
-        scales:{x:{grid:GR},y:{grid:NG}}
+        plugins:{
+            legend:{display:false},
+            tooltip:{
+                callbacks:{
+                    title: items => items[0].label.replace('\n', ' '),
+                    label: ctx => '  Revenue (TTM): ' + fCr(ctx.parsed.x),
+                    afterLabel: ctx => {
+                        const mcA = 239;
+                        const v = ctx.parsed.x;
+                        if (Math.abs(v - mcA) < 0.5) return 'mcAFFEINE baseline · ↑ 21% YoY';
+                        const ratio = v / mcA;
+                        return ratio > 1 ? `${ratio.toFixed(1)}× mcAFFEINE's revenue` : `${(ratio*100).toFixed(0)}% of mcAFFEINE's revenue`;
+                    }
+                }
+            }
+        },
+        scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG}}
     }
 });
 
@@ -2186,7 +2416,22 @@ new Chart('c-mgm',{type:'bar',
         datasets:[{label:'Gross Margin %',data:[55,60,62,68,65,72.5,70],backgroundColor:[B,B,B,B,B,A,T],borderRadius:4}]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false}},
+        plugins:{
+            legend:{display:false},
+            tooltip:{
+                callbacks:{
+                    title: items => items[0].label,
+                    label: ctx => '  Gross Margin: ' + fPct(ctx.parsed.y),
+                    afterLabel: ctx => {
+                        const mcA = 72.5;
+                        const v = ctx.parsed.y;
+                        if (Math.abs(v - mcA) < 0.2) return 'mcAFFEINE baseline · above D2C BPC avg (~64%)';
+                        const diff = (v - mcA).toFixed(1);
+                        return diff > 0 ? `+${diff} pp vs mcAFFEINE` : `${diff} pp vs mcAFFEINE`;
+                    }
+                }
+            }
+        },
         scales:{y:{grid:GR,min:45,ticks:{callback:v=>v+'%'}},x:{grid:NG}}
     }
 });
@@ -2196,7 +2441,18 @@ new Chart('c-scrubs',{type:'doughnut',
         labels:['mcAFFEINE','Bombay Shaving Co.','St. Botanica','Mamaearth','Others'],
         datasets:[{data:[31,18,13,12,26],backgroundColor:[A,B,P,Y,'#363650'],borderWidth:0}]
     },
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10}}},cutout:'65%'}
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{
+            legend:{position:'bottom',labels:{boxWidth:10}},
+            tooltip:{
+                callbacks:{
+                    label: ctx => ` ${ctx.label}: ${fPct(ctx.raw)} share`,
+                    footer: () => 'Body Scrubs — D2C category (illustrative)'
+                }
+            }
+        },
+        cutout:'65%'
+    }
 });
 
 new Chart('c-facew',{type:'doughnut',
@@ -2204,7 +2460,18 @@ new Chart('c-facew',{type:'doughnut',
         labels:['Mamaearth','mcAFFEINE','Biotique','Plum','Others'],
         datasets:[{data:[28,20,16,14,22],backgroundColor:[Y,A,P,B,'#363650'],borderWidth:0}]
     },
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10}}},cutout:'65%'}
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{
+            legend:{position:'bottom',labels:{boxWidth:10}},
+            tooltip:{
+                callbacks:{
+                    label: ctx => ` ${ctx.label}: ${fPct(ctx.raw)} share`,
+                    footer: () => 'Face Wash — D2C category (illustrative)'
+                }
+            }
+        },
+        cutout:'65%'
+    }
 });
 
 /* ════ MODULE 3 ════ */
@@ -2218,7 +2485,21 @@ new Chart('c-mktgpct',{type:'line',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'}},
+        plugins:{
+            legend:{position:'top'},
+            tooltip:{
+                mode:'index', intersect:false,
+                callbacks:{
+                    label: ctx => `  ${ctx.dataset.label}: ${fPct(ctx.parsed.y)}`,
+                    footer: items => {
+                        if (items.length<2) return null;
+                        const mcA = items[0].parsed.y, bench = items[1].parsed.y;
+                        const gap = (mcA - bench).toFixed(1);
+                        return `Gap vs industry: ${gap > 0 ? '+' : ''}${gap} pp`;
+                    }
+                }
+            }
+        },
         scales:{y:{grid:GR,min:15,ticks:{callback:v=>v+'%'}},x:{grid:NG}}
     }
 });
@@ -2228,7 +2509,18 @@ new Chart('c-chanpie',{type:'doughnut',
         labels:['Influencer / Creator','Meta (FB/IG)','Google Ads','Amazon / Nykaa Ads','SMS · Email · SEO'],
         datasets:[{data:[35,27,19,13,6],backgroundColor:[P,B,Y,A,T],borderWidth:0}]
     },
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10}}},cutout:'62%'}
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{
+            legend:{position:'bottom',labels:{boxWidth:10}},
+            tooltip:{
+                callbacks:{
+                    label: ctx => ` ${ctx.label}: ${fPct(ctx.raw)} of marketing spend · ${fCr(ctx.raw/100*95.8)}`,
+                    footer: () => 'Total FY25 marketing: ₹95.8 Cr'
+                }
+            }
+        },
+        cutout:'62%'
+    }
 });
 
 const mths=['Dec-24','Jan-25','Feb-25','Mar-25','Apr-25','May-25'];
@@ -2243,7 +2535,17 @@ new Chart('c-chantrnd',{type:'bar',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'}},
+        plugins:{
+            legend:{position:'top'},
+            tooltip:{
+                mode:'index', intersect:false,
+                callbacks:{
+                    title: items => items[0].label + ' · Marketing channel spend',
+                    label: ctx => `  ${ctx.dataset.label}: ${fCr(ctx.parsed.y)}`,
+                    footer: ttTotalCr
+                }
+            }
+        },
         scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:crore}}}
     }
 });
@@ -2257,7 +2559,20 @@ new Chart('c-meta',{type:'line',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'}},
+        plugins:{
+            legend:{position:'top'},
+            tooltip:{
+                mode:'index', intersect:false,
+                callbacks:{
+                    label: ctx => `  ${ctx.dataset.label}: ${fCr(ctx.parsed.y)}`,
+                    footer: items => {
+                        if (items.length<2) return null;
+                        const gap = (items[0].parsed.y - items[1].parsed.y).toFixed(2);
+                        return `Gap vs benchmark: ${gap > 0 ? '+' : ''}${gap} Cr`;
+                    }
+                }
+            }
+        },
         scales:{y:{grid:GR,ticks:{callback:crore}},x:{grid:NG}}
     }
 });
@@ -2270,7 +2585,15 @@ new Chart('c-qcomm',{type:'bar',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false}},
+        plugins:{
+            legend:{display:false},
+            tooltip:{
+                callbacks:{
+                    title: items => items[0].label,
+                    label: ctx => '  Quick Commerce penetration: ' + fPct(ctx.parsed.y) + ' of urban orders'
+                }
+            }
+        },
         scales:{y:{grid:GR,ticks:{callback:v=>v+'%'},title:{display:true,text:'% of Urban Orders',font:{size:10},color:'#606080'}},x:{grid:NG}}
     }
 });
@@ -2287,7 +2610,22 @@ new Chart('c-sent',{type:'line',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'}},
+        plugins:{
+            legend:{position:'top'},
+            tooltip:{
+                mode:'index', intersect:false,
+                callbacks:{
+                    title: items => items[0].label + ' · Sentiment scores',
+                    label: ctx => `  ${ctx.dataset.label}: ${fScore(ctx.parsed.y)}`,
+                    footer: items => {
+                        const scores = items.map(i=>i.parsed.y);
+                        const high = Math.max(...scores).toFixed(1);
+                        const low = Math.min(...scores).toFixed(1);
+                        return `Gap: ${(high-low).toFixed(1)} pts (high ${high} · low ${low})`;
+                    }
+                }
+            }
+        },
         scales:{y:{grid:GR,min:2.5,max:5,ticks:{callback:v=>v+'/5'}},x:{grid:NG}}
     }
 });
@@ -2302,7 +2640,17 @@ new Chart('c-peprev',{type:'bar',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'top'}},
+        plugins:{
+            legend:{position:'top'},
+            tooltip:{
+                mode:'index', intersect:false,
+                callbacks:{
+                    title: items => items[0].label + ' · Pep Group revenue',
+                    label: ctx => `  ${ctx.dataset.label}: ${fCr(ctx.parsed.y)}`,
+                    footer: ttTotalCr
+                }
+            }
+        },
         scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:crore}}}
     }
 });
@@ -2315,7 +2663,22 @@ new Chart('c-peploss',{type:'bar',
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'Net Loss: ₹'+ctx.raw+' Cr'}}},
+        plugins:{
+            legend:{display:false},
+            tooltip:{
+                callbacks:{
+                    title: items => items[0].label,
+                    label: ctx => '  Net Loss: ' + fCr(ctx.parsed.y),
+                    afterLabel: ctx => {
+                        const prev = ctx.dataIndex === 0 ? null : ctx.dataset.data[ctx.dataIndex-1];
+                        if (prev === null) return null;
+                        const delta = ctx.parsed.y - prev;
+                        const pct = (delta/prev*100).toFixed(1);
+                        return delta < 0 ? `↓ ${Math.abs(pct)}% improvement vs prior year` : `↑ ${pct}% deterioration vs prior year`;
+                    }
+                }
+            }
+        },
         scales:{y:{grid:GR,ticks:{callback:crore}},x:{grid:NG}}
     }
 });
