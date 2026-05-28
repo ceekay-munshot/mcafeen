@@ -1015,6 +1015,20 @@
                         <button class="chip toggleable active" data-channel="nyk"  style="--cd:#b5a4f5"><span class="dot"></span>Vertical</button>
                         <button class="chip toggleable active" data-channel="qc"   style="--cd:#4dd4be"><span class="dot"></span>Quick Commerce</button>
                     </div>
+                    <div class="chip-row" id="year-scope-row" style="display:none">
+                        <span class="chip-label">Year scope</span>
+                        <button class="chip x-year" data-year="FY23">FY23</button>
+                        <button class="chip x-year" data-year="FY24">FY24</button>
+                        <button class="chip x-year active" data-year="FY25">FY25</button>
+                        <button class="chip x-year" data-year="FY26">FY26</button>
+                        <span class="chip-divider"></span>
+                        <span class="chip-label" style="margin-left:0">Quarter</span>
+                        <button class="chip x-quarter active" data-quarter="all">All quarters</button>
+                        <button class="chip x-quarter" data-quarter="0">Q1</button>
+                        <button class="chip x-quarter" data-quarter="1">Q2</button>
+                        <button class="chip x-quarter" data-quarter="2">Q3</button>
+                        <button class="chip x-quarter" data-quarter="3">Q4</button>
+                    </div>
                 </div>
 
                 <!-- KPI strip (driven by current metric × period × visible channels) -->
@@ -1022,7 +1036,7 @@
                     <!-- populated by JS -->
                 </div>
 
-                <div class="cw" style="margin-top:14px"><canvas id="c-explorer" height="280"></canvas></div>
+                <div class="cw x-chart-wrap" style="margin-top:14px;position:relative;height:340px"><canvas id="c-explorer"></canvas></div>
                 <div class="x-insight" id="x-insight"></div>
             </div>
 
@@ -2015,45 +2029,64 @@ const chFy=['fy23','fy24','fy25'], chLabels=['FY23','FY24','FY25'];
 
 /* ═══════════ CHANNEL EXPLORER — one chart, many metrics ═══════════ */
 
-/* ── Timeline data (year/quarter/month) ── */
-const plTimeline = {
-    year: {
-        labels: ['FY23','FY24','FY25'],
-        gmv:      { d2c:[120,148,189], horz:[42,47,54],   nyk:[33,39,47],   qc:[6,14,25] },
-        netrev:   { d2c:[94,118,155],  horz:[37,41,46],   nyk:[24,30,37],   qc:[4,10,17.5] },
-        discount: { d2c:[22,20,18],    horz:[12,13,15],   nyk:[26,24,22],   qc:[34,32,30] },     // %
-        rcpct:    { d2c:[5.0,4.9,4.8], horz:[8.0,13.0,14.4], nyk:[3.8,4.0,4.1], qc:[1.5,2.0,2.3] }, // %
-        cogs:     { d2c:[34,36,40.7],  horz:[10.5,11.0,10.9], nyk:[7.5,8.6,9.7], qc:[1.3,3.5,4.7] },
-        fulfil:   { d2c:[17,18,21],    horz:[4.5,5.0,5.5], nyk:[2.8,3.2,3.5], qc:[0.4,0.7,1.0] },
-        adspend:  { d2c:[36,40,48],    horz:[24,26,28],   nyk:[12,13,14],   qc:[3,5,6] },
-        mer:      { d2c:[2.61,2.95,3.07], horz:[1.54,1.58,1.40], nyk:[2.00,2.31,2.51], qc:[1.33,2.00,2.85] },
-        cac:      { d2c:[520,500,480], horz:[800,750,720], nyk:[600,580,560], qc:[440,400,380] }
-    },
-    quarter: {
-        labels: ['Q1F24','Q2F24','Q3F24','Q4F24','Q1F25','Q2F25','Q3F25','Q4F25'],
-        gmv:      { d2c:[29,34,38,47,41,44,49,55], horz:[9,11,12,15,11,12,14,17], nyk:[8,9,10,12,9,11,12,15], qc:[1,3,4,6,4,6,7,8] },
-        netrev:   { d2c:[23,27,30,38,34,36,40,45], horz:[8,9,10,13,9,10,12,15],   nyk:[6,7,8,9,7,9,9,12],     qc:[0.7,2.0,2.7,4.2,2.8,4.2,4.9,5.6] },
-        discount: { d2c:[19,20,20,21,19,18,18,17], horz:[12,13,14,14,15,15,16,16], nyk:[25,24,24,23,23,22,21,21], qc:[34,33,32,32,31,30,30,29] },
-        rcpct:    { d2c:[5.1,5.0,4.9,4.8,4.9,4.8,4.8,4.7], horz:[12,13,13,14,14,14,14,15], nyk:[4.0,4.0,4.0,4.0,4.1,4.1,4.1,4.1], qc:[2.0,2.0,2.0,2.0,2.2,2.3,2.3,2.4] },
-        cogs:     { d2c:[8,9,9,10,9,10,10,11.7],   horz:[2.5,2.7,2.8,3.0,2.6,2.7,2.7,2.9], nyk:[1.9,2.1,2.2,2.4,2.2,2.3,2.4,2.8], qc:[0.6,0.8,1.0,1.1,1.1,1.1,1.2,1.3] },
-        fulfil:   { d2c:[4,4,5,5,5,5,5,6],         horz:[1.0,1.2,1.3,1.5,1.2,1.3,1.4,1.6], nyk:[0.7,0.8,0.8,0.9,0.8,0.9,0.9,0.9], qc:[0.1,0.2,0.2,0.2,0.2,0.3,0.3,0.2] },
-        adspend:  { d2c:[9,10,10,11,11,12,12,13],  horz:[6,6,7,7,7,7,7,7],         nyk:[3,3,3,4,3,4,4,3],       qc:[1,1,1,2,1,2,2,1] },
-        mer:      { d2c:[2.55,2.70,3.00,3.46,3.09,3.00,3.33,3.46], horz:[1.33,1.50,1.43,1.86,1.29,1.43,1.71,2.14], nyk:[2.00,2.33,2.67,2.25,2.33,2.25,2.25,4.00], qc:[0.70,2.00,2.70,2.10,2.80,2.10,2.45,5.60] },
-        cac:      { d2c:[510,505,500,495,490,485,480,475], horz:[770,760,750,740,730,725,720,715], nyk:[590,585,580,575,570,565,560,555], qc:[420,410,400,395,390,385,380,375] }
-    },
-    month: {
-        labels: ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'],
-        gmv:      { d2c:[12,13,14,15,15,16,20,21,21,19,12,11], horz:[3,4,4,4,4,5,6,6,6,5,4,3], nyk:[3,3,3,4,4,4,5,5,5,5,3,3], qc:[1,1,2,2,2,2,3,3,3,3,2,1] },
-        netrev:   { d2c:[10,11,11,12,12,13,16,17,16,15,10,9], horz:[2.6,3.4,3.4,3.4,3.4,4.3,5.0,5.0,5.0,4.3,3.4,2.6], nyk:[2.3,2.3,2.3,3.1,3.1,3.1,3.9,3.9,3.8,3.9,2.3,2.3], qc:[0.7,0.7,1.4,1.4,1.4,1.4,2.1,2.1,2.1,2.1,1.4,0.7] },
-        discount: { d2c:[16,16,17,17,18,19,21,21,22,20,16,15], horz:[14,14,14,15,15,15,16,16,17,16,14,14], nyk:[20,21,21,21,22,22,23,23,24,22,21,20], qc:[28,28,29,29,30,30,31,31,32,31,29,28] },
-        rcpct:    { d2c:[4.6,4.6,4.7,4.7,4.8,4.8,4.9,4.9,5.0,4.9,4.7,4.6], horz:[13,13,14,14,14,14,15,15,15,15,14,13], nyk:[3.9,4.0,4.0,4.0,4.1,4.1,4.2,4.2,4.2,4.2,4.0,3.9], qc:[2.1,2.1,2.2,2.2,2.3,2.3,2.4,2.4,2.5,2.4,2.2,2.1] },
-        cogs:     { d2c:[2.6,2.7,2.8,3.0,3.0,3.2,4.1,4.4,4.4,4.0,2.6,2.4], horz:[0.7,0.8,0.8,0.8,0.8,0.9,1.1,1.2,1.2,1.1,0.8,0.7], nyk:[0.6,0.6,0.6,0.7,0.7,0.7,0.9,1.0,1.0,0.9,0.6,0.6], qc:[0.2,0.2,0.3,0.3,0.4,0.4,0.6,0.6,0.6,0.5,0.3,0.2] },
-        fulfil:   { d2c:[1.3,1.4,1.5,1.6,1.6,1.7,2.2,2.3,2.3,2.1,1.3,1.2], horz:[0.3,0.4,0.4,0.4,0.4,0.5,0.6,0.6,0.6,0.5,0.4,0.3], nyk:[0.2,0.2,0.2,0.3,0.3,0.3,0.4,0.4,0.4,0.4,0.2,0.2], qc:[0.05,0.05,0.08,0.08,0.08,0.08,0.12,0.12,0.12,0.12,0.08,0.05] },
-        adspend:  { d2c:[3.2,3.4,3.6,3.8,3.9,4.0,4.7,5.0,5.0,4.6,3.4,3.2], horz:[1.9,2.0,2.1,2.2,2.3,2.3,2.7,2.9,2.9,2.7,2.0,1.9], nyk:[0.9,1.0,1.0,1.1,1.1,1.2,1.4,1.5,1.5,1.4,1.0,0.9], qc:[0.4,0.4,0.4,0.5,0.5,0.5,0.6,0.6,0.6,0.6,0.4,0.4] },
-        mer:      { d2c:[3.13,3.24,3.06,3.16,3.08,3.25,3.40,3.40,3.20,3.26,2.94,2.81], horz:[1.37,1.70,1.62,1.55,1.48,1.87,1.85,1.72,1.72,1.59,1.70,1.37], nyk:[2.56,2.30,2.30,2.82,2.82,2.58,2.79,2.60,2.53,2.79,2.30,2.56], qc:[1.75,1.75,3.50,2.80,2.80,2.80,3.50,3.50,3.50,3.50,3.50,1.75] },
-        cac:      { d2c:[490,488,485,483,480,478,475,473,470,475,478,482], horz:[730,728,725,723,720,718,715,712,710,715,720,725], nyk:[570,568,565,563,560,558,555,553,550,555,560,565], qc:[395,390,385,380,378,375,370,368,365,370,375,382] }
-    }
+/* ── Realistic seasonal data, generator-driven ── */
+const years = ['FY23','FY24','FY25','FY26'];
+const monthLabels = ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+const qtrLabels = ['Q1 (Apr-Jun)','Q2 (Jul-Sep)','Q3 (Oct-Dec)','Q4 (Jan-Mar)'];
+// Indian D2C seasonality: festive Q3 peaks, EOSS Jan, slow Feb-Mar
+const monthDist = [0.06,0.07,0.07,0.08,0.08,0.08,0.11,0.12,0.10,0.09,0.07,0.07]; // sums to 1.00
+
+// Yearly absolute totals (₹ Cr) — anchored to audited FY25 numbers; FY26 = projection
+const yearTotals = {
+    gmv:     { d2c:[120,148,189,242], horz:[42,47,54,63],   nyk:[33,39,47,58],   qc:[6,14,25,40] },
+    netrev:  { d2c:[94,118.4,155,201],horz:[37,41,46,53],   nyk:[24.4,30,36.7,46],qc:[4,9.5,17.5,28.8] },
+    cogs:    { d2c:[34,36,40.7,52],   horz:[10.5,11.0,10.9,13], nyk:[7.5,8.6,9.7,12], qc:[1.3,3.5,4.7,7.5] },
+    fulfil:  { d2c:[17,18,21,27],     horz:[4.5,5.0,5.5,6.5],nyk:[2.8,3.2,3.5,4.3],qc:[0.4,0.7,1.0,1.5] },
+    adspend: { d2c:[36,40,48,58],     horz:[24,26,28,30],   nyk:[12,13,14,16],   qc:[3,5,6,8] }
 };
+// Yearly ratio metrics (annual avg) — discount %, R&C %, MER ×, CAC ₹
+const yearRatios = {
+    discount: { d2c:[22,20,18,17],    horz:[12,13,15,16],   nyk:[26,24,22,21],   qc:[34,32,30,28] },
+    rcpct:    { d2c:[5.0,4.9,4.8,4.7],horz:[8.0,13.0,14.4,14.0], nyk:[3.8,4.0,4.1,4.0], qc:[1.5,2.0,2.3,2.4] },
+    mer:      { d2c:[2.61,2.95,3.07,3.46], horz:[1.54,1.58,1.40,1.80], nyk:[2.00,2.31,2.51,2.88], qc:[1.33,2.00,2.85,3.50] },
+    cac:      { d2c:[520,500,480,455],horz:[800,750,720,690],nyk:[600,580,560,540],qc:[440,400,380,360] }
+};
+
+// Monthly variation patterns for ratio metrics
+const monthDiscShift = [-1,-1, 0, 0, 0, 1, 2, 2, 3, 1,-1,-1]; // pp adjustment from annual mean
+const monthMerCurve  = [0.94,0.96,0.98,1.00,1.01,1.02,1.04,1.06,1.05,1.03,1.00,0.97]; // multiplier
+
+const round1 = v => Math.round(v*10)/10;
+const round2 = v => Math.round(v*100)/100;
+
+// Core generators
+function monthArr(metric, ch, yearIdx) {
+    if (yearTotals[metric]) {
+        const annual = yearTotals[metric][ch][yearIdx];
+        return monthDist.map(p => round2(annual * p));
+    }
+    if (yearRatios[metric]) {
+        const annual = yearRatios[metric][ch][yearIdx];
+        if (metric === 'discount' || metric === 'rcpct') {
+            return monthDiscShift.map(s => round2(annual + s * 0.5));
+        }
+        if (metric === 'mer')  return monthMerCurve.map(m => round2(annual * m));
+        if (metric === 'cac')  return monthMerCurve.map(m => Math.round(annual / m));
+    }
+    return [];
+}
+function quarterArr(metric, ch, yearIdx) {
+    const m = monthArr(metric, ch, yearIdx);
+    const isRatio = !yearTotals[metric];
+    return [0,1,2,3].map(q => {
+        const slice = m.slice(q*3, q*3+3);
+        if (isRatio) return round2(slice.reduce((s,v)=>s+v,0)/3);
+        return round1(slice.reduce((s,v)=>s+v,0));
+    });
+}
+function yearArr(metric, ch) {
+    return (yearTotals[metric] || yearRatios[metric])[ch];
+}
 
 /* ── Metric metadata ── */
 const metricDefs = {
@@ -2079,27 +2112,57 @@ const channelMeta = {
 const xState = {
     metric:  'gmv',
     period:  'year',
+    year:    'FY25',
+    quarter: 'all',     // 'all' | '0'|'1'|'2'|'3'
     channels:{ d2c:true, horz:true, nyk:true, qc:true }
 };
 let xChart = null;
 
+// Build the series + labels for the current state
+function getSeries(){
+    const yi = years.indexOf(xState.year);
+    const m = xState.metric;
+    const visibleKeys = Object.keys(xState.channels).filter(k => xState.channels[k]);
+    if (xState.period === 'year') {
+        return {
+            labels: years.slice(0, yearArr(m, visibleKeys[0] || 'd2c').length),
+            series: Object.fromEntries(visibleKeys.map(k => [k, yearArr(m, k)]))
+        };
+    }
+    if (xState.period === 'quarter') {
+        return {
+            labels: qtrLabels,
+            series: Object.fromEntries(visibleKeys.map(k => [k, quarterArr(m, k, yi)]))
+        };
+    }
+    // month
+    const monthly = Object.fromEntries(visibleKeys.map(k => [k, monthArr(m, k, yi)]));
+    if (xState.quarter !== 'all') {
+        const q = parseInt(xState.quarter, 10);
+        return {
+            labels: monthLabels.slice(q*3, q*3+3),
+            series: Object.fromEntries(visibleKeys.map(k => [k, monthly[k].slice(q*3, q*3+3)]))
+        };
+    }
+    return { labels: monthLabels, series: monthly };
+}
+
 function buildExplorer(){
     if (xChart) xChart.destroy();
     const meta = metricDefs[xState.metric];
-    const tl   = plTimeline[xState.period];
-    const visibleKeys = Object.keys(xState.channels).filter(k => xState.channels[k]);
+    const { labels, series } = getSeries();
+    const visibleKeys = Object.keys(series);
     const datasets = visibleKeys.map(k => ({
         label: channelMeta[k].name,
-        data: tl[xState.metric][k],
+        data: series[k],
         backgroundColor: channelMeta[k].color,
         borderColor: channelMeta[k].color,
-        borderRadius: 4,
-        ...(meta.stacked ? {} : { borderRadius:5 })
+        borderRadius: 5
     }));
 
     xChart = new Chart('c-explorer', {
         type: 'bar',
-        data: { labels: tl.labels, datasets },
+        data: { labels, datasets },
         options: {
             responsive:true, maintainAspectRatio:false,
             interaction:{ mode:'index', intersect:false },
@@ -2107,7 +2170,7 @@ function buildExplorer(){
                 legend:{ display:false },
                 tooltip:{
                     callbacks:{
-                        title: items => items[0].label + ' · ' + meta.label,
+                        title: items => items[0].label + ' · ' + meta.label + (xState.period!=='year' ? ' · '+xState.year : ''),
                         label: ctx => `  ${ctx.dataset.label}: ${meta.fmt(ctx.parsed.y)}`,
                         footer: items => {
                             if (!meta.stacked) return null;
@@ -2128,25 +2191,32 @@ function buildExplorer(){
     updateXInsight();
 }
 
-/* ── KPI strip auto-derived from current metric × visible channels × last period ── */
+/* ── KPI strip — per-channel total for the visible window ── */
 function updateXKpis(){
     const el = document.getElementById('x-kpis');
     if (!el) return;
     const meta = metricDefs[xState.metric];
-    const tl   = plTimeline[xState.period];
-    const last = tl.labels.length - 1;
-    const visibleKeys = Object.keys(xState.channels).filter(k => xState.channels[k]);
+    const { labels, series } = getSeries();
+    const visibleKeys = Object.keys(series);
+    const isRatio = !yearTotals[xState.metric];
+    const scope = xState.period === 'year' ? 'Cumulative '+labels[labels.length-1] :
+                  xState.period === 'quarter' ? xState.year+' (4 quarters)' :
+                  xState.quarter === 'all' ? xState.year+' (12 months)' : xState.year+' '+qtrLabels[+xState.quarter];
+
     el.innerHTML = visibleKeys.map(k => {
-        const series = tl[xState.metric][k];
-        const cur  = series[last];
-        const prev = series[last-1];
-        const delta = prev !== undefined && prev !== 0 ? ((cur-prev)/Math.abs(prev)*100) : null;
+        const data = series[k];
+        const cur  = data[data.length-1];
+        const prev = data[data.length-2];
+        const agg  = isRatio ? round2(data.reduce((s,v)=>s+v,0)/data.length) : round1(data.reduce((s,v)=>s+v,0));
+        const delta = (prev !== undefined && prev !== 0) ? ((cur-prev)/Math.abs(prev)*100) : null;
         const deltaStr = delta === null ? '' :
             (delta >= 0 ? '<span class="pos">↑ ' : '<span class="neg">↓ ') + Math.abs(delta).toFixed(1) + '%</span>';
+        const headline = xState.period === 'year' ? meta.fmt(cur) :
+                         (isRatio ? meta.fmt(agg)+' avg' : meta.fmt(agg)+' total');
         return `<div class="xk" style="--xc:${channelMeta[k].color}">
             <div class="xk-l"><span class="xk-dot"></span>${channelMeta[k].name.split(' (')[0]}</div>
-            <div class="xk-v">${meta.fmt(cur)}</div>
-            <div class="xk-c">${tl.labels[last]} ${deltaStr ? '· '+deltaStr : ''}</div>
+            <div class="xk-v">${headline}</div>
+            <div class="xk-c">${labels[labels.length-1]} ${deltaStr ? '· '+deltaStr : ''}</div>
         </div>`;
     }).join('');
 }
@@ -2156,19 +2226,35 @@ function updateXInsight(){
     const el = document.getElementById('x-insight');
     if (!el) return;
     const meta = metricDefs[xState.metric];
-    const tl = plTimeline[xState.period];
-    const last = tl.labels.length - 1;
-    const visibleKeys = Object.keys(xState.channels).filter(k => xState.channels[k]);
-    if (visibleKeys.length === 0) { el.innerHTML = '<strong>No channels selected.</strong> Toggle channel chips above to see data.'; return; }
+    const { labels, series } = getSeries();
+    const visibleKeys = Object.keys(series);
+    if (visibleKeys.length === 0) { el.innerHTML = '<strong>No channels selected.</strong> Toggle a channel chip above to see data.'; return; }
+    const scope = xState.period === 'year'    ? 'Across '+labels[0]+'–'+labels[labels.length-1] :
+                  xState.period === 'quarter' ? xState.year+' quarterly' :
+                  xState.quarter === 'all'    ? xState.year+' monthly' : xState.year+' '+qtrLabels[+xState.quarter];
+
     if (meta.stacked) {
-        const total = visibleKeys.reduce((s,k)=>s + tl[xState.metric][k][last], 0);
-        const top = visibleKeys.map(k=>[k, tl[xState.metric][k][last]]).sort((a,b)=>b[1]-a[1])[0];
-        el.innerHTML = `<strong>${tl.labels[last]} ${meta.label}:</strong> Σ ${meta.fmt(total)} across selected channels. ${channelMeta[top[0]].name} leads at ${meta.fmt(top[1])} (${(top[1]/total*100).toFixed(1)}% share).`;
+        const totals = visibleKeys.map(k => [k, series[k].reduce((s,v)=>s+v,0)]);
+        const grandTotal = totals.reduce((s,[,v])=>s+v, 0);
+        const top = totals.sort((a,b)=>b[1]-a[1])[0];
+        el.innerHTML = `<strong>${scope} · ${meta.label}:</strong> Σ ${meta.fmt(grandTotal)} across ${visibleKeys.length} channels. ${channelMeta[top[0]].name} leads at ${meta.fmt(top[1])} (${(top[1]/grandTotal*100).toFixed(1)}% share).`;
     } else {
-        const ranked = visibleKeys.map(k=>[k, tl[xState.metric][k][last]]).sort((a,b)=>b[1]-a[1]);
+        const lastIdx = labels.length - 1;
+        const ranked = visibleKeys.map(k=>[k, series[k][lastIdx]]).sort((a,b)=>b[1]-a[1]);
         const high = ranked[0], low = ranked[ranked.length-1];
-        el.innerHTML = `<strong>${tl.labels[last]} ${meta.label}:</strong> ${channelMeta[high[0]].name} highest at ${meta.fmt(high[1])} · ${channelMeta[low[0]].name} lowest at ${meta.fmt(low[1])}.`;
+        el.innerHTML = `<strong>${scope} · ${meta.label}:</strong> ${labels[lastIdx]} — ${channelMeta[high[0]].name} highest at ${meta.fmt(high[1])} · ${channelMeta[low[0]].name} lowest at ${meta.fmt(low[1])}.`;
     }
+}
+
+function updateScopeVisibility(){
+    const row = document.getElementById('year-scope-row');
+    if (row) row.style.display = xState.period === 'year' ? 'none' : 'flex';
+    document.querySelectorAll('.x-quarter').forEach(b =>
+        b.style.display = xState.period === 'month' ? 'inline-flex' : 'none'
+    );
+    document.querySelectorAll('.chip-label, .chip-divider').forEach(el => {
+        if (el.textContent === 'Quarter') el.style.display = xState.period === 'month' ? 'inline-block' : 'none';
+    });
 }
 
 /* ── Wire up chip event handlers ── */
@@ -2182,6 +2268,19 @@ document.querySelectorAll('.x-period').forEach(btn => btn.addEventListener('clic
     document.querySelectorAll('.x-period').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     xState.period = btn.dataset.period;
+    updateScopeVisibility();
+    buildExplorer();
+}));
+document.querySelectorAll('.x-year').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.x-year').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    xState.year = btn.dataset.year;
+    buildExplorer();
+}));
+document.querySelectorAll('.x-quarter').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.x-quarter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    xState.quarter = btn.dataset.quarter;
     buildExplorer();
 }));
 document.querySelectorAll('.chip.toggleable').forEach(btn => btn.addEventListener('click', () => {
@@ -2191,6 +2290,7 @@ document.querySelectorAll('.chip.toggleable').forEach(btn => btn.addEventListene
     buildExplorer();
 }));
 
+updateScopeVisibility();
 buildExplorer();
 
 /* ═══════════ PLATFORM BREAKDOWN — unified per-platform table ═══════════ */
