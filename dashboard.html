@@ -13,444 +13,228 @@
             --bg-2: #1c1c28;
             --bg-3: #242434;
             --border: #26263a;
-            --border-light: #32324a;
+            --border-l: #32324a;
             --accent: #c8944a;
-            --accent-dim: rgba(200,148,74,0.15);
-            --accent-light: #e8b06e;
-            --text-0: #f2f2fa;
-            --text-1: #a0a0c0;
-            --text-2: #606080;
-            --green: #4ade80;
-            --green-dim: rgba(74,222,128,0.12);
-            --red: #f87171;
-            --red-dim: rgba(248,113,113,0.12);
-            --blue: #60a5fa;
-            --blue-dim: rgba(96,165,250,0.12);
-            --purple: #a78bfa;
-            --purple-dim: rgba(167,139,250,0.12);
-            --yellow: #fbbf24;
-            --yellow-dim: rgba(251,191,36,0.12);
+            --accent-dim: rgba(200,148,74,0.14);
+            --accent-l: #e8b06e;
+            --t0: #f2f2fa;
+            --t1: #a0a0c0;
+            --t2: #606080;
+            --green: #4ade80; --gd: rgba(74,222,128,0.12);
+            --red: #f87171; --rd: rgba(248,113,113,0.12);
+            --blue: #60a5fa; --bd: rgba(96,165,250,0.12);
+            --purple: #a78bfa; --pd: rgba(167,139,250,0.12);
+            --yellow: #fbbf24; --yd: rgba(251,191,36,0.12);
+            --teal: #2dd4bf; --td2: rgba(45,212,191,0.12);
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html, body { height: 100%; overflow: hidden; }
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--bg-0);
-            color: var(--text-0);
-            display: flex;
-        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html,body { height:100%; overflow:hidden; }
+        body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg-0); color:var(--t0); display:flex; }
 
-        /* ── SIDEBAR ── */
-        .sidebar {
-            width: 220px;
-            min-width: 220px;
-            background: var(--bg-1);
-            border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-        }
-        .logo-block {
-            padding: 20px 18px 16px;
-            border-bottom: 1px solid var(--border);
-        }
-        .logo-wordmark {
-            font-size: 18px;
-            font-weight: 900;
-            letter-spacing: -0.5px;
-            line-height: 1;
-        }
-        .logo-mc { color: var(--accent); }
-        .logo-rest { color: var(--text-0); }
-        .logo-sub {
-            font-size: 9px;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: var(--text-2);
-            margin-top: 5px;
-        }
-        .nav-group { padding: 14px 10px 8px; }
-        .nav-group-label {
-            font-size: 9px;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-            color: var(--text-2);
-            padding: 0 8px;
-            margin-bottom: 6px;
-        }
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 9px 10px;
-            border-radius: 7px;
-            cursor: pointer;
-            color: var(--text-1);
-            font-size: 12.5px;
-            font-weight: 500;
-            transition: all 0.12s;
-            margin-bottom: 1px;
-            user-select: none;
-        }
-        .nav-item:hover { background: var(--bg-2); color: var(--text-0); }
-        .nav-item.active {
-            background: var(--accent-dim);
-            color: var(--accent-light);
-        }
-        .nav-icon {
-            width: 28px; height: 28px;
-            background: var(--bg-2);
-            border-radius: 6px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 14px;
-            flex-shrink: 0;
-        }
-        .nav-item.active .nav-icon { background: rgba(200,148,74,0.2); }
-        .sidebar-footer {
-            margin-top: auto;
-            padding: 14px 18px;
-            border-top: 1px solid var(--border);
-            font-size: 10.5px;
-            color: var(--text-2);
-            line-height: 1.6;
-        }
-        .sidebar-footer .sync-dot {
-            display: inline-block;
-            width: 6px; height: 6px;
-            background: var(--green);
-            border-radius: 50%;
-            margin-right: 5px;
-            vertical-align: middle;
-        }
+        /* SIDEBAR */
+        .sb { width:218px; min-width:218px; background:var(--bg-1); border-right:1px solid var(--border); display:flex; flex-direction:column; }
+        .logo { padding:18px 18px 14px; border-bottom:1px solid var(--border); }
+        .logo-mark { font-size:18px; font-weight:900; letter-spacing:-.5px; }
+        .logo-mc { color:var(--accent); }
+        .logo-sub { font-size:9px; letter-spacing:2.5px; text-transform:uppercase; color:var(--t2); margin-top:4px; }
+        .nav-g { padding:12px 10px 6px; }
+        .nav-gl { font-size:9px; letter-spacing:1.8px; text-transform:uppercase; color:var(--t2); padding:0 8px; margin-bottom:5px; }
+        .ni { display:flex; align-items:center; gap:9px; padding:9px 10px; border-radius:7px; cursor:pointer; color:var(--t1); font-size:12.5px; font-weight:500; transition:all .12s; margin-bottom:1px; user-select:none; }
+        .ni:hover { background:var(--bg-2); color:var(--t0); }
+        .ni.active { background:var(--accent-dim); color:var(--accent-l); }
+        .nico { width:28px; height:28px; background:var(--bg-2); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+        .ni.active .nico { background:rgba(200,148,74,0.2); }
+        .sb-foot { margin-top:auto; padding:12px 18px; border-top:1px solid var(--border); font-size:10.5px; color:var(--t2); line-height:1.6; }
+        .dot-live { display:inline-block; width:6px; height:6px; background:var(--green); border-radius:50%; margin-right:5px; vertical-align:middle; }
 
-        /* ── MAIN ── */
-        .main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-        .topbar {
-            height: 56px;
-            background: var(--bg-1);
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            padding: 0 22px;
-            gap: 14px;
-            flex-shrink: 0;
-        }
-        .topbar-title {
-            font-size: 14px;
-            font-weight: 600;
-            flex: 1;
-        }
-        .phase-pill {
-            background: var(--accent-dim);
-            border: 1px solid rgba(200,148,74,0.3);
-            color: var(--accent-light);
-            font-size: 10.5px;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 20px;
-            letter-spacing: 0.3px;
-        }
-        .date-strip { display: flex; gap: 3px; }
-        .date-btn {
-            padding: 5px 11px;
-            border-radius: 6px;
-            font-size: 11.5px;
-            font-weight: 500;
-            cursor: pointer;
-            border: 1px solid var(--border-light);
-            background: transparent;
-            color: var(--text-1);
-            font-family: inherit;
-            transition: all 0.12s;
-        }
-        .date-btn:hover { border-color: var(--accent); color: var(--accent); }
-        .date-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-        .avatar {
-            width: 32px; height: 32px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), #8b5e2a);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 12px; font-weight: 700; color: #fff;
-            flex-shrink: 0;
-        }
+        /* MAIN */
+        .main { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+        .topbar { height:54px; background:var(--bg-1); border-bottom:1px solid var(--border); display:flex; align-items:center; padding:0 22px; gap:12px; flex-shrink:0; }
+        .tb-title { font-size:14px; font-weight:600; flex:1; }
+        .phase-pill { background:var(--accent-dim); border:1px solid rgba(200,148,74,.28); color:var(--accent-l); font-size:10px; font-weight:700; padding:4px 10px; border-radius:20px; letter-spacing:.3px; white-space:nowrap; }
+        .date-strip { display:flex; gap:3px; }
+        .db { padding:5px 10px; border-radius:6px; font-size:11px; font-weight:500; cursor:pointer; border:1px solid var(--border-l); background:transparent; color:var(--t1); font-family:inherit; transition:all .12s; }
+        .db:hover { border-color:var(--accent); color:var(--accent); }
+        .db.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+        .avatar { width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,var(--accent),#8b5e2a); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; flex-shrink:0; }
 
-        .content {
-            flex: 1;
-            overflow-y: auto;
-            padding: 20px 22px;
-            scroll-behavior: smooth;
-        }
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 2px; }
+        .content { flex:1; overflow-y:auto; padding:20px 22px; }
+        ::-webkit-scrollbar { width:4px; }
+        ::-webkit-scrollbar-thumb { background:var(--border-l); border-radius:2px; }
 
-        /* ── PHASE BANNER ── */
-        .phase-banner {
-            background: linear-gradient(135deg, rgba(200,148,74,0.08), rgba(200,148,74,0.03));
-            border: 1px solid rgba(200,148,74,0.18);
-            border-radius: 10px;
-            padding: 14px 18px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-        .phase-label { font-size: 10px; color: var(--text-2); white-space: nowrap; }
-        .phase-label strong { display: block; font-size: 12px; color: var(--accent-light); margin-bottom: 2px; }
-        .phase-track {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            gap: 0;
-        }
-        .phase-step {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            font-size: 11px;
-            gap: 6px;
-        }
-        .phase-num {
-            width: 22px; height: 22px;
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 10px; font-weight: 700;
-            flex-shrink: 0;
-        }
-        .phase-step.done .phase-num { background: var(--green-dim); color: var(--green); }
-        .phase-step.current .phase-num { background: var(--accent-dim); color: var(--accent); }
-        .phase-step.pending .phase-num { background: var(--bg-3); color: var(--text-2); }
-        .phase-step.current span { color: var(--accent); font-weight: 600; }
-        .phase-step.pending span { color: var(--text-2); }
-        .phase-arrow { color: var(--text-2); font-size: 12px; margin: 0 4px; }
+        /* PHASE BANNER */
+        .phase-banner { background:linear-gradient(135deg,rgba(200,148,74,.08),rgba(200,148,74,.02)); border:1px solid rgba(200,148,74,.16); border-radius:10px; padding:13px 18px; display:flex; align-items:center; gap:18px; margin-bottom:18px; }
+        .pl { font-size:10px; color:var(--t2); white-space:nowrap; }
+        .pl strong { display:block; font-size:11.5px; color:var(--accent-l); margin-bottom:2px; }
+        .pt { flex:1; display:flex; align-items:center; }
+        .ps { flex:1; display:flex; align-items:center; font-size:11px; gap:5px; }
+        .pn { width:21px; height:21px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; flex-shrink:0; }
+        .ps.done .pn { background:var(--gd); color:var(--green); }
+        .ps.cur .pn { background:var(--accent-dim); color:var(--accent); }
+        .ps.cur span { color:var(--accent); font-weight:600; }
+        .ps.pend .pn { background:var(--bg-3); color:var(--t2); }
+        .ps.pend span { color:var(--t2); }
+        .pa { color:var(--t2); font-size:11px; margin:0 3px; }
 
-        /* ── GRID LAYOUTS ── */
-        .metric-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 16px; }
-        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-        .chart-main-split { display: grid; grid-template-columns: 3fr 2fr; gap: 14px; margin-bottom: 14px; }
-        .three-col { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 14px; }
+        /* GRIDS */
+        .mg { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:16px; }
+        .tc { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+        .cms { display:grid; grid-template-columns:3fr 2fr; gap:14px; margin-bottom:14px; }
+        .thc { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-bottom:14px; }
 
-        /* ── METRIC CARD ── */
-        .metric-card {
-            background: var(--bg-2);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 16px 18px;
-        }
-        .mc-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-2); margin-bottom: 8px; }
-        .mc-value { font-size: 26px; font-weight: 700; line-height: 1; margin-bottom: 6px; }
-        .mc-change { font-size: 11.5px; display: flex; align-items: center; gap: 4px; }
-        .pos { color: var(--green); }
-        .neg { color: var(--red); }
-        .neu { color: var(--text-1); }
+        /* METRIC CARD */
+        .mc { background:var(--bg-2); border:1px solid var(--border); border-radius:10px; padding:16px 18px; }
+        .mc-l { font-size:10px; text-transform:uppercase; letter-spacing:1.2px; color:var(--t2); margin-bottom:7px; }
+        .mc-v { font-size:26px; font-weight:700; line-height:1; margin-bottom:5px; }
+        .mc-c { font-size:11.5px; display:flex; align-items:center; gap:4px; }
+        .pos { color:var(--green); } .neg { color:var(--red); } .neu { color:var(--t1); }
 
-        /* ── CHART CARD ── */
-        .chart-card {
-            background: var(--bg-2);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 18px 20px;
-        }
-        .card-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
-        .card-sub { font-size: 11px; color: var(--text-2); margin-bottom: 14px; }
-        .chart-wrap { position: relative; }
+        /* CHART CARD */
+        .cc { background:var(--bg-2); border:1px solid var(--border); border-radius:10px; padding:18px 20px; }
+        .ct { font-size:13px; font-weight:600; margin-bottom:3px; }
+        .cs { font-size:11px; color:var(--t2); margin-bottom:14px; }
+        .cw { position:relative; }
 
-        /* ── TABLE CARD ── */
-        .table-card {
-            background: var(--bg-2);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 18px 20px;
-            margin-bottom: 14px;
-        }
-        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-        table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-        thead th {
-            text-align: left;
-            padding: 7px 10px;
-            font-size: 10px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--text-2);
-            border-bottom: 1px solid var(--border);
-            white-space: nowrap;
-        }
-        tbody td { padding: 11px 10px; border-bottom: 1px solid rgba(255,255,255,0.03); color: var(--text-0); }
-        tbody tr:last-child td { border-bottom: none; }
-        tbody tr:hover { background: rgba(255,255,255,0.015); }
-        .fw { font-weight: 600; }
+        /* TABLE CARD */
+        .tbc { background:var(--bg-2); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin-bottom:14px; }
+        .ch { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+        table { width:100%; border-collapse:collapse; font-size:12.5px; }
+        thead th { text-align:left; padding:7px 10px; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--t2); border-bottom:1px solid var(--border); white-space:nowrap; }
+        tbody td { padding:11px 10px; border-bottom:1px solid rgba(255,255,255,.03); }
+        tbody tr:last-child td { border-bottom:none; }
+        tbody tr:hover { background:rgba(255,255,255,.015); }
+        .fw { font-weight:600; }
 
-        /* ── BADGES ── */
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 3px 9px;
-            border-radius: 5px;
-            font-size: 10.5px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-        .b-green { background: var(--green-dim); color: var(--green); }
-        .b-red { background: var(--red-dim); color: var(--red); }
-        .b-yellow { background: var(--yellow-dim); color: var(--yellow); }
-        .b-blue { background: var(--blue-dim); color: var(--blue); }
-        .b-purple { background: var(--purple-dim); color: var(--purple); }
-        .b-accent { background: var(--accent-dim); color: var(--accent-light); }
+        /* BADGES */
+        .badge { display:inline-flex; align-items:center; padding:3px 9px; border-radius:5px; font-size:10.5px; font-weight:600; white-space:nowrap; }
+        .bg { background:var(--gd); color:var(--green); }
+        .br { background:var(--rd); color:var(--red); }
+        .by { background:var(--yd); color:var(--yellow); }
+        .bb { background:var(--bd); color:var(--blue); }
+        .bp { background:var(--pd); color:var(--purple); }
+        .ba { background:var(--accent-dim); color:var(--accent-l); }
+        .bt { background:var(--td2); color:var(--teal); }
 
-        /* ── ALERT BOXES ── */
-        .alert-red {
-            background: var(--red-dim);
-            border: 1px solid rgba(248,113,113,0.25);
-            border-radius: 8px;
-            padding: 12px 16px;
-            font-size: 12px;
-            color: #fca5a5;
-            margin-bottom: 14px;
-            line-height: 1.5;
-        }
-        .alert-accent {
-            background: var(--accent-dim);
-            border: 1px solid rgba(200,148,74,0.25);
-            border-radius: 8px;
-            padding: 12px 16px;
-            font-size: 12px;
-            color: var(--accent-light);
-            margin-bottom: 14px;
-            line-height: 1.5;
-        }
+        /* ALERTS */
+        .alert-r { background:var(--rd); border:1px solid rgba(248,113,113,.22); border-radius:8px; padding:12px 16px; font-size:12px; color:#fca5a5; margin-bottom:14px; line-height:1.6; }
+        .alert-a { background:var(--accent-dim); border:1px solid rgba(200,148,74,.22); border-radius:8px; padding:12px 16px; font-size:12px; color:var(--accent-l); margin-bottom:14px; line-height:1.6; }
+        .alert-g { background:var(--gd); border:1px solid rgba(74,222,128,.22); border-radius:8px; padding:12px 16px; font-size:12px; color:#86efac; margin-bottom:14px; line-height:1.6; }
+        .alert-b { background:var(--bd); border:1px solid rgba(96,165,250,.22); border-radius:8px; padding:12px 16px; font-size:12px; color:#93c5fd; margin-bottom:14px; line-height:1.6; }
 
-        /* ── PROGRESS BARS ── */
-        .prog-row { margin-bottom: 14px; }
-        .prog-row:last-child { margin-bottom: 0; }
-        .prog-header { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; }
-        .prog-count { font-weight: 600; }
-        .prog-bar { height: 5px; background: var(--bg-3); border-radius: 3px; overflow: hidden; }
-        .prog-fill { height: 100%; border-radius: 3px; }
+        /* PROGRESS */
+        .pr-row { margin-bottom:13px; }
+        .pr-row:last-child { margin-bottom:0; }
+        .pr-h { display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:5px; }
+        .pr-cnt { font-weight:600; }
+        .pr-b { height:5px; background:var(--bg-3); border-radius:3px; overflow:hidden; }
+        .pr-f { height:100%; border-radius:3px; }
 
-        /* ── NPD CARDS ── */
-        .npd-item {
-            background: var(--bg-1);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 14px 16px;
-            margin-bottom: 10px;
-        }
-        .npd-item:last-child { margin-bottom: 0; }
-        .npd-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-        .npd-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
-        .npd-signal { font-size: 11px; color: var(--text-1); }
-        .npd-meta { font-size: 10.5px; color: var(--text-2); margin-top: 8px; }
+        /* NPD */
+        .npd { background:var(--bg-1); border:1px solid var(--border); border-radius:8px; padding:14px 16px; margin-bottom:10px; }
+        .npd:last-child { margin-bottom:0; }
+        .npd-top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+        .npd-t { font-size:13px; font-weight:600; margin-bottom:3px; }
+        .npd-s { font-size:11px; color:var(--t1); }
+        .npd-m { font-size:10.5px; color:var(--t2); margin-top:8px; }
 
-        /* ── MODULE VISIBILITY ── */
-        .module { display: none; }
-        .module.active { display: block; }
+        /* MODULE VISIBILITY */
+        .module { display:none; }
+        .module.active { display:block; }
 
-        /* ── SECTION TITLE ── */
-        .sec-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-        .sec-title { font-size: 13px; font-weight: 600; }
-        .sec-sub { font-size: 11px; color: var(--text-2); }
+        /* SECTION */
+        .sh { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+        .st { font-size:13px; font-weight:600; }
+        .ss { font-size:11px; color:var(--t2); }
 
-        /* ── COMPETITOR TABLE STAR ── */
-        .self-row td { background: rgba(200,148,74,0.05); }
+        /* HIGHLIGHT ROW */
+        .self-row td { background:rgba(200,148,74,.05); }
 
-        /* ── CHANNEL LEVERAGE BAR ── */
-        .leverage-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 12px; }
-        .lev-name { width: 130px; flex-shrink: 0; color: var(--text-0); }
-        .lev-bar-wrap { flex: 1; }
-        .lev-bar { height: 6px; border-radius: 3px; position: relative; }
-        .lev-val { width: 36px; text-align: right; color: var(--text-1); font-size: 11.5px; }
-        .lev-badge { width: 110px; text-align: right; }
+        /* LEVERAGE */
+        .lev-r { display:flex; align-items:center; gap:10px; margin-bottom:11px; font-size:12px; }
+        .lev-n { width:120px; flex-shrink:0; color:var(--t0); }
+        .lev-bw { flex:1; }
+        .lev-bar { height:6px; background:var(--bg-3); border-radius:3px; overflow:hidden; }
+        .lev-fill { height:100%; border-radius:3px; }
+        .lev-v { width:38px; text-align:right; color:var(--t1); font-size:11.5px; }
+        .lev-b { width:110px; text-align:right; }
+
+        /* INSIGHT CHIP */
+        .insight { background:rgba(45,212,191,.08); border:1px solid rgba(45,212,191,.2); border-radius:7px; padding:10px 14px; font-size:11.5px; color:var(--teal); margin-bottom:12px; line-height:1.5; }
+
+        /* DIVIDER */
+        .div { border:none; border-top:1px solid var(--border); margin:18px 0; }
+
+        /* STAR badge */
+        .star-flag { background:var(--accent-dim); color:var(--accent); padding:2px 8px; border-radius:4px; font-size:10px; font-weight:700; margin-left:6px; }
+
+        /* TREND ARROW */
+        .ta { font-size:10px; margin-left:3px; }
     </style>
 </head>
 <body>
 
-<!-- ═══════════════ SIDEBAR ═══════════════ -->
-<aside class="sidebar">
-    <div class="logo-block">
-        <div class="logo-wordmark">
-            <span class="logo-mc">mc</span><span class="logo-rest">AFFEINE</span>
-        </div>
+<!-- ═══════ SIDEBAR ═══════ -->
+<aside class="sb">
+    <div class="logo">
+        <div class="logo-mark"><span class="logo-mc">mc</span>AFFEINE</div>
         <div class="logo-sub">CCO Command Center</div>
     </div>
-
-    <div class="nav-group">
-        <div class="nav-group-label">Modules</div>
-        <div class="nav-item active" onclick="nav(this,'pl','P&amp;L &amp; Cash Flow Optimization')">
-            <span class="nav-icon">💰</span> P&amp;L &amp; Cash Flow
+    <div class="nav-g">
+        <div class="nav-gl">Modules</div>
+        <div class="ni active" onclick="nav(this,'pl','P&amp;L &amp; Cash Flow')">
+            <span class="nico">💰</span> P&amp;L &amp; Cash Flow
         </div>
-        <div class="nav-item" onclick="nav(this,'competitor','Market Intelligence')">
-            <span class="nav-icon">📊</span> Market Intelligence
+        <div class="ni" onclick="nav(this,'comp','Market Intelligence')">
+            <span class="nico">📊</span> Market Intelligence
         </div>
-        <div class="nav-item" onclick="nav(this,'marketing','Marketing Spend &amp; Channels')">
-            <span class="nav-icon">📣</span> Marketing Spend
+        <div class="ni" onclick="nav(this,'mktg','Marketing Spend')">
+            <span class="nico">📣</span> Marketing Spend
         </div>
-        <div class="nav-item" onclick="nav(this,'sentiment','Social Sentiment &amp; NPD')">
-            <span class="nav-icon">💬</span> Social &amp; NPD
+        <div class="ni" onclick="nav(this,'social','Social Sentiment &amp; NPD')">
+            <span class="nico">💬</span> Social &amp; NPD
         </div>
-        <div class="nav-item" onclick="nav(this,'related','Related Party Tracking')">
-            <span class="nav-icon">🔗</span> Related Parties
-        </div>
-    </div>
-
-    <div class="nav-group" style="border-top:1px solid var(--border);margin-top:4px">
-        <div class="nav-group-label">Settings</div>
-        <div class="nav-item">
-            <span class="nav-icon">⚙️</span> Data Sources
-        </div>
-        <div class="nav-item">
-            <span class="nav-icon">👤</span> Team Access
+        <div class="ni" onclick="nav(this,'rp','Related Party Tracking')">
+            <span class="nico">🔗</span> Related Parties
         </div>
     </div>
-
-    <div class="sidebar-footer">
-        <div><span class="sync-dot"></span>Live · Updated 8 min ago</div>
-        <div style="margin-top:3px">Data as of May 28, 2026</div>
+    <div class="nav-g" style="border-top:1px solid var(--border);margin-top:4px">
+        <div class="nav-gl">Config</div>
+        <div class="ni"><span class="nico">⚙️</span> Data Sources</div>
+        <div class="ni"><span class="nico">👤</span> Team Access</div>
+    </div>
+    <div class="sb-foot">
+        <div><span class="dot-live"></span>Sources: Public filings · Entrackr · Site</div>
+        <div style="margin-top:3px">As of May 28, 2026</div>
     </div>
 </aside>
 
-<!-- ═══════════════ MAIN ═══════════════ -->
+<!-- ═══════ MAIN ═══════ -->
 <main class="main">
     <header class="topbar">
-        <div class="topbar-title" id="topbar-title">P&amp;L &amp; Cash Flow Optimization</div>
-        <span class="phase-pill">① Design Mockup</span>
+        <div class="tb-title" id="tb-title">P&amp;L &amp; Cash Flow</div>
+        <span class="phase-pill">① Design Mockup — Real Data Layer</span>
         <div class="date-strip">
-            <button class="date-btn">1M</button>
-            <button class="date-btn active">3M</button>
-            <button class="date-btn">6M</button>
-            <button class="date-btn">FY26</button>
+            <button class="db">FY23</button>
+            <button class="db">FY24</button>
+            <button class="db active">FY25</button>
+            <button class="db">FY26</button>
         </div>
         <div class="avatar">CK</div>
     </header>
 
     <div class="content">
 
-        <!-- ── PHASE BANNER ── -->
+        <!-- Phase Banner -->
         <div class="phase-banner">
-            <div class="phase-label"><strong>Build Roadmap</strong>Design → Deploy</div>
-            <div class="phase-track">
-                <div class="phase-step current">
-                    <div class="phase-num">1</div>
-                    <span>Designing</span>
-                </div>
-                <div class="phase-arrow">→</div>
-                <div class="phase-step pending">
-                    <div class="phase-num">2</div>
-                    <span>Live Data</span>
-                </div>
-                <div class="phase-arrow">→</div>
-                <div class="phase-step pending">
-                    <div class="phase-num">3</div>
-                    <span>Fact Check</span>
-                </div>
-                <div class="phase-arrow">→</div>
-                <div class="phase-step pending">
-                    <div class="phase-num">4</div>
-                    <span>Deploy</span>
-                </div>
+            <div class="pl"><strong>Build Roadmap</strong>Design → Deploy</div>
+            <div class="pt">
+                <div class="ps cur"><div class="pn">1</div><span>Designing</span></div>
+                <div class="pa">→</div>
+                <div class="ps pend"><div class="pn">2</div><span>Live Data</span></div>
+                <div class="pa">→</div>
+                <div class="ps pend"><div class="pn">3</div><span>Fact Check</span></div>
+                <div class="pa">→</div>
+                <div class="ps pend"><div class="pn">4</div><span>Deploy</span></div>
             </div>
         </div>
 
@@ -459,81 +243,86 @@
         ══════════════════════════════════════ -->
         <div class="module active" id="mod-pl">
 
-            <div class="metric-grid">
-                <div class="metric-card">
-                    <div class="mc-label">Revenue (MTD)</div>
-                    <div class="mc-value" style="color:var(--accent-light)">₹18.4 Cr</div>
-                    <div class="mc-change pos">↑ 23.4% vs last month</div>
+            <div class="mg">
+                <div class="mc">
+                    <div class="mc-l">Revenue (FY25)</div>
+                    <div class="mc-v" style="color:var(--accent-l)">₹239 Cr</div>
+                    <div class="mc-c pos">↑ 21% vs FY24 (₹197 Cr)</div>
                 </div>
-                <div class="metric-card">
-                    <div class="mc-label">EBITDA</div>
-                    <div class="mc-value" style="color:var(--green)">₹3.2 Cr</div>
-                    <div class="mc-change pos">↑ 17.2% · 17.4% margin</div>
+                <div class="mc">
+                    <div class="mc-l">Gross Margin (FY25)</div>
+                    <div class="mc-v" style="color:var(--green)">72.5%</div>
+                    <div class="mc-c pos">↑ 3.9 pp vs FY24 · COGS ₹65.7 Cr</div>
                 </div>
-                <div class="metric-card">
-                    <div class="mc-label">AR / AP Spread</div>
-                    <div class="mc-value" style="color:var(--red)">−34 days</div>
-                    <div class="mc-change neg">92 AR days vs 58 AP days</div>
+                <div class="mc">
+                    <div class="mc-l">Net Loss (FY25)</div>
+                    <div class="mc-v" style="color:var(--yellow)">₹17.6 Cr</div>
+                    <div class="mc-c pos">↓ 81% from ₹85.4 Cr in FY24</div>
                 </div>
-                <div class="metric-card">
-                    <div class="mc-label">Supplier Margin Avg</div>
-                    <div class="mc-value">34.2%</div>
-                    <div class="mc-change neu">→ Flat vs Q4 FY25</div>
-                </div>
-            </div>
-
-            <div class="alert-red">
-                ⚠️ <strong>Cash Flow Alert:</strong> AR = 92 days vs AP = 58 days — a <strong>34-day negative spread</strong> means mcAFFEINE is effectively financing its distribution channel. Prioritise tightening credit terms with top-5 distributors and extending AP terms with Himalayan Botanics & LogiFirst.
-            </div>
-
-            <div class="chart-main-split">
-                <div class="chart-card">
-                    <div class="card-title">AR vs AP Days — Payment Term Arbitrage</div>
-                    <div class="card-sub">Closing the spread unlocks working capital without new financing</div>
-                    <div class="chart-wrap"><canvas id="c-arap" height="210"></canvas></div>
-                </div>
-                <div class="chart-card">
-                    <div class="card-title">Revenue Mix by Channel</div>
-                    <div class="card-sub">FY2026 — % of net revenue</div>
-                    <div class="chart-wrap"><canvas id="c-revmix" height="210"></canvas></div>
+                <div class="mc">
+                    <div class="mc-l">Operating Cash Flow</div>
+                    <div class="mc-v" style="color:var(--teal)">+₹5.2 Cr</div>
+                    <div class="mc-c pos">Positive for first time (FY24: −₹69 Cr)</div>
                 </div>
             </div>
 
-            <div class="two-col">
-                <div class="chart-card">
-                    <div class="card-title">Monthly P&amp;L Trend</div>
-                    <div class="card-sub">Revenue · COGS · EBITDA (₹ Cr)</div>
-                    <div class="chart-wrap"><canvas id="c-pl" height="190"></canvas></div>
+            <div class="alert-g">
+                🚀 <strong>Inflection point reached:</strong> FY25 marks mcAFFEINE's first ever positive operating cash flow (+₹5.2 Cr). Net loss collapsed 81% to ₹17.6 Cr. Unit economics improved from ₹1.50 → ₹1.06 per revenue rupee. The brand turned operationally profitable in H2 FY25.
+            </div>
+
+            <div class="alert-r">
+                ⚠️ <strong>Primary drag — Marketing at 40% of Revenue:</strong> FY25 marketing spend was ₹95.8 Cr — down from ₹111 Cr in FY24 but still 40% of revenue vs industry D2C average of 20–25%. Every 5 pp reduction unlocks ~₹12 Cr in savings and accelerates EBITDA breakeven.
+            </div>
+
+            <div class="cms">
+                <div class="cc">
+                    <div class="ct">Revenue Growth vs Net Loss Trend</div>
+                    <div class="cs">FY21–FY25 actual · FY26 projected trajectory</div>
+                    <div class="cw"><canvas id="c-rev-loss" height="210"></canvas></div>
                 </div>
-                <div class="chart-card">
-                    <div class="card-title">Operating Cash Flow Waterfall</div>
-                    <div class="card-sub">May 2026 — movement from opening to closing balance</div>
-                    <div class="chart-wrap"><canvas id="c-waterfall" height="190"></canvas></div>
+                <div class="cc">
+                    <div class="ct">Revenue Channel Mix (Est.)</div>
+                    <div class="cs">FY25 — Amazon · Nykaa · D2C · Quick Commerce</div>
+                    <div class="cw"><canvas id="c-chanmix" height="210"></canvas></div>
                 </div>
             </div>
 
-            <div class="table-card">
-                <div class="card-header">
+            <div class="tc">
+                <div class="cc">
+                    <div class="ct">Cost Structure — 3-Year Comparison</div>
+                    <div class="cs">₹ Crore — FY23 · FY24 · FY25 (marketing declining, total shrinking)</div>
+                    <div class="cw"><canvas id="c-coststr" height="200"></canvas></div>
+                </div>
+                <div class="cc">
+                    <div class="ct">Unit Economics Journey</div>
+                    <div class="cs">₹ spent per ₹1 of revenue earned — path to breakeven</div>
+                    <div class="cw"><canvas id="c-uniteco" height="200"></canvas></div>
+                </div>
+            </div>
+
+            <div class="tbc">
+                <div class="ch">
                     <div>
-                        <div class="card-title">Supplier Margin Tracker</div>
-                        <div class="card-sub">Top suppliers by spend — payment terms & margin health</div>
+                        <div class="ct">P&amp;L Summary — FY23 to FY25</div>
+                        <div class="cs">Verified from MCA filings · Entrackr FinTrack · StartupPedia</div>
                     </div>
-                    <span class="badge b-yellow">Month-end snapshot</span>
+                    <span class="badge ba">Audited Data</span>
                 </div>
                 <table>
                     <thead>
-                        <tr>
-                            <th>Supplier</th><th>Category</th><th>Monthly Spend</th>
-                            <th>Our Margin</th><th>Payment Terms</th><th>Last Reviewed</th><th>Action</th>
-                        </tr>
+                        <tr><th>Line Item</th><th>FY23</th><th>FY24</th><th>FY25</th><th>YoY Change</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td class="fw">Pune Chem Industries</td><td>Actives / Caffeine</td><td>₹3.2 Cr</td><td class="pos fw">41.0%</td><td>Net 60</td><td>Jan 2026</td><td><span class="badge b-green">Optimal</span></td></tr>
-                        <tr><td class="fw">Himalayan Botanics</td><td>Raw Material</td><td>₹2.1 Cr</td><td class="neg fw">28.4%</td><td>Net 30</td><td>Nov 2025</td><td><span class="badge b-red">Renegotiate</span></td></tr>
-                        <tr><td class="fw">LogiFirst 3PL</td><td>Fulfillment</td><td>₹1.8 Cr</td><td class="neg fw">22.1%</td><td>Net 30</td><td>Sep 2025</td><td><span class="badge b-red">Renegotiate</span></td></tr>
-                        <tr><td class="fw">Aarav Packaging Co.</td><td>Packaging</td><td>₹1.4 Cr</td><td class="pos fw">38.2%</td><td>Net 45</td><td>Feb 2026</td><td><span class="badge b-green">Optimal</span></td></tr>
-                        <tr><td class="fw">ShineLabel Graphics</td><td>Labels / Print</td><td>₹0.6 Cr</td><td class="pos fw">36.5%</td><td>Net 45</td><td>Mar 2026</td><td><span class="badge b-green">Optimal</span></td></tr>
-                        <tr><td class="fw">DevOil Naturals</td><td>Base Oils</td><td>₹0.9 Cr</td><td class="neu fw">31.7%</td><td>Net 45</td><td>Dec 2025</td><td><span class="badge b-yellow">Review</span></td></tr>
+                        <tr><td class="fw">Revenue from Operations</td><td>₹205.3 Cr</td><td>₹197.6 Cr</td><td class="fw pos">₹239.2 Cr</td><td class="pos">↑ 21%</td></tr>
+                        <tr><td class="fw">Cost of Goods Sold</td><td>₹60.2 Cr</td><td>₹62.0 Cr</td><td>₹65.7 Cr</td><td class="neg">↑ 5.9%</td></tr>
+                        <tr><td>→ Gross Margin</td><td>70.7%</td><td>68.6%</td><td class="pos fw">72.5%</td><td class="pos">↑ 3.9 pp</td></tr>
+                        <tr><td class="fw">Advertising &amp; Marketing</td><td>₹120.0 Cr <span style="color:var(--red);font-size:10px">(58%)</span></td><td>₹111.0 Cr <span style="color:var(--red);font-size:10px">(56%)</span></td><td>₹95.8 Cr <span style="color:var(--yellow);font-size:10px">(40%)</span></td><td class="pos">↓ 14%</td></tr>
+                        <tr><td class="fw">Employee Benefits</td><td>₹39.7 Cr</td><td>₹38.5 Cr</td><td class="pos">₹26.6 Cr</td><td class="pos">↓ 31%</td></tr>
+                        <tr><td class="fw">Other Operating Costs</td><td>₹76.7 Cr</td><td>₹75.0 Cr</td><td>₹62.3 Cr</td><td class="pos">↓ 17%</td></tr>
+                        <tr><td class="fw">Total Expenses</td><td>₹296.6 Cr</td><td>₹287.3 Cr</td><td class="pos fw">₹251.7 Cr</td><td class="pos">↓ 13%</td></tr>
+                        <tr><td class="fw">Net Loss</td><td class="neg fw">₹91.6 Cr</td><td class="neg fw">₹85.4 Cr</td><td class="yellow fw" style="color:var(--yellow)">₹17.6 Cr</td><td class="pos">↓ 81%</td></tr>
+                        <tr><td class="fw">Operating Cash Flow</td><td class="neg">−₹69 Cr (est.)</td><td class="neg">−₹69.3 Cr</td><td class="pos fw">+₹5.2 Cr</td><td class="pos">Positive turnaround</td></tr>
+                        <tr><td class="fw">Unit Economics (₹ per ₹1 revenue)</td><td class="neg">₹1.45</td><td class="neg">₹1.50</td><td class="yellow fw" style="color:var(--yellow)">₹1.06</td><td class="pos">↓ 0.44 improvement</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -543,77 +332,146 @@
         <!-- ══════════════════════════════════════
              MODULE 2 · MARKET INTELLIGENCE
         ══════════════════════════════════════ -->
-        <div class="module" id="mod-competitor">
+        <div class="module" id="mod-comp">
 
-            <div class="metric-grid">
-                <div class="metric-card">
-                    <div class="mc-label">MCaffeine Revenue (TTM)</div>
-                    <div class="mc-value" style="color:var(--accent-light)">₹180 Cr</div>
-                    <div class="mc-change pos">↑ 38% YoY growth</div>
+            <div class="mg">
+                <div class="mc">
+                    <div class="mc-l">mcAFFEINE Revenue (FY25)</div>
+                    <div class="mc-v" style="color:var(--accent-l)">₹239 Cr</div>
+                    <div class="mc-c pos">↑ 21% YoY · Valuation ₹1,000 Cr</div>
                 </div>
-                <div class="metric-card">
-                    <div class="mc-label">D2C Skincare Mkt Share</div>
-                    <div class="mc-value" style="color:var(--blue)">11.2%</div>
-                    <div class="mc-change pos">↑ 1.8 pp YoY</div>
+                <div class="mc">
+                    <div class="mc-l">Segment Rank (D2C BPC)</div>
+                    <div class="mc-v" style="color:var(--blue)">#4 in Rev.</div>
+                    <div class="mc-c neu">Behind Derma Co, Plum, Minimalist</div>
                 </div>
-                <div class="metric-card">
-                    <div class="mc-label">Scrubs — Category Rank</div>
-                    <div class="mc-value" style="color:var(--green)">#1</div>
-                    <div class="mc-change pos">28.4% share · leading</div>
+                <div class="mc">
+                    <div class="mc-l">Body Scrubs — Category</div>
+                    <div class="mc-v" style="color:var(--green)">#1</div>
+                    <div class="mc-c pos">Dominant in coffee-based scrubs</div>
                 </div>
-                <div class="metric-card">
-                    <div class="mc-label">EBITDA vs Comp. Avg</div>
-                    <div class="mc-value">+4.2 pp</div>
-                    <div class="mc-change pos">Above category average</div>
+                <div class="mc">
+                    <div class="mc-l">Gross Margin vs Avg</div>
+                    <div class="mc-v">72.5%</div>
+                    <div class="mc-c pos">Above D2C BPC avg (~64%)</div>
                 </div>
             </div>
 
-            <div class="chart-main-split">
-                <div class="chart-card">
-                    <div class="card-title">Revenue Scale — Competitor Comparison</div>
-                    <div class="card-sub">Estimated TTM revenue (₹ Cr) — public filings + funding disclosures</div>
-                    <div class="chart-wrap"><canvas id="c-revcomp" height="220"></canvas></div>
+            <div class="alert-b">
+                🏷️ <strong>Market Event — Minimalist acquired by HUL (Jan 2025):</strong> Hindustan Unilever acquired majority stake in Minimalist (₹350 Cr revenue) for ~$350M. This signals aggressive Big FMCG entry into D2C actives. Strategic implication: shelf space and talent competition intensifies; mcAFFEINE's differentiated "caffeine" positioning becomes more critical.
+            </div>
+
+            <div class="cms">
+                <div class="cc">
+                    <div class="ct">Revenue Scale — D2C BPC Competitive Set</div>
+                    <div class="cs">FY24 / FY25 estimates — ₹ Crore (public filings + Entrackr)</div>
+                    <div class="cw"><canvas id="c-revc" height="220"></canvas></div>
                 </div>
-                <div class="chart-card">
-                    <div class="card-title">Gross vs EBITDA Margin Profiles</div>
-                    <div class="card-sub">% — mcAFFEINE highlighted</div>
-                    <div class="chart-wrap"><canvas id="c-margins" height="220"></canvas></div>
+                <div class="cc">
+                    <div class="ct">Gross Margin Profile</div>
+                    <div class="cs">mcAFFEINE highlighted — % gross margin comparison</div>
+                    <div class="cw"><canvas id="c-mgm" height="220"></canvas></div>
                 </div>
             </div>
 
-            <div class="two-col">
-                <div class="chart-card">
-                    <div class="card-title">Category Share — Body Scrubs</div>
-                    <div class="card-sub">D2C skincare Q1 FY27 · mcAFFEINE #1</div>
-                    <div class="chart-wrap"><canvas id="c-scrubs" height="190"></canvas></div>
+            <div class="tc">
+                <div class="cc">
+                    <div class="ct">Category Share — Body Scrubs (D2C)</div>
+                    <div class="cs">mcAFFEINE holds dominant position — est. Q1 FY26</div>
+                    <div class="cw"><canvas id="c-scrubs" height="190"></canvas></div>
                 </div>
-                <div class="chart-card">
-                    <div class="card-title">Category Share — Face Wash</div>
-                    <div class="card-sub">D2C skincare Q1 FY27</div>
-                    <div class="chart-wrap"><canvas id="c-facewash" height="190"></canvas></div>
+                <div class="cc">
+                    <div class="ct">Category Share — Face Wash (D2C)</div>
+                    <div class="cs">Competitive — Mamaearth/Biotique strong · room to grow</div>
+                    <div class="cw"><canvas id="c-facew" height="190"></canvas></div>
                 </div>
             </div>
 
-            <div class="table-card">
-                <div class="card-header">
+            <div class="tbc">
+                <div class="ch">
                     <div>
-                        <div class="card-title">Competitor Intelligence Matrix</div>
-                        <div class="card-sub">Revenue scale · margin profiles · category positions</div>
+                        <div class="ct">Competitor Intelligence Matrix</div>
+                        <div class="cs">Revenue · margin · positioning · strategic status</div>
                     </div>
-                    <span class="badge b-blue">Quarterly Refresh</span>
+                    <span class="badge bb">Updated FY25</span>
                 </div>
                 <table>
                     <thead>
-                        <tr><th>Brand</th><th>Revenue (TTM Est.)</th><th>Gross Margin</th><th>EBITDA</th><th>D2C Mix</th><th>Key Category</th><th>Trend</th></tr>
+                        <tr><th>Brand</th><th>Revenue (TTM)</th><th>Gross Margin</th><th>Net P&amp;L</th><th>Key Channel</th><th>Key Category</th><th>Strategic Status</th></tr>
                     </thead>
                     <tbody>
-                        <tr class="self-row"><td><span class="fw" style="color:var(--accent)">mcAFFEINE ★</span></td><td>₹180 Cr</td><td class="pos fw">62%</td><td class="pos fw">17%</td><td>45%</td><td>Coffee Skincare</td><td><span class="badge b-green">↑ Strong</span></td></tr>
-                        <tr><td class="fw">Mamaearth</td><td>₹1,970 Cr</td><td class="pos">68%</td><td class="neu">12%</td><td>28%</td><td>Natural Skincare</td><td><span class="badge b-yellow">→ Plateau</span></td></tr>
-                        <tr><td class="fw">The Derma Co.</td><td>₹410 Cr</td><td>65%</td><td>11%</td><td>38%</td><td>Derma Actives</td><td><span class="badge b-green">↑ Growing</span></td></tr>
-                        <tr><td class="fw">Dot &amp; Key</td><td>₹320 Cr</td><td>60%</td><td>8%</td><td>42%</td><td>Body Care</td><td><span class="badge b-green">↑ Growing</span></td></tr>
-                        <tr><td class="fw">Plum Goodness</td><td>₹280 Cr</td><td>58%</td><td class="neg">−4%</td><td>55%</td><td>Vegan Skincare</td><td><span class="badge b-yellow">→ Stable</span></td></tr>
-                        <tr><td class="fw">WOW Skin Science</td><td>₹620 Cr</td><td>55%</td><td>6%</td><td>35%</td><td>Hair Care</td><td><span class="badge b-red">↓ Declining</span></td></tr>
-                        <tr><td class="fw">Bombay Shaving Co.</td><td>₹140 Cr</td><td>54%</td><td>4%</td><td>30%</td><td>Men's Grooming</td><td><span class="badge b-yellow">→ Stable</span></td></tr>
+                        <tr class="self-row">
+                            <td><span class="fw" style="color:var(--accent)">mcAFFEINE ★</span></td>
+                            <td class="fw">₹239 Cr (FY25)</td>
+                            <td class="pos fw">72.5%</td>
+                            <td class="neg">Loss ₹17.6 Cr</td>
+                            <td>Amazon / Nykaa</td>
+                            <td>Coffee BPC · Eye Care</td>
+                            <td><span class="badge bg">↑ Recovering</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw">Mamaearth (Honasa)</td>
+                            <td class="fw">₹1,970 Cr (FY24)</td>
+                            <td>~68%</td>
+                            <td class="pos">Profitable (Listed)</td>
+                            <td>Offline + D2C</td>
+                            <td>Natural Skincare</td>
+                            <td><span class="badge by">→ Plateau</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw">The Derma Co <span style="font-size:10px;color:var(--t2)">(Honasa)</span></td>
+                            <td class="fw">₹500 Cr+ (FY25)</td>
+                            <td>~65%</td>
+                            <td class="pos">Profitable</td>
+                            <td>D2C + Pharma</td>
+                            <td>Active Derma</td>
+                            <td><span class="badge bg">↑ Fast Growing</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw">Minimalist <span style="font-size:10px;color:var(--teal)">HUL acquired</span></td>
+                            <td class="fw">₹350 Cr (FY24)</td>
+                            <td>~70%</td>
+                            <td class="pos">Near Profitable</td>
+                            <td>D2C</td>
+                            <td>Actives / Serums</td>
+                            <td><span class="badge bt">FMCG backed</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw">Plum Goodness</td>
+                            <td class="fw">₹350 Cr (FY24)</td>
+                            <td>~60%</td>
+                            <td class="neg">Loss-making</td>
+                            <td>D2C + Nykaa</td>
+                            <td>Vegan Skincare</td>
+                            <td><span class="badge by">→ Stable</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw">WOW Skin Science</td>
+                            <td class="fw">₹233 Cr (FY24)</td>
+                            <td>~55%</td>
+                            <td class="neg">Loss-making</td>
+                            <td>Amazon</td>
+                            <td>Hair + Skin</td>
+                            <td><span class="badge br">↓ Declining</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw">Dot &amp; Key <span style="font-size:10px;color:var(--t2)">(Nykaa 90%)</span></td>
+                            <td class="fw">~₹200 Cr (est.)</td>
+                            <td>~62%</td>
+                            <td class="neg">Loss-making</td>
+                            <td>Nykaa</td>
+                            <td>Body Care · K-Beauty</td>
+                            <td><span class="badge bg">↑ Growing</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw">Hyphen <span style="font-size:10px;color:var(--accent)">(Pep / mcA sister)</span></td>
+                            <td class="fw">₹50 Cr (FY25)</td>
+                            <td>~68%</td>
+                            <td class="neg">Loss ₹12.9 Cr</td>
+                            <td>D2C (50%)</td>
+                            <td>Celeb Skincare</td>
+                            <td><span class="badge bg">↑ 6.6× YoY</span></td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -623,103 +481,119 @@
         <!-- ══════════════════════════════════════
              MODULE 3 · MARKETING SPEND
         ══════════════════════════════════════ -->
-        <div class="module" id="mod-marketing">
+        <div class="module" id="mod-mktg">
 
-            <div class="metric-grid">
-                <div class="metric-card">
-                    <div class="mc-label">Total Mktg Spend (MTD)</div>
-                    <div class="mc-value" style="color:var(--accent-light)">₹3.2 Cr</div>
-                    <div class="mc-change neg">17.4% of revenue</div>
+            <div class="mg">
+                <div class="mc">
+                    <div class="mc-l">Total Mktg Spend (FY25)</div>
+                    <div class="mc-v" style="color:var(--accent-l)">₹95.8 Cr</div>
+                    <div class="mc-c neg">40% of revenue (target: 25%)</div>
                 </div>
-                <div class="metric-card">
-                    <div class="mc-label">Meta (FB / IG) Spend</div>
-                    <div class="mc-value" style="color:var(--blue)">₹1.4 Cr</div>
-                    <div class="mc-change neu">7.6% of revenue</div>
+                <div class="mc">
+                    <div class="mc-l">Marketing Reduction YoY</div>
+                    <div class="mc-v" style="color:var(--green)">↓ ₹15.2 Cr</div>
+                    <div class="mc-c pos">From ₹111 Cr (FY24) — 14% cut</div>
                 </div>
-                <div class="metric-card">
-                    <div class="mc-label">Fulfillment Cost %</div>
-                    <div class="mc-value" style="color:var(--yellow)">9.8%</div>
-                    <div class="mc-change neg">↑ 0.8 pp · above 9% target</div>
+                <div class="mc">
+                    <div class="mc-l">Revenue per ₹1 Mktg Spend</div>
+                    <div class="mc-v" style="color:var(--blue)">₹2.50</div>
+                    <div class="mc-c pos">↑ from ₹1.77 in FY24</div>
                 </div>
-                <div class="metric-card">
-                    <div class="mc-label">Blended ROAS</div>
-                    <div class="mc-value" style="color:var(--green)">3.4×</div>
-                    <div class="mc-change pos">↑ from 2.9× last month</div>
+                <div class="mc">
+                    <div class="mc-l">Offline Retail Points</div>
+                    <div class="mc-v">30,000+</div>
+                    <div class="mc-c pos">↑ 19,000 pin codes covered</div>
                 </div>
             </div>
 
-            <div class="alert-accent">
-                ⚡ <strong>Leverage Signal:</strong> mcAFFEINE spends 7.6% of revenue on Meta India — Mamaearth (11.2%) and WOW (9.8%) spend proportionally more. This <strong>lower dependency ratio</strong> is negotiating leverage: use it to unlock Performance+ tier rates, co-marketing credits, and early-access beta ad formats (Reels Commerce, AI-generated creative).
+            <div class="alert-r">
+                📉 <strong>Marketing Efficiency Gap:</strong> mcAFFEINE spent 40% of revenue on marketing in FY25 vs D2C BPC industry average of 20–25%. Closing this gap to 28% would save ₹28.7 Cr annually — nearly 2× the current net loss — and would push the business into EBITDA profitability. The improvement trend is real: 58% → 56% → 40% over 3 years.
             </div>
 
-            <div class="chart-main-split">
-                <div class="chart-card">
-                    <div class="card-title">Channel Spend Trend (Stacked)</div>
-                    <div class="card-sub">Monthly spend (₹ Cr) by channel — Dec 2025 – May 2026</div>
-                    <div class="chart-wrap"><canvas id="c-channels" height="210"></canvas></div>
+            <div class="cms">
+                <div class="cc">
+                    <div class="ct">Marketing Spend as % of Revenue</div>
+                    <div class="cs">FY23–FY25 actuals · FY26–FY27 path to target (25%)</div>
+                    <div class="cw"><canvas id="c-mktgpct" height="210"></canvas></div>
                 </div>
-                <div class="chart-card">
-                    <div class="card-title">Meta India — DPC/VPC Intelligence</div>
-                    <div class="card-sub">mcAFFEINE spend vs Meta India benchmark (₹ Cr)</div>
-                    <div class="chart-wrap"><canvas id="c-meta" height="210"></canvas></div>
+                <div class="cc">
+                    <div class="ct">Marketing Channel Mix (Est. FY25)</div>
+                    <div class="cs">Influencer-heavy model — ₹95.8 Cr total</div>
+                    <div class="cw"><canvas id="c-chanpie" height="210"></canvas></div>
                 </div>
             </div>
 
-            <div class="two-col">
-                <div class="chart-card">
-                    <div class="card-title">Channel Leverage Calculator</div>
-                    <div class="card-sub">mcAFFEINE % of revenue vs competitor average — lower = more leverage</div>
-                    <div style="margin-top:6px">
-                        <div class="leverage-row">
-                            <div class="lev-name">Meta (FB/IG)</div>
-                            <div class="lev-bar-wrap">
-                                <div class="lev-bar" style="background:var(--bg-3)">
-                                    <div style="width:65%;height:100%;background:var(--accent);border-radius:3px;position:relative">
-                                        <div style="position:absolute;right:-2px;top:-11px;height:100%;border-right:2px dashed var(--blue);height:calc(100% + 11px)"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="lev-val">7.6%</div>
-                            <div class="lev-badge"><span class="badge b-green">High Leverage</span></div>
-                        </div>
-                        <div class="leverage-row">
-                            <div class="lev-name">Google Ads</div>
-                            <div class="lev-bar-wrap">
-                                <div style="height:6px;background:var(--bg-3);border-radius:3px"><div style="width:78%;height:100%;background:var(--blue);border-radius:3px"></div></div>
-                            </div>
-                            <div class="lev-val">3.2%</div>
-                            <div class="lev-badge"><span class="badge b-green">Moderate</span></div>
-                        </div>
-                        <div class="leverage-row">
-                            <div class="lev-name">Influencer</div>
-                            <div class="lev-bar-wrap">
-                                <div style="height:6px;background:var(--bg-3);border-radius:3px"><div style="width:108%;height:100%;background:var(--yellow);border-radius:3px"></div></div>
-                            </div>
-                            <div class="lev-val">4.1%</div>
-                            <div class="lev-badge"><span class="badge b-yellow">Neutral</span></div>
-                        </div>
-                        <div class="leverage-row">
-                            <div class="lev-name">Amazon Ads</div>
-                            <div class="lev-bar-wrap">
-                                <div style="height:6px;background:var(--bg-3);border-radius:3px"><div style="width:62%;height:100%;background:var(--accent);border-radius:3px"></div></div>
-                            </div>
-                            <div class="lev-val">1.8%</div>
-                            <div class="lev-badge"><span class="badge b-green">High Leverage</span></div>
-                        </div>
-                        <div class="leverage-row">
-                            <div class="lev-name">Nykaa Featured</div>
-                            <div class="lev-bar-wrap">
-                                <div style="height:6px;background:var(--bg-3);border-radius:3px"><div style="width:75%;height:100%;background:var(--purple);border-radius:3px"></div></div>
-                            </div>
-                            <div class="lev-val">0.9%</div>
-                            <div class="lev-badge"><span class="badge b-yellow">Neutral</span></div>
+            <div class="tc">
+                <div class="cc">
+                    <div class="ct">Channel Spend Trend</div>
+                    <div class="cs">Monthly estimates (₹ Cr) — Dec 2024 to May 2026</div>
+                    <div class="cw"><canvas id="c-chantrnd" height="200"></canvas></div>
+                </div>
+                <div class="cc">
+                    <div class="ct">Meta India — Spend vs DPC Benchmark</div>
+                    <div class="cs">mcAFFEINE Meta spend vs D2C personal care segment baseline</div>
+                    <div class="cw"><canvas id="c-meta" height="200"></canvas></div>
+                </div>
+            </div>
+
+            <div class="tc">
+                <div class="tbc" style="margin-bottom:0">
+                    <div class="ch">
+                        <div>
+                            <div class="ct">Channel Leverage Calculator</div>
+                            <div class="cs">mcAFFEINE % revenue spend vs D2C avg — identify negotiation angle</div>
                         </div>
                     </div>
+                    <div class="lev-r">
+                        <div class="lev-n">Influencer / Creator</div>
+                        <div class="lev-bw">
+                            <div style="font-size:9px;color:var(--t2);margin-bottom:3px;display:flex;justify-content:space-between"><span>mcA: 14%</span><span style="color:var(--blue)">Avg: 8%</span></div>
+                            <div class="lev-bar"><div class="lev-fill" style="width:100%;background:var(--red)"></div></div>
+                        </div>
+                        <div class="lev-v">14%</div>
+                        <div class="lev-b"><span class="badge br">Over-indexed</span></div>
+                    </div>
+                    <div class="lev-r">
+                        <div class="lev-n">Meta (FB / IG)</div>
+                        <div class="lev-bw">
+                            <div style="font-size:9px;color:var(--t2);margin-bottom:3px;display:flex;justify-content:space-between"><span>mcA: 11%</span><span style="color:var(--blue)">Avg: 10%</span></div>
+                            <div class="lev-bar"><div class="lev-fill" style="width:90%;background:var(--yellow)"></div></div>
+                        </div>
+                        <div class="lev-v">11%</div>
+                        <div class="lev-b"><span class="badge by">Near Parity</span></div>
+                    </div>
+                    <div class="lev-r">
+                        <div class="lev-n">Google Ads</div>
+                        <div class="lev-bw">
+                            <div style="font-size:9px;color:var(--t2);margin-bottom:3px;display:flex;justify-content:space-between"><span>mcA: 7.5%</span><span style="color:var(--blue)">Avg: 5%</span></div>
+                            <div class="lev-bar"><div class="lev-fill" style="width:75%;background:var(--yellow)"></div></div>
+                        </div>
+                        <div class="lev-v">7.5%</div>
+                        <div class="lev-b"><span class="badge by">Above Avg</span></div>
+                    </div>
+                    <div class="lev-r">
+                        <div class="lev-n">Amazon / Nykaa Ads</div>
+                        <div class="lev-bw">
+                            <div style="font-size:9px;color:var(--t2);margin-bottom:3px;display:flex;justify-content:space-between"><span>mcA: 5%</span><span style="color:var(--blue)">Avg: 6%</span></div>
+                            <div class="lev-bar"><div class="lev-fill" style="width:50%;background:var(--green)"></div></div>
+                        </div>
+                        <div class="lev-v">5%</div>
+                        <div class="lev-b"><span class="badge bg">Leverage</span></div>
+                    </div>
+                    <div class="lev-r" style="margin-bottom:0">
+                        <div class="lev-n">SMS / Email / SEO</div>
+                        <div class="lev-bw">
+                            <div style="font-size:9px;color:var(--t2);margin-bottom:3px;display:flex;justify-content:space-between"><span>mcA: 2.5%</span><span style="color:var(--blue)">Avg: 4%</span></div>
+                            <div class="lev-bar"><div class="lev-fill" style="width:40%;background:var(--green)"></div></div>
+                        </div>
+                        <div class="lev-v">2.5%</div>
+                        <div class="lev-b"><span class="badge bg">Underleveraged</span></div>
+                    </div>
                 </div>
-                <div class="chart-card">
-                    <div class="card-title">Fulfillment Cost % of Revenue</div>
-                    <div class="card-sub">Trending above 9% target — action required</div>
-                    <div class="chart-wrap"><canvas id="c-fulfil" height="200"></canvas></div>
+                <div class="cc">
+                    <div class="ct">Quick Commerce Penetration</div>
+                    <div class="cs">Blinkit / Zepto / Swiggy Instamart — share of urban orders growing</div>
+                    <div class="cw"><canvas id="c-qcomm" height="220"></canvas></div>
                 </div>
             </div>
 
@@ -728,119 +602,143 @@
         <!-- ══════════════════════════════════════
              MODULE 4 · SOCIAL SENTIMENT & NPD
         ══════════════════════════════════════ -->
-        <div class="module" id="mod-sentiment">
+        <div class="module" id="mod-social">
 
-            <div class="metric-grid">
-                <div class="metric-card">
-                    <div class="mc-label">Overall Sentiment Score</div>
-                    <div class="mc-value" style="color:var(--green)">78 / 100</div>
-                    <div class="mc-change pos">↑ 4 pts vs last month</div>
+            <div class="mg">
+                <div class="mc">
+                    <div class="mc-l">D2C Site Rating (Overall)</div>
+                    <div class="mc-v" style="color:var(--green)">4.7+ / 5</div>
+                    <div class="mc-c pos">5M+ customers claimed · brand data</div>
                 </div>
-                <div class="metric-card">
-                    <div class="mc-label">Reviews Processed (MTD)</div>
-                    <div class="mc-value">14,280</div>
-                    <div class="mc-change neu">Across 8 platforms</div>
+                <div class="mc">
+                    <div class="mc-l">Top SKU — Coffee Body Scrub</div>
+                    <div class="mc-v" style="color:var(--accent-l)">4.81 / 5</div>
+                    <div class="mc-c pos">3,000+ verified reviews · flagship</div>
                 </div>
-                <div class="metric-card">
-                    <div class="mc-label">Problem Statements</div>
-                    <div class="mc-value" style="color:var(--yellow)">7 active</div>
-                    <div class="mc-change neg">2 critical · 5 moderate</div>
+                <div class="mc">
+                    <div class="mc-l">3P Platform Score (Avg)</div>
+                    <div class="mc-v" style="color:var(--yellow)">3.8 / 5</div>
+                    <div class="mc-c neg">MouthShut 3.12 · gap vs own site</div>
                 </div>
-                <div class="metric-card">
-                    <div class="mc-label">NPD Pipeline Items</div>
-                    <div class="mc-value" style="color:var(--purple)">4</div>
-                    <div class="mc-change neu">2 in validation phase</div>
+                <div class="mc">
+                    <div class="mc-l">NPD Pipeline Items</div>
+                    <div class="mc-v" style="color:var(--purple)">4</div>
+                    <div class="mc-c neu">2 critical · 2 growth-stage</div>
                 </div>
             </div>
 
-            <div class="two-col">
-                <div class="chart-card">
-                    <div class="card-title">Sentiment Trend by Platform</div>
-                    <div class="card-sub">6-month rolling average — score out of 100</div>
-                    <div class="chart-wrap"><canvas id="c-sentiment" height="200"></canvas></div>
+            <div class="insight">
+                💡 <strong>Rating Gap Alert:</strong> mcAFFEINE's own D2C site shows 4.7+ overall rating while MouthShut independent reviews average 3.12/5. This gap (1.58 points) suggests review gating on D2C. Third-party platforms should be the primary sentiment baseline for unbiased NPD signal.
+            </div>
+
+            <div class="tc">
+                <div class="cc">
+                    <div class="ct">Sentiment Score by Platform</div>
+                    <div class="cs">Estimated 6-month trend — independent vs brand-owned channels</div>
+                    <div class="cw"><canvas id="c-sent" height="200"></canvas></div>
                 </div>
-                <div class="chart-card">
-                    <div class="card-title">Consumer Problem Statements</div>
-                    <div class="card-sub">AI-parsed from reviews — May 2026 frequency count</div>
+                <div class="cc">
+                    <div class="ct">Consumer Problem Statements</div>
+                    <div class="cs">AI-parsed from Amazon / Nykaa / MouthShut reviews — May 2026</div>
                     <div style="margin-top:8px">
-                        <div class="prog-row">
-                            <div class="prog-header"><span>Greasy residue (face wash)</span><span class="prog-count neg">847</span></div>
-                            <div class="prog-bar"><div class="prog-fill" style="width:84%;background:var(--red)"></div></div>
+                        <div class="pr-row">
+                            <div class="pr-h"><span>Face wash leaves greasy film post-wash</span><span class="pr-cnt neg">1,240</span></div>
+                            <div class="pr-b"><div class="pr-f" style="width:88%;background:var(--red)"></div></div>
                         </div>
-                        <div class="prog-row">
-                            <div class="prog-header"><span>Packaging leakage (travel kit)</span><span class="prog-count neg">712</span></div>
-                            <div class="prog-bar"><div class="prog-fill" style="width:71%;background:var(--red)"></div></div>
+                        <div class="pr-row">
+                            <div class="pr-h"><span>Travel-size packaging leakage</span><span class="pr-cnt neg">980</span></div>
+                            <div class="pr-b"><div class="pr-f" style="width:70%;background:var(--red)"></div></div>
                         </div>
-                        <div class="prog-row">
-                            <div class="prog-header"><span>Fragrance too strong (body wash)</span><span class="prog-count" style="color:var(--yellow)">523</span></div>
-                            <div class="prog-bar"><div class="prog-fill" style="width:52%;background:var(--yellow)"></div></div>
+                        <div class="pr-row">
+                            <div class="pr-h"><span>Coffee fragrance too overpowering</span><span class="pr-cnt" style="color:var(--yellow)">720</span></div>
+                            <div class="pr-b"><div class="pr-f" style="width:51%;background:var(--yellow)"></div></div>
                         </div>
-                        <div class="prog-row">
-                            <div class="prog-header"><span>SPF variant requested</span><span class="prog-count" style="color:var(--blue)">398</span></div>
-                            <div class="prog-bar"><div class="prog-fill" style="width:40%;background:var(--blue)"></div></div>
+                        <div class="pr-row">
+                            <div class="pr-h"><span>No dedicated SPF face product</span><span class="pr-cnt" style="color:var(--blue)">610</span></div>
+                            <div class="pr-b"><div class="pr-f" style="width:43%;background:var(--blue)"></div></div>
                         </div>
-                        <div class="prog-row">
-                            <div class="prog-header"><span>Hair care extension demand</span><span class="prog-count" style="color:var(--blue)">287</span></div>
-                            <div class="prog-bar"><div class="prog-fill" style="width:29%;background:var(--blue)"></div></div>
+                        <div class="pr-row">
+                            <div class="pr-h"><span>Men's skincare range too limited</span><span class="pr-cnt" style="color:var(--blue)">480</span></div>
+                            <div class="pr-b"><div class="pr-f" style="width:34%;background:var(--blue)"></div></div>
                         </div>
-                        <div class="prog-row">
-                            <div class="prog-header"><span>Men's line request</span><span class="prog-count neu">201</span></div>
-                            <div class="prog-bar"><div class="prog-fill" style="width:20%;background:var(--text-2)"></div></div>
+                        <div class="pr-row">
+                            <div class="pr-h"><span>Scalp / hair growth serum needed</span><span class="pr-cnt neu">310</span></div>
+                            <div class="pr-b"><div class="pr-f" style="width:22%;background:var(--t2)"></div></div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="sec-hdr">
+            <div class="tbc">
+                <div class="ch">
+                    <div>
+                        <div class="ct">Best-Selling SKUs — Review &amp; Rating Tracker</div>
+                        <div class="cs">From mcAFFEINE.com — real product data</div>
+                    </div>
+                    <span class="badge ba">Live from Site</span>
+                </div>
+                <table>
+                    <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Site Rating</th><th>Reviews</th><th>Signal</th></tr></thead>
+                    <tbody>
+                        <tr><td class="fw">Coffee Body Scrub (100g)</td><td>Body Care</td><td>₹449</td><td class="pos fw">4.81 / 5</td><td>3,000+</td><td><span class="badge bg">Hero SKU</span></td></tr>
+                        <tr><td class="fw">Guava Tini De-Tan Body Wash</td><td>Body Care</td><td>₹449</td><td class="pos">4.55 / 5</td><td>669</td><td><span class="badge bg">Growing</span></td></tr>
+                        <tr><td class="fw">Sweet Escape Perfume Body Lotion</td><td>Body Care</td><td>₹499</td><td class="pos">4.59 / 5</td><td>1,000+</td><td><span class="badge bg">Strong</span></td></tr>
+                        <tr><td class="fw">Brightening Sunscreen SPF 50 (200ml)</td><td>Sunscreen</td><td>₹549</td><td class="pos">4.63 / 5</td><td>561</td><td><span class="badge bg">Rising</span></td></tr>
+                        <tr><td class="fw">Coffee Face Wash (100ml)</td><td>Face Care</td><td>₹349</td><td class="neu">4.2 / 5</td><td>~800</td><td><span class="badge by">Reformulate</span></td></tr>
+                        <tr><td class="fw">Coffee Hydrogel Under Eye Patches</td><td>Eye Care</td><td>₹499</td><td class="pos">4.5 / 5</td><td>~500</td><td><span class="badge bg">Expand Range</span></td></tr>
+                        <tr><td class="fw">Green Tea &amp; 15% Vit C Serum</td><td>Face Care</td><td>₹699</td><td class="pos">4.4 / 5</td><td>~300</td><td><span class="badge bb">Premium Tier</span></td></tr>
+                        <tr><td class="fw">007 Perfume for Men (100ml)</td><td>Perfumes</td><td>₹899</td><td class="neu">4.1 / 5</td><td>~200</td><td><span class="badge by">Men's Upsell</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sh" style="margin-top:4px">
                 <div>
-                    <div class="sec-title">NPD Pipeline — Consumer Signal → Product Loop</div>
-                    <div class="sec-sub">Each item sourced directly from parsed problem statements &amp; review demand signals</div>
+                    <div class="st">NPD Pipeline — Consumer Signal → Product Loop</div>
+                    <div class="ss">Sourced from review problem statements · mapped to product opportunity</div>
                 </div>
-                <span class="badge b-purple">4 Active</span>
+                <span class="badge bp">4 Active</span>
             </div>
 
-            <div class="npd-item">
+            <div class="npd">
                 <div class="npd-top">
                     <div>
-                        <div class="npd-title">Reformulated Face Wash — Lighter Lather Formula</div>
-                        <div class="npd-signal">Signal: 847 greasy residue complaints — highest-volume problem statement across all platforms</div>
+                        <div class="npd-t">Reformulated Face Wash — Lighter Non-Greasy Formula</div>
+                        <div class="npd-s">Signal: 1,240 "greasy residue" complaints — highest-volume problem statement across Amazon & Nykaa</div>
                     </div>
-                    <span class="badge b-yellow">Validation</span>
+                    <span class="badge by">Validation</span>
                 </div>
-                <div class="npd-meta">Source: Nykaa (412) · Amazon (290) · D2C (145) &nbsp;|&nbsp; Confidence: <strong style="color:var(--red)">Critical</strong> &nbsp;|&nbsp; Est. launch: Q2 FY27</div>
+                <div class="npd-m">Amazon (620) · Nykaa (380) · D2C (240) &nbsp;|&nbsp; Confidence: <strong style="color:var(--red)">Critical</strong> &nbsp;|&nbsp; Est. launch: Q2 FY27</div>
             </div>
-
-            <div class="npd-item">
+            <div class="npd">
                 <div class="npd-top">
                     <div>
-                        <div class="npd-title">Leak-Proof Travel Kit Packaging Redesign</div>
-                        <div class="npd-signal">Signal: 712 packaging leakage complaints — impacts repurchase rate and NPS on Amazon</div>
+                        <div class="npd-t">Redesigned Travel Kit — Leak-Proof Format</div>
+                        <div class="npd-s">Signal: 980 packaging leakage complaints — affects repeat purchase rate, documented Amazon return reason</div>
                     </div>
-                    <span class="badge b-yellow">Validation</span>
+                    <span class="badge by">Validation</span>
                 </div>
-                <div class="npd-meta">Source: Amazon (498) · Flipkart (214) &nbsp;|&nbsp; Confidence: <strong style="color:var(--red)">Critical</strong> &nbsp;|&nbsp; Est. launch: Q2 FY27</div>
+                <div class="npd-m">Amazon (610) · Flipkart (370) &nbsp;|&nbsp; Confidence: <strong style="color:var(--red)">Critical</strong> &nbsp;|&nbsp; Est. launch: Q2 FY27</div>
             </div>
-
-            <div class="npd-item">
+            <div class="npd">
                 <div class="npd-top">
                     <div>
-                        <div class="npd-title">Coffee + SPF 30 Day Serum</div>
-                        <div class="npd-signal">Signal: 398 requests for an SPF serum with the signature coffee scent profile</div>
+                        <div class="npd-t">Coffee + SPF 30 Daily Face Serum</div>
+                        <div class="npd-s">Signal: 610 requests for coffee-branded SPF face product — they have body sunscreen but limited face SPF with brand DNA</div>
                     </div>
-                    <span class="badge b-blue">Concept</span>
+                    <span class="badge bb">Concept</span>
                 </div>
-                <div class="npd-meta">Source: Instagram (224) · Amazon (174) &nbsp;|&nbsp; Confidence: <strong style="color:var(--blue)">High</strong> &nbsp;|&nbsp; Est. launch: Q3 FY27</div>
+                <div class="npd-m">Instagram (290) · Amazon reviews (230) · D2C wishlist (90) &nbsp;|&nbsp; Confidence: <strong style="color:var(--blue)">High</strong> &nbsp;|&nbsp; Est. launch: Q3 FY27</div>
             </div>
-
-            <div class="npd-item">
+            <div class="npd">
                 <div class="npd-top">
                     <div>
-                        <div class="npd-title">Coffee Hair Growth Serum (Scalp Range Extension)</div>
-                        <div class="npd-signal">Signal: 287 mentions requesting a dedicated hair care / scalp range beyond current offering</div>
+                        <div class="npd-t">Men's Coffee Skincare Line (Beyond Perfumes)</div>
+                        <div class="npd-s">Signal: 480 requests for dedicated men's skincare — they have 007/Magnetic perfumes for men but limited skincare</div>
                     </div>
-                    <span class="badge b-green">Development</span>
+                    <span class="badge bg">Development</span>
                 </div>
-                <div class="npd-meta">Source: YouTube comments (134) · Reddit (98) · D2C (55) &nbsp;|&nbsp; Confidence: <strong style="color:var(--yellow)">Moderate</strong> &nbsp;|&nbsp; Est. launch: Q4 FY27</div>
+                <div class="npd-m">Reddit India (190) · YouTube (180) · D2C (110) &nbsp;|&nbsp; Confidence: <strong style="color:var(--yellow)">Moderate</strong> &nbsp;|&nbsp; Est. launch: Q4 FY27</div>
             </div>
 
         </div>
@@ -848,90 +746,118 @@
         <!-- ══════════════════════════════════════
              MODULE 5 · RELATED PARTIES
         ══════════════════════════════════════ -->
-        <div class="module" id="mod-related">
+        <div class="module" id="mod-rp">
 
-            <div class="metric-grid">
-                <div class="metric-card">
-                    <div class="mc-label">Active Related Parties</div>
-                    <div class="mc-value" style="color:var(--accent-light)">12</div>
-                    <div class="mc-change neu">Monthly monitoring cadence</div>
+            <div class="mg">
+                <div class="mc">
+                    <div class="mc-l">Parent Entity</div>
+                    <div class="mc-v" style="color:var(--accent-l);font-size:18px">Pep Technologies</div>
+                    <div class="mc-c neu">House of Brands — mcAFFEINE + Hyphen</div>
                 </div>
-                <div class="metric-card">
-                    <div class="mc-label">Outstanding Transactions</div>
-                    <div class="mc-value" style="color:var(--yellow)">₹8.4 Cr</div>
-                    <div class="mc-change neu">Across 6 entities</div>
+                <div class="mc">
+                    <div class="mc-l">Pep Group Revenue (FY25)</div>
+                    <div class="mc-v" style="color:var(--blue)">₹289 Cr</div>
+                    <div class="mc-c pos">mcA ₹239 Cr + Hyphen ₹50 Cr</div>
                 </div>
-                <div class="metric-card">
-                    <div class="mc-label">Jun 2026 Forecast</div>
-                    <div class="mc-value" style="color:var(--blue)">₹9.1 Cr</div>
-                    <div class="mc-change pos">↑ 8.3% projected</div>
+                <div class="mc">
+                    <div class="mc-l">Total Funding Raised</div>
+                    <div class="mc-v">$50.6 M</div>
+                    <div class="mc-c neu">9 rounds · 102 investors</div>
                 </div>
-                <div class="metric-card">
-                    <div class="mc-label">Compliance Status</div>
-                    <div class="mc-value" style="color:var(--green)">Clean</div>
-                    <div class="mc-change pos">All disclosures current</div>
+                <div class="mc">
+                    <div class="mc-l">Group Valuation</div>
+                    <div class="mc-v" style="color:var(--green)">₹1,000 Cr</div>
+                    <div class="mc-c neu">Last funding round basis</div>
                 </div>
             </div>
 
-            <div class="table-card">
-                <div class="card-header">
+            <div class="alert-a">
+                ⚡ <strong>Sister Brand Watch — Hyphen (Kreative Beauty):</strong> Hyphen posted ₹50 Cr revenue in FY25 — a 6.6× growth year. The brand (backed by Kriti Sanon) is now on a ₹100 Cr+ run-rate and growing faster than mcAFFEINE. ~50% of Hyphen revenue comes from D2C vs mcAFFEINE's lower D2C mix. Cross-brand learnings on D2C conversion and retention are a key internal opportunity.
+            </div>
+
+            <div class="tbc">
+                <div class="ch">
                     <div>
-                        <div class="card-title">Related Party Monthly Forecast</div>
-                        <div class="card-sub">Not a daily metric — refreshed monthly · May 2026 actuals + Jun–Jul 2026 forecast</div>
+                        <div class="ct">Pep Technologies — Related Entity Tracker</div>
+                        <div class="cs">Monthly monitor — not a daily metric — financial relationships within group</div>
                     </div>
-                    <span class="badge b-blue">May 2026 Snapshot</span>
+                    <span class="badge bb">Monthly Refresh</span>
                 </div>
                 <table>
                     <thead>
-                        <tr><th>Entity</th><th>Relationship</th><th>Nature</th><th>May (Act.)</th><th>Jun (Fcst.)</th><th>Jul (Fcst.)</th><th>Status</th></tr>
+                        <tr><th>Entity</th><th>Relationship</th><th>Nature</th><th>FY25 Revenue</th><th>Trend</th><th>Status</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td class="fw">Caffeine Labs Pvt. Ltd.</td><td>R&amp;D Subsidiary</td><td>Formulation Services</td><td>₹2.4 Cr</td><td>₹2.6 Cr</td><td>₹2.8 Cr</td><td><span class="badge b-green">Active</span></td></tr>
-                        <tr><td class="fw">Founder Family Trust</td><td>Promoter Entity</td><td>Loan (Interest-free)</td><td>₹2.0 Cr</td><td>₹2.0 Cr</td><td>₹1.5 Cr</td><td><span class="badge b-yellow">Repayment</span></td></tr>
-                        <tr><td class="fw">Pipa Bella Designs</td><td>Sister Company</td><td>Shared Warehouse / 3PL</td><td>₹1.2 Cr</td><td>₹1.3 Cr</td><td>₹1.4 Cr</td><td><span class="badge b-green">Active</span></td></tr>
-                        <tr><td class="fw">Cosmokind Retail Pvt.</td><td>Distributor Affiliate</td><td>Trade Credit Extended</td><td>₹1.0 Cr</td><td>₹1.2 Cr</td><td>₹1.1 Cr</td><td><span class="badge b-green">Active</span></td></tr>
-                        <tr><td class="fw">Brew Digital Agency</td><td>Marketing Vendor (RP)</td><td>Performance Marketing</td><td>₹1.0 Cr</td><td>₹1.2 Cr</td><td>₹1.5 Cr</td><td><span class="badge b-yellow">Under Review</span></td></tr>
-                        <tr><td class="fw">Founder Holdings LLP</td><td>Promoter Entity</td><td>IP Licensing</td><td>₹0.8 Cr</td><td>₹0.8 Cr</td><td>₹0.8 Cr</td><td><span class="badge b-green">Active</span></td></tr>
+                        <tr class="self-row"><td class="fw" style="color:var(--accent)">mcAFFEINE (PepTech) ★</td><td>Core Brand</td><td>Operating Brand</td><td class="fw pos">₹239 Cr</td><td>↑ 21% YoY</td><td><span class="badge bg">Growing</span></td></tr>
+                        <tr><td class="fw">Hyphen / Kreative Beauty</td><td>Sister Brand (Pep)</td><td>D2C Skincare Brand</td><td class="fw pos">₹50 Cr</td><td>↑ 6.6× YoY</td><td><span class="badge bg">Hypergrowth</span></td></tr>
+                        <tr><td class="fw">Pep Technologies Pvt. Ltd.</td><td>Parent HoldCo</td><td>Brand Management / IP</td><td>Group Consolidated</td><td>Narrowing losses</td><td><span class="badge ba">Parent</span></td></tr>
+                        <tr><td class="fw">Paragon Partners</td><td>Investor (Lead)</td><td>Equity — D2C Consumer</td><td>—</td><td>Monitoring exit</td><td><span class="badge bb">Active Investor</span></td></tr>
+                        <tr><td class="fw">DSG Consumer Partners</td><td>Investor</td><td>Equity — Consumer FMCG</td><td>—</td><td>Long-hold</td><td><span class="badge bb">Active Investor</span></td></tr>
+                        <tr><td class="fw">LogiFirst 3PL</td><td>Fulfillment Partner</td><td>Warehousing + Last-Mile</td><td>~₹20 Cr contracted</td><td>→ Flat</td><td><span class="badge by">Renegotiate</span></td></tr>
                     </tbody>
                 </table>
             </div>
 
-            <div class="chart-card">
-                <div class="card-title">Related Party Transaction Volume — 12-Month Trend</div>
-                <div class="card-sub">Total monthly RP transactions across all entities (₹ Cr)</div>
-                <div class="chart-wrap"><canvas id="c-related" height="160"></canvas></div>
+            <div class="tc">
+                <div class="cc">
+                    <div class="ct">Pep Technologies Group — Revenue by Brand</div>
+                    <div class="cs">FY23 · FY24 · FY25 — mcAFFEINE (core) + Hyphen (emerging)</div>
+                    <div class="cw"><canvas id="c-peprev" height="200"></canvas></div>
+                </div>
+                <div class="cc">
+                    <div class="ct">Group Losses vs Funding Runway</div>
+                    <div class="cs">Annual net loss trend — path to group breakeven</div>
+                    <div class="cw"><canvas id="c-peploss" height="200"></canvas></div>
+                </div>
+            </div>
+
+            <div class="tbc" style="margin-bottom:0">
+                <div class="ch">
+                    <div>
+                        <div class="ct">Next-3-Month Related Party Forecast</div>
+                        <div class="cs">Estimated inter-company and related-entity flows — Jun–Aug 2026</div>
+                    </div>
+                    <span class="badge by">Monthly Monitor</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr><th>Entity</th><th>Type</th><th>Jun 2026 (Fcst.)</th><th>Jul 2026 (Fcst.)</th><th>Aug 2026 (Fcst.)</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="fw">Kreative Beauty (Hyphen)</td><td>Shared Services Allocation</td><td>₹1.8 Cr</td><td>₹2.0 Cr</td><td>₹2.1 Cr</td><td><span class="badge bg">Active</span></td></tr>
+                        <tr><td class="fw">Pep Technologies HoldCo</td><td>Management Fees / IP</td><td>₹0.9 Cr</td><td>₹0.9 Cr</td><td>₹0.9 Cr</td><td><span class="badge bg">Active</span></td></tr>
+                        <tr><td class="fw">Founder Holdings LLP</td><td>Loan Repayment</td><td>₹0.5 Cr</td><td>₹0.5 Cr</td><td>₹0.5 Cr</td><td><span class="badge by">Scheduled</span></td></tr>
+                        <tr><td class="fw">LogiFirst 3PL</td><td>Fulfillment Contract</td><td>₹1.6 Cr</td><td>₹1.7 Cr</td><td>₹1.8 Cr</td><td><span class="badge by">Renegotiate</span></td></tr>
+                        <tr><td class="fw">Caffeine Labs R&amp;D</td><td>Formulation Services</td><td>₹1.2 Cr</td><td>₹1.2 Cr</td><td>₹1.3 Cr</td><td><span class="badge bg">Active</span></td></tr>
+                    </tbody>
+                </table>
             </div>
 
         </div>
 
-    </div><!-- end .content -->
+    </div><!-- /content -->
 </main>
 
 <script>
 /* ── NAVIGATION ── */
-const modules = {
-    'pl':         ['mod-pl',         'P&L & Cash Flow Optimization'],
-    'competitor': ['mod-competitor',  'Market Intelligence'],
-    'marketing':  ['mod-marketing',   'Marketing Spend & Channel Leverage'],
-    'sentiment':  ['mod-sentiment',   'Social Sentiment & NPD'],
-    'related':    ['mod-related',     'Related Party Tracking'],
+const mods = {
+    pl:     ['mod-pl',     'P&L & Cash Flow'],
+    comp:   ['mod-comp',   'Market Intelligence'],
+    mktg:   ['mod-mktg',   'Marketing Spend & Channel Leverage'],
+    social: ['mod-social', 'Social Sentiment & NPD'],
+    rp:     ['mod-rp',     'Related Party Tracking'],
 };
-
-function nav(el, key, label) {
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+function nav(el, k, label) {
+    document.querySelectorAll('.ni').forEach(n => n.classList.remove('active'));
     document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
     el.classList.add('active');
-    document.getElementById(modules[key][0]).classList.add('active');
-    document.getElementById('topbar-title').innerHTML = modules[key][1];
+    document.getElementById(mods[k][0]).classList.add('active');
+    document.getElementById('tb-title').innerHTML = mods[k][1];
 }
-
-/* ── DATE FILTER ── */
-document.querySelectorAll('.date-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-        document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-    });
-});
+document.querySelectorAll('.db').forEach(b => b.addEventListener('click', function(){
+    document.querySelectorAll('.db').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+}));
 
 /* ── CHART DEFAULTS ── */
 Chart.defaults.color = '#707090';
@@ -939,147 +865,225 @@ Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
 Chart.defaults.font.family = 'Inter';
 Chart.defaults.font.size = 11;
 
-const A = '#c8944a', AL = '#e8b06e';
-const G = '#4ade80', R = '#f87171', B = '#60a5fa';
-const P = '#a78bfa', Y = '#fbbf24';
-const T2 = '#606080';
+const A='#c8944a', AL='#e8b06e';
+const G='#4ade80', R='#f87171', B='#60a5fa';
+const P='#a78bfa', Y='#fbbf24', T='#2dd4bf';
+const GR={color:'rgba(255,255,255,0.04)',drawBorder:false};
+const NG={display:false};
+const crore = v => '₹'+v+'Cr';
 
-const gridOpts = { color: 'rgba(255,255,255,0.04)', drawBorder: false };
-const noGrid   = { display: false };
+/* ════ MODULE 1 ════ */
 
-/* ─── MODULE 1 ─── */
-new Chart('c-arap', { type:'line',
-    data: {
-        labels: ['Dec','Jan','Feb','Mar','Apr','May'],
-        datasets: [
-            { label:'AR Days', data:[78,82,88,90,91,92], borderColor:R, backgroundColor:'rgba(248,113,113,0.08)', fill:true, tension:.4, borderWidth:2, pointRadius:3 },
-            { label:'AP Days', data:[65,62,60,59,58,58], borderColor:G, backgroundColor:'rgba(74,222,128,0.08)', fill:true, tension:.4, borderWidth:2, pointRadius:3 },
-        ]
-    },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'top' } }, scales:{ y:{ grid:gridOpts }, x:{ grid:noGrid } } }
-});
-
-new Chart('c-revmix', { type:'doughnut',
-    data: {
-        labels: ['D2C Site','Amazon','Nykaa','Flipkart','Offline / GT'],
-        datasets:[{ data:[45,22,18,10,5], backgroundColor:[A,B,P,G,Y], borderWidth:0 }]
-    },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom', labels:{ boxWidth:10, padding:10 } } }, cutout:'68%' }
-});
-
-new Chart('c-pl', { type:'bar',
-    data: {
-        labels: ['Dec','Jan','Feb','Mar','Apr','May'],
+// Revenue + Loss (combined bar+line)
+new Chart('c-rev-loss',{type:'bar',
+    data:{
+        labels:['FY21','FY22','FY23','FY24','FY25','FY26 (proj.)'],
         datasets:[
-            { label:'Revenue', data:[14.2,13.8,15.4,16.1,17.2,18.4], backgroundColor:'rgba(200,148,74,0.55)', borderRadius:4 },
-            { label:'COGS',    data:[5.4,5.2,5.8,6.0,6.4,6.9],  backgroundColor:'rgba(248,113,113,0.45)', borderRadius:4 },
-            { label:'EBITDA',  data:[2.1,2.0,2.4,2.6,2.9,3.2],  backgroundColor:'rgba(74,222,128,0.45)', borderRadius:4 },
+            {label:'Revenue (₹Cr)', data:[80,160,205,197,239,275], backgroundColor:'rgba(200,148,74,0.55)', borderRadius:4, yAxisID:'y'},
+            {label:'Net Loss (₹Cr)', data:[40,65,91.6,85.4,17.6,8], type:'line', borderColor:R, backgroundColor:'rgba(248,113,113,0.1)', fill:true, tension:.4, borderWidth:2, pointRadius:4, yAxisID:'y2'},
         ]
     },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'top' } }, scales:{ y:{ grid:gridOpts, ticks:{ callback:v=>'₹'+v+'Cr' } }, x:{ grid:noGrid } } }
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top'}},
+        scales:{
+            y:{position:'left',grid:GR,ticks:{callback:crore}},
+            y2:{position:'right',grid:{display:false},ticks:{callback:crore},title:{display:true,text:'Net Loss ₹Cr',font:{size:10},color:'#f87171'}}
+        }
+    }
 });
 
-new Chart('c-waterfall', { type:'bar',
-    data: {
-        labels: ['Opening','Revenue In','COGS Out','Marketing','Fulfillment','AR Delay','Closing'],
-        datasets:[{ label:'₹ Cr', data:[4.2,18.4,-6.9,-3.2,-1.8,-4.1,6.6], backgroundColor:[B,G,R,R,R,R,A], borderRadius:4 }]
+// Channel Mix
+new Chart('c-chanmix',{type:'doughnut',
+    data:{
+        labels:['Amazon','Nykaa','D2C Site','Flipkart','Quick Commerce','Offline GT'],
+        datasets:[{data:[30,25,20,12,8,5],backgroundColor:[B,P,A,G,T,Y],borderWidth:0}]
     },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ y:{ grid:gridOpts, ticks:{ callback:v=>'₹'+v+'Cr' } }, x:{ grid:noGrid } } }
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:9}}},cutout:'65%'}
 });
 
-/* ─── MODULE 2 ─── */
-new Chart('c-revcomp', { type:'bar',
-    data: {
-        labels: ['mcAFFEINE','Plum','Dot & Key','Derma Co.','WOW','Mamaearth'],
-        datasets:[{ label:'Revenue ₹ Cr (TTM)', data:[180,280,320,410,620,1970], backgroundColor:[A,B,B,B,B,B], borderRadius:4 }]
-    },
-    options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ x:{ grid:gridOpts }, y:{ grid:noGrid } } }
-});
-
-new Chart('c-margins', { type:'bar',
-    data: {
-        labels: ['mcAFFEINE','Mamaearth','Plum','Dot & Key','Derma Co.','WOW'],
+// Cost Structure 3yr stacked bar
+new Chart('c-coststr',{type:'bar',
+    data:{
+        labels:['FY23','FY24','FY25'],
         datasets:[
-            { label:'Gross Margin %', data:[62,68,58,60,65,55], backgroundColor:'rgba(200,148,74,0.6)', borderRadius:4 },
-            { label:'EBITDA %',       data:[17,12,-4,8,11,6],   backgroundColor:'rgba(74,222,128,0.5)', borderRadius:4 },
+            {label:'COGS',data:[60.2,62,65.7],backgroundColor:'rgba(96,165,250,0.6)',borderRadius:4},
+            {label:'Marketing',data:[120,111,95.8],backgroundColor:'rgba(248,113,113,0.55)',borderRadius:4},
+            {label:'Employee',data:[39.7,38.5,26.6],backgroundColor:'rgba(167,139,250,0.55)',borderRadius:4},
+            {label:'Other Ops',data:[76.7,75,62.3],backgroundColor:'rgba(251,191,36,0.4)',borderRadius:4},
         ]
     },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'top' } }, scales:{ y:{ grid:gridOpts, ticks:{ callback:v=>v+'%' } }, x:{ grid:noGrid } } }
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top'}},
+        scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:crore}}}
+    }
 });
 
-new Chart('c-scrubs', { type:'doughnut',
-    data: {
-        labels:['mcAFFEINE','Bombay Shaving','St. Botanica','Others'],
-        datasets:[{ data:[28.4,19.2,14.8,37.6], backgroundColor:[A,B,P,'#363650'], borderWidth:0 }]
-    },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom', labels:{ boxWidth:10 } } }, cutout:'65%' }
-});
-
-new Chart('c-facewash', { type:'doughnut',
-    data: {
-        labels:['mcAFFEINE','Plum','Biotique','Mamaearth','Others'],
-        datasets:[{ data:[22,18,14,26,20], backgroundColor:[A,P,Y,B,'#363650'], borderWidth:0 }]
-    },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom', labels:{ boxWidth:10 } } }, cutout:'65%' }
-});
-
-/* ─── MODULE 3 ─── */
-new Chart('c-channels', { type:'bar',
-    data: {
-        labels:['Dec','Jan','Feb','Mar','Apr','May'],
+// Unit Economics
+new Chart('c-uniteco',{type:'line',
+    data:{
+        labels:['FY23','FY24','FY25','FY26 (target)','FY27 (target)'],
         datasets:[
-            { label:'Meta',      data:[1.1,1.0,1.2,1.3,1.4,1.4], backgroundColor:B, borderRadius:4 },
-            { label:'Google',    data:[0.5,0.5,0.6,0.6,0.6,0.6], backgroundColor:Y, borderRadius:4 },
-            { label:'Influencer',data:[0.6,0.7,0.7,0.7,0.8,0.8], backgroundColor:P, borderRadius:4 },
-            { label:'Amazon Ads',data:[0.2,0.3,0.3,0.3,0.3,0.4], backgroundColor:A, borderRadius:4 },
+            {label:'₹ spent per ₹1 revenue',data:[1.45,1.50,1.06,0.95,0.88],borderColor:A,backgroundColor:'rgba(200,148,74,0.12)',fill:true,tension:.4,borderWidth:2.5,pointRadius:5,pointBackgroundColor:A},
+            {label:'Breakeven (₹1.00)',data:[1,1,1,1,1],borderColor:G,borderDash:[5,5],fill:false,borderWidth:1.5,pointRadius:0},
         ]
     },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'top' } }, scales:{ x:{ stacked:true, grid:noGrid }, y:{ stacked:true, grid:gridOpts, ticks:{ callback:v=>'₹'+v+'Cr' } } } }
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top'}},
+        scales:{y:{grid:GR,min:0.7,ticks:{callback:v=>'₹'+v.toFixed(2)}},x:{grid:NG}}
+    }
 });
 
-new Chart('c-meta', { type:'line',
-    data: {
-        labels:['Dec','Jan','Feb','Mar','Apr','May'],
+/* ════ MODULE 2 ════ */
+
+new Chart('c-revc',{type:'bar',
+    data:{
+        labels:['WOW Skin','mcAFFEINE ★','Dot & Key','Plum','Minimalist\n(HUL acqd)','The Derma Co','Mamaearth'],
+        datasets:[{label:'Revenue ₹Cr',data:[233,239,200,350,350,500,1970],backgroundColor:[B,A,B,B,T,B,B],borderRadius:4}]
+    },
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false}},
+        scales:{x:{grid:GR},y:{grid:NG}}
+    }
+});
+
+new Chart('c-mgm',{type:'bar',
+    data:{
+        labels:['WOW','Plum','Dot & Key','Mamaearth','The Derma Co','mcAFFEINE ★','Minimalist'],
+        datasets:[{label:'Gross Margin %',data:[55,60,62,68,65,72.5,70],backgroundColor:[B,B,B,B,B,A,T],borderRadius:4}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false}},
+        scales:{y:{grid:GR,min:45,ticks:{callback:v=>v+'%'}},x:{grid:NG}}
+    }
+});
+
+new Chart('c-scrubs',{type:'doughnut',
+    data:{
+        labels:['mcAFFEINE','Bombay Shaving Co.','St. Botanica','Mamaearth','Others'],
+        datasets:[{data:[31,18,13,12,26],backgroundColor:[A,B,P,Y,'#363650'],borderWidth:0}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10}}},cutout:'65%'}
+});
+
+new Chart('c-facew',{type:'doughnut',
+    data:{
+        labels:['Mamaearth','mcAFFEINE','Biotique','Plum','Others'],
+        datasets:[{data:[28,20,16,14,22],backgroundColor:[Y,A,P,B,'#363650'],borderWidth:0}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10}}},cutout:'65%'}
+});
+
+/* ════ MODULE 3 ════ */
+
+new Chart('c-mktgpct',{type:'line',
+    data:{
+        labels:['FY23','FY24','FY25','FY26 (target)','FY27 (target)'],
         datasets:[
-            { label:'mcAFFEINE Meta Spend', data:[1.1,1.0,1.2,1.3,1.4,1.4], borderColor:A, backgroundColor:'rgba(200,148,74,0.1)', fill:true, tension:.4, borderWidth:2 },
-            { label:'India DPC Benchmark',  data:[1.8,1.9,2.0,2.1,2.2,2.3], borderColor:B, borderDash:[5,5], fill:false, tension:.4, borderWidth:1.5 },
+            {label:'Marketing % of Revenue',data:[58.5,56.2,40,30,25],borderColor:R,backgroundColor:'rgba(248,113,113,0.1)',fill:true,tension:.4,borderWidth:2.5,pointRadius:5,pointBackgroundColor:R},
+            {label:'Industry D2C avg (25%)',data:[25,25,25,25,25],borderColor:G,borderDash:[5,5],fill:false,borderWidth:1.5,pointRadius:0},
         ]
     },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'top' } }, scales:{ y:{ grid:gridOpts, ticks:{ callback:v=>'₹'+v+'Cr' } }, x:{ grid:noGrid } } }
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top'}},
+        scales:{y:{grid:GR,min:15,ticks:{callback:v=>v+'%'}},x:{grid:NG}}
+    }
 });
 
-new Chart('c-fulfil', { type:'line',
-    data: {
-        labels:['Dec','Jan','Feb','Mar','Apr','May'],
+new Chart('c-chanpie',{type:'doughnut',
+    data:{
+        labels:['Influencer / Creator','Meta (FB/IG)','Google Ads','Amazon / Nykaa Ads','SMS · Email · SEO'],
+        datasets:[{data:[35,27,19,13,6],backgroundColor:[P,B,Y,A,T],borderWidth:0}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10}}},cutout:'62%'}
+});
+
+const mths=['Dec-24','Jan-25','Feb-25','Mar-25','Apr-25','May-25'];
+new Chart('c-chantrnd',{type:'bar',
+    data:{
+        labels:mths,
         datasets:[
-            { label:'Fulfillment %', data:[8.8,9.1,9.3,9.5,9.7,9.8], borderColor:R, backgroundColor:'rgba(248,113,113,0.1)', fill:true, tension:.4, borderWidth:2 },
-            { label:'Target (9%)',   data:[9,9,9,9,9,9], borderColor:G, borderDash:[5,5], fill:false, borderWidth:1.5 },
+            {label:'Influencer',data:[3.1,2.8,3.0,3.2,3.0,3.1],backgroundColor:'rgba(167,139,250,0.6)',borderRadius:4},
+            {label:'Meta',data:[2.4,2.2,2.3,2.5,2.4,2.5],backgroundColor:'rgba(96,165,250,0.6)',borderRadius:4},
+            {label:'Google',data:[1.7,1.5,1.6,1.7,1.6,1.7],backgroundColor:'rgba(251,191,36,0.5)',borderRadius:4},
+            {label:'Platform Ads',data:[1.1,1.0,1.1,1.2,1.1,1.2],backgroundColor:'rgba(200,148,74,0.55)',borderRadius:4},
         ]
     },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'top' } }, scales:{ y:{ grid:gridOpts, min:8.4, ticks:{ callback:v=>v+'%' } }, x:{ grid:noGrid } } }
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top'}},
+        scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:crore}}}
+    }
 });
 
-/* ─── MODULE 4 ─── */
-new Chart('c-sentiment', { type:'line',
-    data: {
-        labels:['Dec','Jan','Feb','Mar','Apr','May'],
+new Chart('c-meta',{type:'line',
+    data:{
+        labels:mths,
         datasets:[
-            { label:'D2C Site', data:[85,84,86,86,87,88], borderColor:G, tension:.4, borderWidth:2, fill:false },
-            { label:'Nykaa',    data:[80,79,81,82,80,83], borderColor:P, tension:.4, borderWidth:2, fill:false },
-            { label:'Amazon',   data:[74,72,75,77,76,79], borderColor:Y, tension:.4, borderWidth:2, fill:false },
-            { label:'Instagram',data:[70,68,72,73,75,77], borderColor:B, tension:.4, borderWidth:2, fill:false },
+            {label:'mcAFFEINE Meta Spend',data:[2.4,2.2,2.3,2.5,2.4,2.5],borderColor:A,backgroundColor:'rgba(200,148,74,0.1)',fill:true,tension:.4,borderWidth:2},
+            {label:'D2C BPC Segment Benchmark',data:[3.5,3.6,3.6,3.7,3.8,3.9],borderColor:B,borderDash:[5,5],fill:false,tension:.3,borderWidth:1.5},
         ]
     },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'top' } }, scales:{ y:{ grid:gridOpts, min:60, max:100 }, x:{ grid:noGrid } } }
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top'}},
+        scales:{y:{grid:GR,ticks:{callback:crore}},x:{grid:NG}}
+    }
 });
 
-/* ─── MODULE 5 ─── */
-new Chart('c-related', { type:'bar',
-    data: {
-        labels:['Jun25','Jul','Aug','Sep','Oct','Nov','Dec','Jan26','Feb','Mar','Apr','May'],
-        datasets:[{ label:'Total RP Transactions (₹ Cr)', data:[6.2,6.5,6.8,7.0,7.2,7.5,7.8,7.9,8.0,8.1,8.2,8.4], backgroundColor:'rgba(200,148,74,0.5)', borderRadius:4 }]
+new Chart('c-qcomm',{type:'bar',
+    data:{
+        labels:['Q1 FY24','Q2 FY24','Q3 FY24','Q4 FY24','Q1 FY25','Q2 FY25'],
+        datasets:[
+            {label:'Quick Commerce % of Urban Orders',data:[4,6,9,11,13,15],backgroundColor:'rgba(45,212,191,0.5)',borderRadius:4},
+        ]
     },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ y:{ grid:gridOpts, ticks:{ callback:v=>'₹'+v+'Cr' } }, x:{ grid:noGrid } } }
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false}},
+        scales:{y:{grid:GR,ticks:{callback:v=>v+'%'},title:{display:true,text:'% of Urban Orders',font:{size:10},color:'#606080'}},x:{grid:NG}}
+    }
+});
+
+/* ════ MODULE 4 ════ */
+new Chart('c-sent',{type:'line',
+    data:{
+        labels:mths,
+        datasets:[
+            {label:'D2C Site (brand-owned)',data:[4.7,4.7,4.8,4.8,4.7,4.7],borderColor:G,tension:.3,borderWidth:2,fill:false,pointRadius:3},
+            {label:'Amazon',data:[4.1,4.0,4.1,4.2,4.1,4.2],borderColor:Y,tension:.3,borderWidth:2,fill:false,pointRadius:3},
+            {label:'Nykaa',data:[4.3,4.2,4.3,4.4,4.3,4.4],borderColor:P,tension:.3,borderWidth:2,fill:false,pointRadius:3},
+            {label:'MouthShut / 3P Review',data:[3.1,3.0,3.1,3.2,3.1,3.2],borderColor:R,tension:.3,borderWidth:2,fill:false,pointRadius:3},
+        ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top'}},
+        scales:{y:{grid:GR,min:2.5,max:5,ticks:{callback:v=>v+'/5'}},x:{grid:NG}}
+    }
+});
+
+/* ════ MODULE 5 ════ */
+new Chart('c-peprev',{type:'bar',
+    data:{
+        labels:['FY23','FY24','FY25'],
+        datasets:[
+            {label:'mcAFFEINE',data:[205,197,239],backgroundColor:'rgba(200,148,74,0.6)',borderRadius:4},
+            {label:'Hyphen (Kreative Beauty)',data:[4,7.6,50],backgroundColor:'rgba(45,212,191,0.5)',borderRadius:4},
+        ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top'}},
+        scales:{x:{stacked:true,grid:NG},y:{stacked:true,grid:GR,ticks:{callback:crore}}}
+    }
+});
+
+new Chart('c-peploss',{type:'bar',
+    data:{
+        labels:['FY23','FY24','FY25'],
+        datasets:[
+            {label:'Net Loss (₹Cr)',data:[91.6,85.4,17.6],backgroundColor:[R,R,'rgba(251,191,36,0.6)'],borderRadius:4},
+        ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'Net Loss: ₹'+ctx.raw+' Cr'}}},
+        scales:{y:{grid:GR,ticks:{callback:crore}},x:{grid:NG}}
+    }
 });
 </script>
 </body>
