@@ -551,9 +551,147 @@
         .mk-l { font-size:9.5px; text-transform:uppercase; letter-spacing:1.3px; color:var(--t3); margin-bottom:6px; font-weight:600; }
         .mk-v { font-size:18px; font-weight:700; color:var(--t0); letter-spacing:-0.015em; font-variant-numeric:tabular-nums; }
         .mk-c { font-size:10.5px; color:var(--t1); margin-top:3px; }
+
+        /* ═══════════ NEXT-LEVEL POLISH ═══════════ */
+
+        /* ── SVG icon system ── */
+        .icon {
+            width:1em; height:1em;
+            display:inline-block; vertical-align:-0.15em;
+            stroke:currentColor; stroke-width:1.7;
+            fill:none; stroke-linecap:round; stroke-linejoin:round;
+            flex-shrink:0;
+        }
+        .nico { padding:0; }
+        .nico .icon { width:15px; height:15px; }
+        .alert-r > .icon, .alert-a > .icon, .alert-g > .icon, .alert-b > .icon, .insight > .icon {
+            width:16px; height:16px;
+            margin-right:7px; vertical-align:-3px;
+        }
+        .cc-tab .icon { width:13px; height:13px; margin-right:7px; vertical-align:-2px; }
+        .ti-callout { display:flex; align-items:flex-start; gap:9px; }
+        .ti-callout .icon { width:18px; height:18px; flex-shrink:0; margin-top:1px; }
+
+        /* ── Subtle dot-grid backdrop on body ── */
+        body::before {
+            content:''; position:fixed; inset:0;
+            background-image:
+                radial-gradient(rgba(255,255,255,0.022) 1px, transparent 1px);
+            background-size:24px 24px;
+            background-position:0 0;
+            pointer-events:none; z-index:0;
+            mask-image:radial-gradient(ellipse 80% 60% at 50% 30%, #000, transparent 80%);
+            -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%, #000, transparent 80%);
+        }
+        .sb, .main { position:relative; z-index:1; }
+
+        /* ── Sticky waterfall ribbon ── */
+        .wf-ribbon.sticky {
+            position:sticky; top:-1px; z-index:3;
+            backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+            background:linear-gradient(180deg, rgba(24,24,36,0.92), rgba(24,24,36,0.78));
+            box-shadow:var(--shadow-lg), 0 1px 0 rgba(212,160,94,0.10);
+        }
+
+        /* ── Hero card treatment for master waterfall ── */
+        .cc.hero {
+            background:
+                radial-gradient(800px 280px at 50% 0%, rgba(212,160,94,0.07), transparent 70%),
+                linear-gradient(180deg, rgba(255,255,255,0.028), transparent 60%),
+                var(--bg-2);
+            border:1px solid rgba(212,160,94,0.20);
+            box-shadow:
+                var(--shadow-lg),
+                0 0 60px rgba(212,160,94,0.06),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+            padding:24px 26px 22px;
+            position:relative;
+            overflow:hidden;
+        }
+        .cc.hero::before {
+            content:''; position:absolute; left:0; right:0; top:0; height:1px;
+            background:linear-gradient(90deg, transparent, rgba(212,160,94,0.7), transparent);
+            box-shadow:0 0 18px rgba(212,160,94,0.4);
+        }
+        .cc.hero .ct { font-size:16px; letter-spacing:-0.02em; }
+        .cc.hero .cs { font-size:11.5px; margin-bottom:18px; }
+        .cc-eyebrow {
+            display:inline-flex; align-items:center; gap:6px;
+            font-size:9.5px; font-weight:700; letter-spacing:2px;
+            text-transform:uppercase; color:var(--accent);
+            margin-bottom:6px;
+        }
+        .cc-eyebrow .dot {
+            width:5px; height:5px; border-radius:50%;
+            background:var(--accent-l);
+            box-shadow:0 0 8px var(--accent);
+        }
+        .cc-hero-head { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; margin-bottom:14px; }
+        .cc-fypill {
+            display:inline-flex; align-items:center; gap:6px;
+            padding:5px 11px; border-radius:var(--r-pill);
+            background:linear-gradient(135deg, rgba(212,160,94,0.18), rgba(212,160,94,0.06));
+            border:1px solid rgba(212,160,94,0.30);
+            font-size:10.5px; font-weight:700; color:var(--accent-l);
+            letter-spacing:0.3px;
+        }
+
+        /* ── Sticky table headers in scrollable wrapper ── */
+        .scroll-wrap thead th {
+            position:sticky; top:0; z-index:1;
+            background:linear-gradient(180deg, var(--bg-2), rgba(24,24,36,0.95));
+            backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+        }
+
+        /* ── Alert icon refinement ── */
+        .alert-a strong, .alert-r strong, .alert-g strong, .alert-b strong, .insight strong {
+            color:inherit; letter-spacing:-0.005em;
+        }
+
+        /* ── KPI tile loading shimmer (briefly, for the count-up reveal) ── */
+        .mc-v.counting { opacity:0.85; }
+
+        /* ── Refined badge with subtle inset ── */
+        .badge { box-shadow:inset 0 1px 0 rgba(255,255,255,0.04); }
+
+        /* ── Sidebar item subtle inner glow on active ── */
+        .ni.active { box-shadow:inset 0 1px 0 rgba(255,255,255,0.04); }
+
+        /* ── Focus visibility for keyboard nav ── */
+        :focus-visible {
+            outline:2px solid var(--accent);
+            outline-offset:2px; border-radius:4px;
+        }
     </style>
 </head>
 <body>
+
+<!-- ═══════ SVG ICON SPRITE ═══════ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M3 7V5a2 2 0 0 1 2-2h11"/><circle cx="16" cy="13" r="1.4"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></symbol>
+        <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M14 7c1.5 1.5 1.5 8.5 0 10"/><path d="M17 5c3 3 3 11 0 14"/></symbol>
+        <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 12a8 8 0 1 1-3.4-6.55L21 4l-1.2 4.4A8 8 0 0 1 21 12z"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M9.5 14.5L14.5 9.5"/><path d="M11 5l1.5-1.5a4.5 4.5 0 0 1 6.4 6.4L17 12"/><path d="M13 19l-1.5 1.5a4.5 4.5 0 0 1-6.4-6.4L7 12"/></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></symbol>
+        <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5L16 8z"/></symbol>
+        <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5.5-2 5.5s4.2-.5 5.5-2c.8-.9.7-2.3-.1-3.1-.8-.8-2.2-.9-3.1-.1z"/><path d="M14 12l-4 4-4-4 6-9c2 0 4 1 5 2s2 3 2 5l-9 6"/><path d="M9 12l3 3"/></symbol>
+        <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.3 3.86a2 2 0 0 1 3.4 0l8.06 13.96a2 2 0 0 1-1.7 3.18H3.94a2 2 0 0 1-1.7-3.18L10.3 3.86z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17"/></symbol>
+        <symbol id="i-trend-down" viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></symbol>
+        <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 12.4l-7.8 7.8a2 2 0 0 1-2.83 0L2 11.2V3h8.2l10.4 10.4a2 2 0 0 1 0-1z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+        <symbol id="i-beaker" viewBox="0 0 24 24"><path d="M9 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L15 9V3"/><line x1="8" y1="3" x2="16" y2="3"/><line x1="6" y1="14" x2="18" y2="14"/></symbol>
+        <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c1 1 1.5 2 1.5 3.3h5c0-1.3.5-2.3 1.5-3.3A7 7 0 0 0 12 2z"/></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3.5" y="11" width="17" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><polygon points="13 2 4 14 11 14 10 22 19 10 12 10 13 2"/></symbol>
+        <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/></symbol>
+        <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11h18V9"/><path d="M3 9c.5 1.7 1.8 3 3.5 3S10 10.7 10 9c0 1.7 1.5 3 3 3s3-1.3 3-3c.5 1.7 1.8 3 3.5 3"/><path d="M9 20v-6h6v6"/></symbol>
+        <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5 3 3 0 0 0 0 6 3 3 0 0 1 0 6 3 3 0 0 1-3-1.5"/><path d="M12 7v1.5M12 15.5V17"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.5 12s4-7.5 10.5-7.5S22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    </defs>
+</svg>
 
 <!-- ═══════ SIDEBAR ═══════ -->
 <aside class="sb">
@@ -564,25 +702,25 @@
     <div class="nav-g">
         <div class="nav-gl">Modules</div>
         <div class="ni active" onclick="nav(this,'pl','P&amp;L &amp; Cash Flow')">
-            <span class="nico">💰</span> P&amp;L &amp; Cash Flow
+            <span class="nico"><svg class="icon"><use href="#i-wallet"/></svg></span> P&amp;L &amp; Cash Flow
         </div>
         <div class="ni" onclick="nav(this,'comp','Market Intelligence')">
-            <span class="nico">📊</span> Market Intelligence
+            <span class="nico"><svg class="icon"><use href="#i-chart"/></svg></span> Market Intelligence
         </div>
         <div class="ni" onclick="nav(this,'mktg','Marketing Spend')">
-            <span class="nico">📣</span> Marketing Spend
+            <span class="nico"><svg class="icon"><use href="#i-megaphone"/></svg></span> Marketing Spend
         </div>
         <div class="ni" onclick="nav(this,'social','Social Sentiment &amp; NPD')">
-            <span class="nico">💬</span> Social &amp; NPD
+            <span class="nico"><svg class="icon"><use href="#i-message"/></svg></span> Social &amp; NPD
         </div>
         <div class="ni" onclick="nav(this,'rp','Related Party Tracking')">
-            <span class="nico">🔗</span> Related Parties
+            <span class="nico"><svg class="icon"><use href="#i-link"/></svg></span> Related Parties
         </div>
     </div>
     <div class="nav-g" style="border-top:1px solid var(--border);margin-top:4px">
         <div class="nav-gl">Config</div>
-        <div class="ni"><span class="nico">⚙️</span> Data Sources</div>
-        <div class="ni"><span class="nico">👤</span> Team Access</div>
+        <div class="ni"><span class="nico"><svg class="icon"><use href="#i-settings"/></svg></span> Data Sources</div>
+        <div class="ni"><span class="nico"><svg class="icon"><use href="#i-user"/></svg></span> Team Access</div>
     </div>
     <div class="sb-foot">
         <div><span class="dot-live"></span>Sources: Public filings · Entrackr · Site</div>
@@ -625,8 +763,8 @@
         ══════════════════════════════════════ -->
         <div class="module active" id="mod-pl">
 
-            <!-- S0 — WATERFALL RIBBON -->
-            <div class="wf-ribbon">
+            <!-- S0 — WATERFALL RIBBON (sticky) -->
+            <div class="wf-ribbon sticky">
                 <span class="wf-chip tot">GMV <span class="wfv">₹315</span></span>
                 <span class="wf-arrow">→</span>
                 <span class="wf-chip red">− Disc <span class="wfv">₹60</span></span>
@@ -671,13 +809,19 @@
             </div>
 
             <div class="alert-a">
-                📐 <strong>Reading the waterfall:</strong> Top-to-bottom from GMV. Gold = totals · Teal = subtotals (Net Rev / Net Sales / CM1 / CM2) · Red = reductions. Channel layer drills down between Net Revenue and Adspend (S6). COGS layer surfaces vendor benchmarks (S11–S12). Fulfilment layer surfaces last-mile credibility (S15). Every number reconciles to S16. <em>Illustrative numbers anchored to audited FY25 Net Sales of ₹239 Cr.</em>
+                <svg class="icon"><use href="#i-compass"/></svg> <strong>Reading the waterfall:</strong> Top-to-bottom from GMV. Gold = totals · Teal = subtotals (Net Rev / Net Sales / CM1 / CM2) · Red = reductions. Channel layer drills down between Net Revenue and Adspend (S6). COGS layer surfaces vendor benchmarks (S11–S12). Fulfilment layer surfaces last-mile credibility (S15). Every number reconciles to S16. <em>Illustrative numbers anchored to audited FY25 Net Sales of ₹239 Cr.</em>
             </div>
 
-            <!-- S2 — MASTER WATERFALL -->
-            <div class="cc" style="margin-bottom:14px">
-                <div class="ct">FY25 P&amp;L Waterfall — GMV to CM2</div>
-                <div class="cs">All values ₹ Cr · subtotals from zero · reductions as floating segments</div>
+            <!-- S2 — MASTER WATERFALL (hero) -->
+            <div class="cc hero" style="margin-bottom:16px">
+                <div class="cc-hero-head">
+                    <div>
+                        <div class="cc-eyebrow"><span class="dot"></span>The Waterfall</div>
+                        <div class="ct">FY25 P&amp;L Waterfall — GMV to CM2</div>
+                        <div class="cs">All values ₹ Cr · subtotals from zero · reductions as floating segments</div>
+                    </div>
+                    <span class="cc-fypill"><svg class="icon" style="width:11px;height:11px"><use href="#i-eye"/></svg> FY25 view</span>
+                </div>
                 <div class="cw"><canvas id="c-wf" height="290"></canvas></div>
             </div>
 
@@ -751,9 +895,9 @@
                     </div>
                 </div>
                 <div class="cc-tabs">
-                    <button class="cc-tab active" onclick="plTab(this,'qc')">⚡ Quick Commerce</button>
-                    <button class="cc-tab" onclick="plTab(this,'nyk')">💄 Vertical Beauty (Nykaa)</button>
-                    <button class="cc-tab" onclick="plTab(this,'horz')">🏬 Horizontal (Amazon/Flipkart)</button>
+                    <button class="cc-tab active" onclick="plTab(this,'qc')"><svg class="icon"><use href="#i-bolt"/></svg>Quick Commerce</button>
+                    <button class="cc-tab" onclick="plTab(this,'nyk')"><svg class="icon"><use href="#i-sparkle"/></svg>Vertical Beauty (Nykaa)</button>
+                    <button class="cc-tab" onclick="plTab(this,'horz')"><svg class="icon"><use href="#i-store"/></svg>Horizontal (Amazon/Flipkart)</button>
                 </div>
 
                 <!-- QC PANE -->
@@ -766,7 +910,7 @@
                     </div>
                     <div class="cw" style="height:180px"><canvas id="c-dd-qc"></canvas></div>
                     <div class="alert-a" style="margin-top:12px;margin-bottom:0">
-                        🎯 <strong>Top SKU:</strong> Coffee Body Wash 200ml · ₹2.1 Cr GMV · 14% of QC mix. <strong>Contract:</strong> Blinkit T+30 contractual / T+58 observed (28d slip). Zepto demands 30%+ off promo windows; Instamart take 26%.
+                        <svg class="icon"><use href="#i-target"/></svg> <strong>Top SKU:</strong> Coffee Body Wash 200ml · ₹2.1 Cr GMV · 14% of QC mix. <strong>Contract:</strong> Blinkit T+30 contractual / T+58 observed (28d slip). Zepto demands 30%+ off promo windows; Instamart take 26%.
                     </div>
                 </div>
 
@@ -780,7 +924,7 @@
                     </div>
                     <div class="cw" style="height:180px"><canvas id="c-dd-nyk"></canvas></div>
                     <div class="alert-a" style="margin-top:12px;margin-bottom:0">
-                        🎯 <strong>Top SKU:</strong> Caffeine Eye Cream 30ml · ₹3.4 Cr GMV · 18% of vertical mix. <strong>Contract:</strong> Nykaa T+45 contractual / T+72 observed. Marketing services fees absorb 6 pp of margin on top of 25% take. Tira (Reliance) emerging — currently 8% of vertical GMV at 22% take.
+                        <svg class="icon"><use href="#i-target"/></svg> <strong>Top SKU:</strong> Caffeine Eye Cream 30ml · ₹3.4 Cr GMV · 18% of vertical mix. <strong>Contract:</strong> Nykaa T+45 contractual / T+72 observed. Marketing services fees absorb 6 pp of margin on top of 25% take. Tira (Reliance) emerging — currently 8% of vertical GMV at 22% take.
                     </div>
                 </div>
 
@@ -794,7 +938,7 @@
                     </div>
                     <div class="cw" style="height:180px"><canvas id="c-dd-horz"></canvas></div>
                     <div class="alert-a" style="margin-top:12px;margin-bottom:0">
-                        🎯 <strong>Top SKU:</strong> Coffee Body Scrub 200g · ₹6.8 Cr GMV (Amazon) · #1 in category. <strong>Contract:</strong> Amazon T+15 (consistent) · Flipkart T+30 contractual / T+44 observed. Sponsored-ad spend absorbs additional 8% — true take effectively 25%.
+                        <svg class="icon"><use href="#i-target"/></svg> <strong>Top SKU:</strong> Coffee Body Scrub 200g · ₹6.8 Cr GMV (Amazon) · #1 in category. <strong>Contract:</strong> Amazon T+15 (consistent) · Flipkart T+30 contractual / T+44 observed. Sponsored-ad spend absorbs additional 8% — true take effectively 25%.
                     </div>
                 </div>
             </div>
@@ -820,7 +964,7 @@
                 </div>
             </div>
             <div class="alert-a">
-                📊 <strong>Adspend linkage:</strong> Horizontal MER 1.40 — paid-led acquisition on Amazon/Flipkart is structurally diluting CM2 because of 8% sponsored-ad layer on top of 17% take. D2C MER 3.07 is the best lever; QC MER 2.85 looks acceptable but pairs with 30% discount and 28% take — true unit economics worse than the MER suggests.
+                <svg class="icon"><use href="#i-chart"/></svg> <strong>Adspend linkage:</strong> Horizontal MER 1.40 — paid-led acquisition on Amazon/Flipkart is structurally diluting CM2 because of 8% sponsored-ad layer on top of 17% take. D2C MER 3.07 is the best lever; QC MER 2.85 looks acceptable but pairs with 30% discount and 28% take — true unit economics worse than the MER suggests.
             </div>
 
             <!-- S9 — R&C -->
@@ -860,7 +1004,7 @@
                 </div>
             </div>
             <div class="alert-a">
-                🔬 <strong>RM + PM dominate at 67% of COGS:</strong> Raw materials (₹26 Cr) + packaging (₹18 Cr) = ₹44 Cr. Even a 5% renegotiation = ₹2.2 Cr direct CM1 expansion. Below: top-10 RM/PM lines and 20 contract manufacturers with ROC benchmarking to identify negotiation room.
+                <svg class="icon"><use href="#i-beaker"/></svg> <strong>RM + PM dominate at 67% of COGS:</strong> Raw materials (₹26 Cr) + packaging (₹18 Cr) = ₹44 Cr. Even a 5% renegotiation = ₹2.2 Cr direct CM1 expansion. Below: top-10 RM/PM lines and 20 contract manufacturers with ROC benchmarking to identify negotiation room.
             </div>
 
             <!-- S11 — RM & PM OVERLAY -->
@@ -965,7 +1109,7 @@
                     </tbody>
                 </table>
                 <div class="insight" style="margin-top:14px;margin-bottom:0">
-                    💡 <strong>Shadowfax + Shiprocket = high-credibility anchors</strong> with &lt;10-day credit slip. Ecom Express's 28-day slip + 15% fuel pass-through warrants either volume reduction or contract renegotiation. Delhivery as listed entity has audited margin pressure data — leverage that in the next quarterly review.
+                    <svg class="icon"><use href="#i-bulb"/></svg> <strong>Shadowfax + Shiprocket = high-credibility anchors</strong> with &lt;10-day credit slip. Ecom Express's 28-day slip + 15% fuel pass-through warrants either volume reduction or contract renegotiation. Delhivery as listed entity has audited margin pressure data — leverage that in the next quarterly review.
                 </div>
             </div>
 
@@ -993,7 +1137,7 @@
                     </tbody>
                 </table>
                 <div class="alert-b" id="recon-banner" style="margin-top:14px;margin-bottom:0">
-                    🔒 <strong>Reconciliation:</strong> <span id="recon-status">checking…</span>
+                    <svg class="icon"><use href="#i-lock"/></svg> <strong>Reconciliation:</strong> <span id="recon-status">checking…</span>
                 </div>
             </div>
 
@@ -1028,7 +1172,7 @@
             </div>
 
             <div class="alert-b">
-                🏷️ <strong>Market Event — Minimalist acquired by HUL (Jan 2025):</strong> Hindustan Unilever acquired majority stake in Minimalist (₹350 Cr revenue) for ~$350M. This signals aggressive Big FMCG entry into D2C actives. Strategic implication: shelf space and talent competition intensifies; mcAFFEINE's differentiated "caffeine" positioning becomes more critical.
+                <svg class="icon"><use href="#i-tag"/></svg> <strong>Market Event — Minimalist acquired by HUL (Jan 2025):</strong> Hindustan Unilever acquired majority stake in Minimalist (₹350 Cr revenue) for ~$350M. This signals aggressive Big FMCG entry into D2C actives. Strategic implication: shelf space and talent competition intensifies; mcAFFEINE's differentiated "caffeine" positioning becomes more critical.
             </div>
 
             <div class="cms">
@@ -1177,7 +1321,7 @@
             </div>
 
             <div class="alert-r">
-                📉 <strong>Marketing Efficiency Gap:</strong> mcAFFEINE spent 40% of revenue on marketing in FY25 vs D2C BPC industry average of 20–25%. Closing this gap to 28% would save ₹28.7 Cr annually — nearly 2× the current net loss — and would push the business into EBITDA profitability. The improvement trend is real: 58% → 56% → 40% over 3 years.
+                <svg class="icon"><use href="#i-trend-down"/></svg> <strong>Marketing Efficiency Gap:</strong> mcAFFEINE spent 40% of revenue on marketing in FY25 vs D2C BPC industry average of 20–25%. Closing this gap to 28% would save ₹28.7 Cr annually — nearly 2× the current net loss — and would push the business into EBITDA profitability. The improvement trend is real: 58% → 56% → 40% over 3 years.
             </div>
 
             <div class="cms">
@@ -1298,7 +1442,7 @@
             </div>
 
             <div class="insight">
-                💡 <strong>Rating Gap Alert:</strong> mcAFFEINE's own D2C site shows 4.7+ overall rating while MouthShut independent reviews average 3.12/5. This gap (1.58 points) suggests review gating on D2C. Third-party platforms should be the primary sentiment baseline for unbiased NPD signal.
+                <svg class="icon"><use href="#i-bulb"/></svg> <strong>Rating Gap Alert:</strong> mcAFFEINE's own D2C site shows 4.7+ overall rating while MouthShut independent reviews average 3.12/5. This gap (1.58 points) suggests review gating on D2C. Third-party platforms should be the primary sentiment baseline for unbiased NPD signal.
             </div>
 
             <div class="tc">
@@ -1442,7 +1586,7 @@
             </div>
 
             <div class="alert-a">
-                ⚡ <strong>Sister Brand Watch — Hyphen (Kreative Beauty):</strong> Hyphen posted ₹50 Cr revenue in FY25 — a 6.6× growth year. The brand (backed by Kriti Sanon) is now on a ₹100 Cr+ run-rate and growing faster than mcAFFEINE. ~50% of Hyphen revenue comes from D2C vs mcAFFEINE's lower D2C mix. Cross-brand learnings on D2C conversion and retention are a key internal opportunity.
+                <svg class="icon"><use href="#i-bolt"/></svg> <strong>Sister Brand Watch — Hyphen (Kreative Beauty):</strong> Hyphen posted ₹50 Cr revenue in FY25 — a 6.6× growth year. The brand (backed by Kriti Sanon) is now on a ₹100 Cr+ run-rate and growing faster than mcAFFEINE. ~50% of Hyphen revenue comes from D2C vs mcAFFEINE's lower D2C mix. Cross-brand learnings on D2C conversion and retention are a key internal opportunity.
             </div>
 
             <div class="tbc">
