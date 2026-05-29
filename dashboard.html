@@ -2551,7 +2551,9 @@ const wfConnector = {
         for (let i=0;i<meta.data.length-1;i++){
             const a = meta.data[i], b = meta.data[i+1];
             if (!a||!b) continue;
-            const top = wfSteps[i].kind==='sub' ? a.y : a.y; // top of bar i
+            // Connect at the running-total level *after* bar i: the top edge of a
+            // total/subtotal bar, but the bottom edge of a floating reduction bar.
+            const top = wfSteps[i].kind==='sub' ? a.base : a.y;
             const right = a.x + a.width/2;
             const left  = b.x - b.width/2;
             ctx.beginPath();
@@ -3470,7 +3472,9 @@ const chWfConnector = {
         const ctx=chart.ctx; ctx.save();
         ctx.strokeStyle='rgba(160,160,192,.35)'; ctx.setLineDash([3,3]); ctx.lineWidth=1;
         for(let i=0;i<meta.data.length-1;i++){const a=meta.data[i],b=meta.data[i+1];if(!a||!b)continue;
-            ctx.beginPath();ctx.moveTo(a.x+a.width/2,a.y);ctx.lineTo(b.x-b.width/2,a.y);ctx.stroke();}
+            // reduction bars connect at their bottom edge (the running total after the step)
+            const top = chWfSteps[i] && chWfSteps[i].kind==='sub' ? a.base : a.y;
+            ctx.beginPath();ctx.moveTo(a.x+a.width/2,top);ctx.lineTo(b.x-b.width/2,top);ctx.stroke();}
         ctx.restore();
     }
 };
