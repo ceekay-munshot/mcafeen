@@ -869,6 +869,9 @@
         <div class="ni" onclick="nav(this,'sourcing','Sourcing &amp; COGS')">
             <span class="nico"><svg class="icon"><use href="#i-coin"/></svg></span> Sourcing &amp; COGS
         </div>
+        <div class="ni" onclick="nav(this,'channels','Channels &amp; Fulfilment')">
+            <span class="nico"><svg class="icon"><use href="#i-store"/></svg></span> Channels &amp; Fulfilment
+        </div>
         <div class="ni" onclick="nav(this,'comp','Market Intelligence')">
             <span class="nico"><svg class="icon"><use href="#i-chart"/></svg></span> Market Intelligence
         </div>
@@ -1142,24 +1145,9 @@
                 </div>
             </div>
 
-            <!-- S15 — LAST-MILE PARTNERS -->
-            <div class="tbc">
-                <div class="ch">
-                    <div>
-                        <div class="ct">Last-Mile Partner Panel — Contract Reality Check</div>
-                        <div class="cs">Public results + contracted vs observed credit days + fuel-hike pass-through credibility</div>
-                    </div>
-                    <span class="badge ba">5 carriers · 100% of mcA last-mile volume</span>
-                </div>
-                <table>
-                    <thead><tr><th>Carrier</th><th>Public Snapshot</th><th>Contract Days</th><th>Observed Days</th><th>Slip</th><th>Fuel Pass-Through</th><th>Credibility</th><th>mcA Volume Share</th></tr></thead>
-                    <tbody id="lm-tbody">
-                        <!-- populated by JS -->
-                    </tbody>
-                </table>
-                <div class="insight" style="margin-top:14px;margin-bottom:0">
-                    <svg class="icon"><use href="#i-bulb"/></svg> <strong>Shadowfax + Shiprocket = high-credibility anchors</strong> with &lt;10-day credit slip. Ecom Express's 28-day slip + 15% fuel pass-through warrants either volume reduction or contract renegotiation. Delhivery as listed entity has audited margin pressure data — leverage that in the next quarterly review.
-                </div>
+            <!-- S15 — last-mile partner detail relocated to Channels & Fulfilment module -->
+            <div class="insight" style="margin-bottom:0">
+                <svg class="icon"><use href="#i-bulb"/></svg> <strong>Last-mile partner detail moved:</strong> carrier credit-slippage, trapped-cash, AOV/margins and bulk-discount leverage now live in the dedicated <strong>Channels &amp; Fulfilment</strong> module (left nav).
             </div>
 
             </div><!-- /sp-fulfil -->
@@ -1425,6 +1413,191 @@
                 </div>
 
             </div><!-- /sp-srcSpot -->
+
+        </div>
+
+        <!-- ══════════════════════════════════════
+             MODULE 1C · CHANNELS & FULFILMENT  (Growth-team forward supply chain)
+        ══════════════════════════════════════ -->
+        <div class="module" id="mod-channels">
+
+            <!-- SUB-TAB NAV -->
+            <div class="subtab-nav">
+                <button class="subtab active" onclick="setSubTab(this,'chDeliv')"><svg class="icon"><use href="#i-store"/></svg>Delivery Partners</button>
+                <button class="subtab" onclick="setSubTab(this,'chMkt')"><svg class="icon"><use href="#i-tag"/></svg>Marketplace Economics</button>
+                <button class="subtab" onclick="setSubTab(this,'chSku')"><svg class="icon"><use href="#i-chart"/></svg>SKU &amp; Vertical Mix</button>
+            </div>
+
+            <!-- ═══ SUB-PANE: DELIVERY PARTNERS ═══ -->
+            <div class="subpane active" id="sp-chDeliv">
+
+                <div class="mg">
+                    <div class="mc">
+                        <div class="mc-l">Carriers Tracked</div>
+                        <div class="mc-v" style="color:var(--accent-l)">5</div>
+                        <div class="mc-c neu">100% of mcA last-mile volume</div>
+                    </div>
+                    <div class="mc">
+                        <div class="mc-l">Avg Credit Slip</div>
+                        <div class="mc-v" style="color:var(--yellow)">14d</div>
+                        <div class="mc-c neu">observed − contracted remittance</div>
+                    </div>
+                    <div class="mc">
+                        <div class="mc-l">Cash Trapped by Slippage</div>
+                        <div class="mc-v" style="color:var(--red)">₹9.0 Cr</div>
+                        <div class="mc-c neg">working capital in transit beyond contract</div>
+                    </div>
+                    <div class="mc">
+                        <div class="mc-l">Bulk-Discount Candidates</div>
+                        <div class="mc-v" style="color:var(--green)">2 of 5</div>
+                        <div class="mc-c pos">≥60K orders/mo → push 8–12%</div>
+                    </div>
+                </div>
+
+                <div class="tc">
+                    <div class="cc">
+                        <div class="ct">Cash Trapped by Credit Slippage</div>
+                        <div class="cs">Slip days × daily order value · the working-capital cost of late remittance</div>
+                        <div class="cw"><canvas id="c-ch-trapped" height="200"></canvas></div>
+                    </div>
+                    <div class="cc">
+                        <div class="ct">mcA Monthly Spend by Carrier</div>
+                        <div class="cs">₹ Cr/month · monthly order volume × cost per order</div>
+                        <div class="cw"><canvas id="c-ch-dspend" height="200"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="tbc">
+                    <div class="ch">
+                        <div>
+                            <div class="ct">Delivery Partner Margins &amp; Bulk-Discount Leverage</div>
+                            <div class="cs">AOV + cost per order + partner economics → volume-discount angle on mcA's order quantum</div>
+                        </div>
+                        <span class="badge ba">Illustrative</span>
+                    </div>
+                    <table>
+                        <thead><tr><th>Carrier</th><th>Public Snapshot</th><th>mcA AOV</th><th>Orders/mo</th><th>mcA Cost/Order</th><th>mcA Spend ₹Cr/mo</th><th>Partner Net Margin</th><th>Bulk-Discount Leverage</th></tr></thead>
+                        <tbody id="ch-deliv-tbody"><!-- populated by JS --></tbody>
+                    </table>
+                </div>
+
+                <div class="tbc">
+                    <div class="ch">
+                        <div>
+                            <div class="ct">Credit-Period Slippage &amp; Trapped Cash</div>
+                            <div class="cs">Contracted vs observed remittance days + fuel pass-through + working capital trapped</div>
+                        </div>
+                        <span class="badge ba">5 carriers · 100% of last-mile volume</span>
+                    </div>
+                    <table>
+                        <thead><tr><th>Carrier</th><th>Public Snapshot</th><th>Contract Days</th><th>Observed Days</th><th>Slip</th><th>Fuel Pass-Through</th><th>Trapped Cash ₹Cr</th><th>Credibility</th><th>Volume Share</th></tr></thead>
+                        <tbody id="lm-tbody"><!-- populated by JS --></tbody>
+                    </table>
+                    <div class="insight" style="margin-top:14px;margin-bottom:0">
+                        <svg class="icon"><use href="#i-bulb"/></svg> <strong>Ecom Express: 28-day slip traps ₹2.4 Cr</strong> and it's loss-making (−3% net margin) — reduce volume or renegotiate. Delhivery's 17-day slip on the largest volume traps ₹3.5 Cr; as a listed entity its audited margin pressure is leverage at the next review.
+                    </div>
+                </div>
+
+            </div><!-- /sp-chDeliv -->
+
+            <!-- ═══ SUB-PANE: MARKETPLACE ECONOMICS ═══ -->
+            <div class="subpane" id="sp-chMkt">
+
+                <div class="mg">
+                    <div class="mc">
+                        <div class="mc-l">Marketplace GMV (FY25)</div>
+                        <div class="mc-v" style="color:var(--accent-l)">₹129 Cr</div>
+                        <div class="mc-c neu">Amazon · Flipkart · Nykaa · QC · Meesho</div>
+                    </div>
+                    <div class="mc">
+                        <div class="mc-l">Commission Paid</div>
+                        <div class="mc-v" style="color:var(--red)">₹28 Cr</div>
+                        <div class="mc-c neu">21.9% blended take rate</div>
+                    </div>
+                    <div class="mc">
+                        <div class="mc-l">Marketplace Mktg Spend</div>
+                        <div class="mc-v" style="color:var(--yellow)">₹22.8 Cr</div>
+                        <div class="mc-c neu">platform ads + visibility</div>
+                    </div>
+                    <div class="mc">
+                        <div class="mc-l">Blended Take Trend</div>
+                        <div class="mc-v" style="color:var(--red)">↑ 21.9%</div>
+                        <div class="mc-c neg">20.4% → 21.9% · not scaling down</div>
+                    </div>
+                </div>
+
+                <div class="tc">
+                    <div class="cc">
+                        <div class="ct">Commission Take Rate by Platform</div>
+                        <div class="cs">% of GMV taken · quick-commerce &amp; vertical beauty charge the most</div>
+                        <div class="cw"><canvas id="c-ch-take" height="210"></canvas></div>
+                    </div>
+                    <div class="cc">
+                        <div class="ct">Blended Take Rate vs Scale-Efficient Target</div>
+                        <div class="cs">As GMV grows, take should fall with scale — mcA's is rising</div>
+                        <div class="cw"><canvas id="c-ch-comm" height="210"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="alert-r">
+                    <svg class="icon"><use href="#i-trend-down"/></svg> <strong>Commission not scaling with brand size:</strong> marketplace GMV grew ~60% (₹81 → ₹129 Cr) but blended take rose 20.4% → 21.9%. At this scale push tiered take-rate slabs — Nykaa (25%) and Zepto (30%) are the biggest levers (₹10.8 Cr + ₹2.7 Cr commission).
+                </div>
+
+                <div class="tbc">
+                    <div class="ch">
+                        <div>
+                            <div class="ct">Marketplace Economics — Commission &amp; Spend</div>
+                            <div class="cs">Per-platform take, commission paid, marketing spend and total margin load</div>
+                        </div>
+                        <span class="badge ba">Illustrative</span>
+                    </div>
+                    <table>
+                        <thead><tr><th>Platform</th><th>Channel</th><th>GMV ₹Cr</th><th>Take %</th><th>Commission ₹Cr</th><th>Mktg Spend ₹Cr</th><th>Total Load %</th><th>Contract Terms</th></tr></thead>
+                        <tbody id="ch-mkt-tbody"><!-- populated by JS --></tbody>
+                    </table>
+                </div>
+
+            </div><!-- /sp-chMkt -->
+
+            <!-- ═══ SUB-PANE: SKU & VERTICAL MIX ═══ -->
+            <div class="subpane" id="sp-chSku">
+
+                <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-bottom:16px">
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+                        <span style="font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--t3);margin-right:2px">Vertical</span>
+                        <button class="chip active" onclick="chSetVertical(this,'all')">All</button>
+                        <button class="chip" onclick="chSetVertical(this,'d2c')">D2C</button>
+                        <button class="chip" onclick="chSetVertical(this,'horz')">Horizontal</button>
+                        <button class="chip" onclick="chSetVertical(this,'nyk')">Vertical Beauty</button>
+                        <button class="chip" onclick="chSetVertical(this,'qc')">Quick Commerce</button>
+                    </div>
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+                        <span style="font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--t3);margin-right:2px">Year</span>
+                        <button class="chip" onclick="chSetYear(this,0)">FY23</button>
+                        <button class="chip" onclick="chSetYear(this,1)">FY24</button>
+                        <button class="chip active" onclick="chSetYear(this,2)">FY25</button>
+                        <button class="chip" onclick="chSetYear(this,3)">FY26</button>
+                    </div>
+                </div>
+
+                <div class="cms">
+                    <div class="cc">
+                        <div class="ct">Consolidated Waterfall — GMV → Post-Material Contribution</div>
+                        <div class="cs" id="ch-wf-sub">All verticals · FY25 · GMV → −Discounts → Net Rev → −R&amp;C → Net Sales → −RM/PM</div>
+                        <div class="cw"><canvas id="c-ch-wf" height="240"></canvas></div>
+                    </div>
+                    <div class="cc">
+                        <div class="ct">Top SKUs by GMV</div>
+                        <div class="cs" id="ch-sku-sub">Which products sell most in the selected vertical</div>
+                        <div class="cw"><canvas id="c-ch-sku" height="240"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="insight" style="margin-bottom:0">
+                    <svg class="icon"><use href="#i-bulb"/></svg> <strong>Vertical mix differs by SKU:</strong> body care (Coffee Body Scrub / Body Wash) leads D2C &amp; Horizontal, but Vertical Beauty over-indexes on the Caffeine Eye Cream &amp; Vit-C Serum, and Quick Commerce skews to grab-and-go Body Wash &amp; Face Wash. Range each channel to its winners.
+                </div>
+
+            </div><!-- /sp-chSku -->
 
         </div>
 
@@ -1942,6 +2115,7 @@
 const mods = {
     pl:       ['mod-pl',       'P&L & Cash Flow'],
     sourcing: ['mod-sourcing', 'Sourcing & COGS'],
+    channels: ['mod-channels', 'Channels & Fulfilment'],
     comp:   ['mod-comp',   'Market Intelligence'],
     mktg:   ['mod-mktg',   'Marketing Spend & Channel Leverage'],
     social: ['mod-social', 'Social Sentiment & NPD'],
@@ -2161,11 +2335,11 @@ const plData = {
         { name:'Vivimed Labs',             cat:'Personal-care actives',       spend:0.4, rev:540,  wc:220, roc:9,  notes:'Long tail; low priority' }
     ],
     lastMile: [
-        { name:'Delhivery',     pub:'Listed · FY25 Rev ₹8.9k Cr · margin pressure',           contracted:45, observed:62, fuelPt:30, volSharePct:32 },
-        { name:'Shadowfax',     pub:'Private · FY24 Rev ₹2.1k Cr · SoftBank-backed',          contracted:30, observed:38, fuelPt:25, volSharePct:24 },
-        { name:'Xpressbees',    pub:'Private · FY24 Rev ₹2.4k Cr · profitable',               contracted:30, observed:41, fuelPt:35, volSharePct:18 },
-        { name:'Ecom Express',  pub:'Private · FY24 Rev ₹2.7k Cr · loss-making',              contracted:30, observed:58, fuelPt:15, volSharePct:14 },
-        { name:'Shiprocket',    pub:'Aggregator · FY24 Rev ₹1.3k Cr · IPO filed',             contracted:7,  observed:12, fuelPt:0,  volSharePct:12 }
+        { name:'Delhivery',     pub:'Listed · FY25 Rev ₹8.9k Cr · margin pressure',           contracted:45, observed:62, fuelPt:30, volSharePct:32, aov:650, costPerOrder:68, monthlyOrdersK:95, partnerNetMarginPct:4 },
+        { name:'Shadowfax',     pub:'Private · FY24 Rev ₹2.1k Cr · SoftBank-backed',          contracted:30, observed:38, fuelPt:25, volSharePct:24, aov:690, costPerOrder:62, monthlyOrdersK:72, partnerNetMarginPct:6 },
+        { name:'Xpressbees',    pub:'Private · FY24 Rev ₹2.4k Cr · profitable',               contracted:30, observed:41, fuelPt:35, volSharePct:18, aov:660, costPerOrder:60, monthlyOrdersK:54, partnerNetMarginPct:8 },
+        { name:'Ecom Express',  pub:'Private · FY24 Rev ₹2.7k Cr · loss-making',              contracted:30, observed:58, fuelPt:15, volSharePct:14, aov:620, costPerOrder:64, monthlyOrdersK:42, partnerNetMarginPct:-3 },
+        { name:'Shiprocket',    pub:'Aggregator · FY24 Rev ₹1.3k Cr · IPO filed',             contracted:7,  observed:12, fuelPt:0,  volSharePct:12, aov:700, costPerOrder:58, monthlyOrdersK:36, partnerNetMarginPct:5 }
     ]
 };
 
@@ -2243,6 +2417,36 @@ const srcData = {
           claim:'Paper pulp', spotTrend:[13.2,13.3,13.4,13.5], vendorTrend:[13.7,13.8,13.9,14.0] },
         { material:'Fragrance compound', type:'RM', unit:'kg', spend:2.8, vendorPrice:2400, spotNow:2350,
           claim:'Custom blend', spotTrend:[2300,2320,2335,2350], vendorTrend:[2350,2370,2385,2400] }
+    ]
+};
+
+/* ── CHANNELS / MARKETPLACE / SKU DATA (Module 2) — illustrative · feed-swap ready ──
+   marketplaces: GMV/take seeded from platformData + per-platform mktg spend + Meesho.
+   commissionTrend: blended take rising as GMV scales (the "not capturing scale" signal).
+   skus: top sellers split by vertical for the SKU-by-vertical ranking. */
+const chData = {
+    marketplaces:[
+        { name:'Amazon',    channel:'Horizontal',      gmv:38,   take:17, mktgSpend:8.0, contract:'T+15d' },
+        { name:'Flipkart',  channel:'Horizontal',      gmv:16,   take:18, mktgSpend:3.0, contract:'T+30d / T+44d obs' },
+        { name:'Nykaa',     channel:'Vertical Beauty', gmv:43.2, take:25, mktgSpend:5.0, contract:'T+45d / T+72d obs' },
+        { name:'Tira',      channel:'Vertical Beauty', gmv:3.8,  take:22, mktgSpend:0.6, contract:'T+45d' },
+        { name:'Blinkit',   channel:'Quick Commerce',  gmv:11,   take:28, mktgSpend:2.5, contract:'T+30d / T+58d obs' },
+        { name:'Zepto',     channel:'Quick Commerce',  gmv:9,    take:30, mktgSpend:2.0, contract:'T+30d / T+45d obs' },
+        { name:'Instamart', channel:'Quick Commerce',  gmv:5,    take:26, mktgSpend:1.2, contract:'T+30d / T+40d obs' },
+        { name:'Meesho',    channel:'Value',           gmv:3.5,  take:8,  mktgSpend:0.5, contract:'T+15d' }
+    ],
+    commissionTrend:{ fy:['FY23','FY24','FY25'], gmv:[81,100,129.5], commission:[16.5,21.0,28.3], blendedTake:[20.4,21.0,21.9] },
+    skus:[
+        { name:'Coffee Body Scrub 100g',      category:'Body Care', mrp:449, gmvByVertical:{d2c:18,  horz:6.8, nyk:1.2, qc:1.4} },
+        { name:'Coffee Body Wash 200ml',      category:'Body Care', mrp:399, gmvByVertical:{d2c:9.0, horz:3.0, nyk:0.8, qc:2.1} },
+        { name:'Coffee Face Wash 100ml',      category:'Face Care', mrp:349, gmvByVertical:{d2c:7.0, horz:2.2, nyk:1.0, qc:1.6} },
+        { name:'Caffeine Eye Cream 30ml',     category:'Eye Care',  mrp:595, gmvByVertical:{d2c:4.0, horz:1.2, nyk:3.4, qc:0.3} },
+        { name:'Sweet Escape Body Lotion',    category:'Body Care', mrp:499, gmvByVertical:{d2c:6.0, horz:1.5, nyk:0.9, qc:0.7} },
+        { name:'Brightening Sunscreen SPF50', category:'Sunscreen', mrp:549, gmvByVertical:{d2c:5.0, horz:1.8, nyk:1.2, qc:0.5} },
+        { name:'Guava De-Tan Body Wash',      category:'Body Care', mrp:449, gmvByVertical:{d2c:4.0, horz:1.4, nyk:0.6, qc:0.5} },
+        { name:'Coffee Eye Patches',          category:'Eye Care',  mrp:499, gmvByVertical:{d2c:3.0, horz:2.0, nyk:0.8, qc:0.2} },
+        { name:'Green Tea 15% Vit C Serum',   category:'Face Care', mrp:699, gmvByVertical:{d2c:3.5, horz:1.0, nyk:1.5, qc:0.2} },
+        { name:'007 Perfume for Men 100ml',   category:'Perfumes',  mrp:899, gmvByVertical:{d2c:3.0, horz:1.5, nyk:0.4, qc:0.1} }
     ]
 };
 
@@ -2851,6 +3055,8 @@ new Chart('c-fulfil-abs',{type:'bar',
         const credBadge = plCredBadge(cred);
         const slipColor = slip<=10?'var(--green)':slip<=25?'var(--yellow)':'var(--red)';
         const fuel = p.fuelPt===0 ? '<span style="color:var(--t2);font-size:11px">N/A (aggregator)</span>' : p.fuelPt+'%';
+        const trapped = slip*p.monthlyOrdersK*1000*p.aov/30/1e7;
+        const trapColor = trapped>=2?'var(--red)':trapped>=1?'var(--yellow)':'var(--t1)';
         return `<tr>
             <td class="fw">${p.name}</td>
             <td style="color:var(--t1);font-size:12px">${p.pub}</td>
@@ -2858,6 +3064,7 @@ new Chart('c-fulfil-abs',{type:'bar',
             <td>${p.observed}d</td>
             <td class="fw" style="color:${slipColor}">+${slip}d</td>
             <td>${fuel}</td>
+            <td class="fw" style="color:${trapColor}">₹${trapped.toFixed(2)}</td>
             <td><span class="badge ${credBadge}">${plCredLabel(cred)}</span></td>
             <td><span class="badge ba">${p.volSharePct}%</span></td>
         </tr>`;
@@ -3110,6 +3317,241 @@ new Chart('c-src-spot',{type:'line',
         scales:{y:{grid:GR,ticks:{callback:v=>v+'%'}},x:{grid:NG}}
     }
 });
+
+/* ════ MODULE 1C — CHANNELS & FULFILMENT ════ */
+
+/* ── Cap 1: Delivery partner margins & bulk-discount ── */
+(function renderDelivMargins(){
+    const tb = document.getElementById('ch-deliv-tbody');
+    if (!tb) return;
+    tb.innerHTML = plData.lastMile.map(p=>{
+        const spend = p.monthlyOrdersK*1000*p.costPerOrder/1e7;
+        const bd = p.monthlyOrdersK>=60?['bg','High — push 8–12%']:p.monthlyOrdersK>=40?['by','Medium — push 4–6%']:['bb','Low volume'];
+        const mColor = p.partnerNetMarginPct<0?'var(--red)':p.partnerNetMarginPct>=6?'var(--green)':'var(--t1)';
+        return `<tr>
+            <td class="fw">${p.name}</td>
+            <td style="color:var(--t1);font-size:12px">${p.pub}</td>
+            <td>₹${p.aov}</td>
+            <td>${p.monthlyOrdersK}K</td>
+            <td>₹${p.costPerOrder}</td>
+            <td class="fw">₹${spend.toFixed(2)}</td>
+            <td class="fw" style="color:${mColor}">${p.partnerNetMarginPct}%</td>
+            <td><span class="badge ${bd[0]}">${bd[1]}</span></td>
+        </tr>`;
+    }).join('');
+})();
+
+/* ── Cap 3: Marketplace economics table ── */
+(function renderMkt(){
+    const tb = document.getElementById('ch-mkt-tbody');
+    if (!tb) return;
+    const rows = chData.marketplaces.slice().sort((a,b)=>b.gmv-a.gmv);
+    tb.innerHTML = rows.map(m=>{
+        const comm = m.gmv*m.take/100;
+        const load = (comm+m.mktgSpend)/m.gmv*100;
+        const takeColor = m.take>=25?'var(--red)':m.take>=18?'var(--yellow)':'var(--t1)';
+        return `<tr>
+            <td class="fw">${m.name}</td>
+            <td style="color:var(--t1);font-size:12px">${m.channel}</td>
+            <td>₹${m.gmv}</td>
+            <td class="fw" style="color:${takeColor}">${m.take}%</td>
+            <td>₹${comm.toFixed(2)}</td>
+            <td>₹${m.mktgSpend}</td>
+            <td>${load.toFixed(1)}%</td>
+            <td style="color:var(--t1);font-size:11.5px">${m.contract}</td>
+        </tr>`;
+    }).join('');
+})();
+
+/* ── Cap 2: Trapped cash from credit slippage ── */
+new Chart('c-ch-trapped',{type:'bar',
+    data:{
+        labels:plData.lastMile.map(p=>p.name),
+        datasets:[{label:'Trapped ₹Cr',data:plData.lastMile.map(p=>+((p.observed-p.contracted)*p.monthlyOrdersK*1000*p.aov/30/1e7).toFixed(2)),
+            backgroundColor:plData.lastMile.map(p=>{const s=p.observed-p.contracted;return s>25?'rgba(251,113,133,0.8)':s>10?'rgba(251,191,36,0.7)':'rgba(94,234,212,0.6)';}),borderRadius:4}]
+    },
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},
+            tooltip:{callbacks:{
+                title: items => items[0].label,
+                label: ctx => '  Trapped: ' + fCr(ctx.parsed.x),
+                afterLabel: ctx => {const p=plData.lastMile[ctx.dataIndex];return `${p.observed-p.contracted}-day slip · ${p.observed}d vs ${p.contracted}d contract`;}
+            }}
+        },
+        scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG}}
+    }
+});
+
+/* ── Cap 1: mcA monthly spend by carrier ── */
+new Chart('c-ch-dspend',{type:'bar',
+    data:{
+        labels:plData.lastMile.map(p=>p.name),
+        datasets:[{label:'₹Cr/month',data:plData.lastMile.map(p=>+(p.monthlyOrdersK*1000*p.costPerOrder/1e7).toFixed(2)),backgroundColor:[A,B,P,T,Y],borderRadius:4}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},
+            tooltip:{callbacks:{
+                title: items => items[0].label,
+                label: ctx => '  ' + fCr(ctx.parsed.y) + '/mo',
+                afterLabel: ctx => {const p=plData.lastMile[ctx.dataIndex];return `${p.monthlyOrdersK}K orders × ₹${p.costPerOrder}/order`;}
+            }}
+        },
+        scales:{x:{grid:NG},y:{grid:GR,ticks:{callback:crore}}}
+    }
+});
+
+/* ── Cap 3: Commission take rate by platform ── */
+(function(){
+    const r = chData.marketplaces.slice().sort((a,b)=>b.take-a.take);
+    new Chart('c-ch-take',{type:'bar',
+        data:{labels:r.map(m=>m.name),
+            datasets:[{label:'Take %',data:r.map(m=>m.take),
+                backgroundColor:r.map(m=>m.take>=25?'rgba(251,113,133,0.75)':m.take>=18?'rgba(251,191,36,0.7)':'rgba(122,162,247,0.6)'),borderRadius:4}]},
+        options:{responsive:true,maintainAspectRatio:false,
+            plugins:{legend:{display:false},
+                tooltip:{callbacks:{
+                    title: items => items[0].label,
+                    label: ctx => '  Take: ' + fPct(ctx.parsed.y),
+                    afterLabel: ctx => {const m=r[ctx.dataIndex];return `Commission ₹${(m.gmv*m.take/100).toFixed(2)} Cr on ₹${m.gmv} Cr GMV`;}
+                }}
+            },
+            scales:{x:{grid:NG,ticks:{font:{size:10}}},y:{grid:GR,ticks:{callback:v=>v+'%'}}}
+        }
+    });
+})();
+
+/* ── Cap 3: Blended take rate scaling trend ── */
+new Chart('c-ch-comm',{type:'line',
+    data:{labels:chData.commissionTrend.fy,
+        datasets:[
+            {label:'mcA blended take %',data:chData.commissionTrend.blendedTake,borderColor:R,backgroundColor:R,tension:.3,borderWidth:2,pointRadius:3,fill:false},
+            {label:'Scale-efficient target',data:[20.4,19.3,18.2],borderColor:G,backgroundColor:G,borderDash:[5,4],tension:.3,borderWidth:2,pointRadius:2,fill:false}
+        ]},
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top'},
+            tooltip:{mode:'index',intersect:false,callbacks:{
+                title: items => items[0].label,
+                label: ctx => `  ${ctx.dataset.label}: ${fPct(ctx.parsed.y)}`,
+                footer: items => {const a=items.find(i=>i.datasetIndex===0),b=items.find(i=>i.datasetIndex===1);return (a&&b)?'Over-paying '+fPct(a.parsed.y-b.parsed.y)+' of GMV vs scale target':'';}
+            }}
+        },
+        scales:{y:{grid:GR,min:16,ticks:{callback:v=>v+'%'}},x:{grid:NG}}
+    }
+});
+
+/* ── Cap 4: vertical-filterable consolidated waterfall + top-SKU ── */
+const chState = { vertical:'all', yearIdx:2 };
+const chVLabel = {all:'All verticals',d2c:'D2C',horz:'Horizontal (Amazon/Flipkart)',nyk:'Vertical Beauty (Nykaa/Tira)',qc:'Quick Commerce'};
+function chWaterfallSteps(vKey, yi){
+    const chans = vKey==='all'?['d2c','horz','nyk','qc']:[vKey];
+    const S = m => chans.reduce((s,c)=>s+yearTotals[m][c][yi],0);
+    const gmv=S('gmv'), netrev=S('netrev'), cogs=S('cogs');
+    const disc=gmv-netrev;
+    const rc=chans.reduce((s,c)=>s+yearTotals.netrev[c][yi]*(yearRatios.rcpct[c][yi]/100),0);
+    const netSales=netrev-rc;
+    const cg=plData.cogs.fy25, rmRatio=(cg.rm+cg.pm)/(cg.rm+cg.pm+cg.conversion+cg.labour);
+    const rmpm=cogs*rmRatio;
+    return [
+        {label:'GMV',kind:'total',value:round1(gmv)},
+        {label:'Discounts',kind:'sub',value:round1(disc)},
+        {label:'Net Revenue',kind:'subtotal',value:round1(netrev)},
+        {label:'R&C',kind:'sub',value:round1(rc)},
+        {label:'Net Sales',kind:'subtotal',value:round1(netSales)},
+        {label:'RM + PM',kind:'sub',value:round1(rmpm)},
+        {label:'Post-Material CM',kind:'subtotal',value:round1(netSales-rmpm)}
+    ];
+}
+let chWfSteps = [];
+const chWfConnector = {
+    id:'chWfConnector',
+    afterDatasetsDraw(chart){
+        const meta=chart.getDatasetMeta(1);
+        if(!meta||!meta.data||meta.data.length<2)return;
+        const ctx=chart.ctx; ctx.save();
+        ctx.strokeStyle='rgba(160,160,192,.35)'; ctx.setLineDash([3,3]); ctx.lineWidth=1;
+        for(let i=0;i<meta.data.length-1;i++){const a=meta.data[i],b=meta.data[i+1];if(!a||!b)continue;
+            ctx.beginPath();ctx.moveTo(a.x+a.width/2,a.y);ctx.lineTo(b.x-b.width/2,a.y);ctx.stroke();}
+        ctx.restore();
+    }
+};
+let chWf=null;
+function buildChWaterfall(){
+    const steps=chWaterfallSteps(chState.vertical,chState.yearIdx); chWfSteps=steps;
+    const floor=[],bar=[],col=[]; let run=0;
+    steps.forEach(s=>{
+        if(s.kind==='total'){floor.push(0);bar.push(s.value);run=s.value;col.push(A);}
+        else if(s.kind==='subtotal'){floor.push(0);bar.push(s.value);run=s.value;col.push(T);}
+        else{floor.push(run-s.value);bar.push(s.value);run-=s.value;col.push(R);}
+    });
+    const sub=document.getElementById('ch-wf-sub');
+    if(sub) sub.textContent=`${chVLabel[chState.vertical]} · ${years[chState.yearIdx]} · GMV → −Discounts → Net Rev → −R&C → Net Sales → −RM/PM`;
+    if(chWf)chWf.destroy();
+    chWf=new Chart('c-ch-wf',{type:'bar',
+        data:{labels:steps.map(s=>s.label),datasets:[
+            {label:'floor',data:floor,backgroundColor:'transparent',stack:'w',borderWidth:0,datalabels:{display:false}},
+            {label:'value',data:bar,backgroundColor:col,stack:'w',borderRadius:5,borderSkipped:false}
+        ]},
+        options:{responsive:true,maintainAspectRatio:false,
+            plugins:{legend:{display:false},
+                tooltip:{mode:'index',intersect:false,displayColors:false,callbacks:{
+                    title: items => chWfSteps[items[0].dataIndex].label,
+                    label: ctx => {if(ctx.datasetIndex===0)return null;const s=chWfSteps[ctx.dataIndex];
+                        const k=s.kind==='total'?'Total':s.kind==='subtotal'?'Subtotal':'Reduction';
+                        return `${k}: ${(s.kind==='sub'?'−':'')}${fCr(s.value)}`;}
+                }},
+                datalabels:{display:ctx=>ctx.datasetIndex===1,
+                    anchor:ctx=>chWfSteps[ctx.dataIndex].kind==='sub'?'center':'end',
+                    align:ctx=>chWfSteps[ctx.dataIndex].kind==='sub'?'center':'top',
+                    color:ctx=>{const k=chWfSteps[ctx.dataIndex].kind;return k==='sub'?'#fff':(k==='total'?AL:T);},
+                    font:{weight:'700',size:10},
+                    formatter:(v,ctx)=>{const s=chWfSteps[ctx.dataIndex];return (s.kind==='sub'?'−':'')+'₹'+s.value;}}
+            },
+            scales:{x:{stacked:true,grid:NG,ticks:{font:{size:10}}},y:{stacked:true,grid:GR,ticks:{callback:crore}}}
+        },
+        plugins:[chWfConnector]
+    });
+}
+let chSkuChart=null;
+function buildChSku(){
+    const v=chState.vertical;
+    const val=s=> v==='all' ? (s.gmvByVertical.d2c+s.gmvByVertical.horz+s.gmvByVertical.nyk+s.gmvByVertical.qc) : s.gmvByVertical[v];
+    const top=chData.skus.slice().sort((a,b)=>val(b)-val(a)).slice(0,8);
+    const sub=document.getElementById('ch-sku-sub'); if(sub) sub.textContent='Top sellers — '+chVLabel[v];
+    if(chSkuChart)chSkuChart.destroy();
+    chSkuChart=new Chart('c-ch-sku',{type:'bar',
+        data:{labels:top.map(s=>s.name),datasets:[{label:'GMV ₹Cr',data:top.map(val),backgroundColor:A,borderRadius:4}]},
+        options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+            plugins:{legend:{display:false},
+                tooltip:{callbacks:{
+                    title: items => items[0].label,
+                    label: ctx => '  GMV: ' + fCr(ctx.parsed.x),
+                    afterLabel: ctx => {const s=top[ctx.dataIndex];return `${s.category} · MRP ₹${s.mrp}`;}
+                }}
+            },
+            scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG,ticks:{font:{size:10}}}}
+        }
+    });
+}
+function chSetVertical(btn,v){ btn.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); btn.classList.add('active'); chState.vertical=v; buildChWaterfall(); buildChSku(); }
+function chSetYear(btn,yi){ btn.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); btn.classList.add('active'); chState.yearIdx=yi; buildChWaterfall(); }
+buildChWaterfall();
+buildChSku();
+
+/* ── Channels data consistency checks (console.assert) ── */
+(function(){
+    const mk=chData.marketplaces;
+    const totGmv=mk.reduce((s,m)=>s+m.gmv,0);
+    const totComm=mk.reduce((s,m)=>s+m.gmv*m.take/100,0);
+    const wf=chWaterfallSteps('all',2), g=l=>wf.find(s=>s.label===l).value;
+    const checks=[
+        ['marketplace GMV ≈129.5',           Math.abs(totGmv-129.5)<=0.6],
+        ['blended take ≈21.9%',              Math.abs(totComm/totGmv*100-21.9)<=0.8],
+        ['waterfall all/FY25 GMV ties plData',Math.abs(g('GMV')-plData.totals.gmv)<=0.5],
+        ['waterfall all/FY25 Net Sales ≈239', Math.abs(g('Net Sales')-plData.totals.netSales)<=1.5],
+        ['SKUs non-negative vertical GMV',    chData.skus.every(s=>s.gmvByVertical.d2c>=0&&s.gmvByVertical.horz>=0&&s.gmvByVertical.nyk>=0&&s.gmvByVertical.qc>=0)]
+    ];
+    checks.forEach(c=>console.assert(c[1],'Channels data:',c[0]));
+})();
 
 /* ════ MODULE 2 ════ */
 
