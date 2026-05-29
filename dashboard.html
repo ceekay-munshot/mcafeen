@@ -2064,6 +2064,13 @@ function hardenTooltips(){
     });
     document.addEventListener('pointermove', e => clearStray(e.target), true);
     window.addEventListener('blur', () => clearStray(null));
+    /* Scrolling slides the chart out from under a stationary cursor WITHOUT firing
+       pointermove, so the guard above never sees the pointer leave and the tooltip
+       stays painted — this is the "stuck on scroll" case (hover a bar, then scroll
+       the page, as in the bug report). Clear every chart's tooltip on scroll/wheel. */
+    const clearAll = () => clearStray(null);
+    window.addEventListener('scroll', clearAll, true);
+    window.addEventListener('wheel', clearAll, { capture:true, passive:true });
 }
 
 /* ── Tooltip formatters — exact-number helpers ── */
