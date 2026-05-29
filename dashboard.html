@@ -866,6 +866,9 @@
         <div class="ni active" onclick="nav(this,'pl','P&amp;L &amp; Cash Flow')">
             <span class="nico"><svg class="icon"><use href="#i-wallet"/></svg></span> P&amp;L &amp; Cash Flow
         </div>
+        <div class="ni" onclick="nav(this,'sourcing','Sourcing &amp; COGS')">
+            <span class="nico"><svg class="icon"><use href="#i-coin"/></svg></span> Sourcing &amp; COGS
+        </div>
         <div class="ni" onclick="nav(this,'comp','Market Intelligence')">
             <span class="nico"><svg class="icon"><use href="#i-chart"/></svg></span> Market Intelligence
         </div>
@@ -1086,53 +1089,15 @@
                 </div>
             </div>
             <div class="alert-a">
-                <svg class="icon"><use href="#i-beaker"/></svg> <strong>RM + PM dominate at 67% of COGS:</strong> Raw materials (₹26 Cr) + packaging (₹18 Cr) = ₹44 Cr. Even a 5% renegotiation = ₹2.2 Cr direct CM1 expansion. Below: top-10 RM/PM lines and 20 key vendors with ROC benchmarking to identify negotiation room.
+                <svg class="icon"><use href="#i-beaker"/></svg> <strong>RM + PM dominate at 67% of COGS:</strong> Raw materials (₹26 Cr) + packaging (₹18 Cr) = ₹44 Cr. Even a 5% renegotiation = ₹2.2 Cr direct CM1 expansion. Full vendor, manufacturer &amp; rate-card analysis now lives in the <strong>Sourcing &amp; COGS</strong> module.
             </div>
 
-            <!-- S11 — RM & PM OVERLAY -->
-            <div class="tbc">
-                <div class="ch">
-                    <div>
-                        <div class="ct">Raw Material &amp; Packaging Overlay — Top 10 by Spend</div>
-                        <div class="cs">Vendor price vs global spot · validates / challenges supplier "war / manpower" claims</div>
-                    </div>
-                    <span class="badge ba">Illustrative</span>
-                </div>
-                <table>
-                    <thead><tr><th>Material</th><th>Type</th><th>Spend ₹Cr</th><th>Vendor Price</th><th>Global Spot</th><th>Delta</th><th>Vendor Claim</th><th>Verdict</th></tr></thead>
-                    <tbody>
-                        <tr><td class="fw">Caffeine extract</td><td><span class="badge bb">RM</span></td><td>₹8.2</td><td>₹1,850/kg</td><td>₹1,600/kg</td><td class="neg fw">+15.6%</td><td>EU sourcing premium</td><td><span class="badge br">Inflated</span></td></tr>
-                        <tr><td class="fw">Dispenser pumps</td><td><span class="badge bp">PM</span></td><td>₹4.3</td><td>₹4.50/unit</td><td>₹3.80/unit</td><td class="neg fw">+18.4%</td><td>Spring steel cost</td><td><span class="badge br">Inflated</span></td></tr>
-                        <tr><td class="fw">SLES surfactant</td><td><span class="badge bb">RM</span></td><td>₹4.1</td><td>₹110/kg</td><td>₹98/kg</td><td class="neg">+12.2%</td><td>Supplier manpower</td><td><span class="badge br">Inflated</span></td></tr>
-                        <tr><td class="fw">Shrink film</td><td><span class="badge bp">PM</span></td><td>₹0.8</td><td>₹240/kg</td><td>₹210/kg</td><td class="neg">+14.3%</td><td>Diesel cost</td><td><span class="badge br">Inflated</span></td></tr>
-                        <tr><td class="fw">PET bottles (250ml)</td><td><span class="badge bp">PM</span></td><td>₹5.6</td><td>₹7.20/unit</td><td>₹6.40/unit</td><td class="neg">+12.5%</td><td>Resin volatility</td><td><span class="badge by">Renegotiate</span></td></tr>
-                        <tr><td class="fw">Labels (printed)</td><td><span class="badge bp">PM</span></td><td>₹1.4</td><td>₹0.90/unit</td><td>₹0.80/unit</td><td class="neg">+12.5%</td><td>Adhesive imports</td><td><span class="badge by">Renegotiate</span></td></tr>
-                        <tr><td class="fw">Glycerin (USP)</td><td><span class="badge bb">RM</span></td><td>₹3.5</td><td>₹85/kg</td><td>₹78/kg</td><td class="neg">+9.0%</td><td>Logistics surcharge</td><td><span class="badge by">Renegotiate</span></td></tr>
-                        <tr><td class="fw">Closures / caps</td><td><span class="badge bp">PM</span></td><td>₹2.1</td><td>₹1.20/unit</td><td>₹1.10/unit</td><td class="neg">+9.1%</td><td>Mold maintenance</td><td><span class="badge by">Renegotiate</span></td></tr>
-                        <tr><td class="fw">Cartons</td><td><span class="badge bp">PM</span></td><td>₹3.2</td><td>₹14.0/unit</td><td>₹13.5/unit</td><td class="neu">+3.7%</td><td>Paper pulp</td><td><span class="badge bg">Valid</span></td></tr>
-                        <tr><td class="fw">Fragrance compound</td><td><span class="badge bb">RM</span></td><td>₹2.8</td><td>₹2,400/kg</td><td>₹2,350/kg</td><td class="neu">+2.1%</td><td>Custom blend</td><td><span class="badge bg">Valid</span></td></tr>
-                    </tbody>
-                </table>
+            <!-- S11/S12 — vendor &amp; RM/PM detail relocated to the Sourcing & COGS module -->
+            <div class="insight" style="margin-bottom:0">
+                <svg class="icon"><use href="#i-bulb"/></svg> <strong>Vendor &amp; sourcing detail moved:</strong> the RM/PM spot-price overlay, 20-vendor ROC benchmarking, manufacturer financial health, payable-day arbitrage and rate-card → FG analysis now live in the dedicated <strong>Sourcing &amp; COGS</strong> module (left nav).
             </div>
 
-            <!-- S12 — VENDOR BENCHMARKING -->
-            <div class="tbc">
-                <div class="ch">
-                    <div>
-                        <div class="ct">Vendor Benchmarking — 20 Suppliers Sorted by ROC</div>
-                        <div class="cs">Real Indian RM, PM &amp; contract vendors · illustrative financials · "Negotiation Room: High" auto-flagged when ROC &gt; 30%</div>
-                    </div>
-                    <span class="badge ba">Illustrative financials</span>
-                </div>
-                <div class="scroll-wrap">
-                    <table>
-                        <thead><tr><th>Vendor</th><th>Category Supplied</th><th>mcA Spend ₹Cr</th><th>Reported Rev ₹Cr</th><th>Working Capital ₹Cr</th><th>ROC %</th><th>Negotiation Room</th></tr></thead>
-                        <tbody id="mfr-tbody">
-                            <!-- populated by JS -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+            <!-- (RM/PM overlay S11 + vendor table S12 now render in the Sourcing & COGS module) -->
 
             <!-- S13 — CM1 CALLOUT STRIP -->
             <div class="mg">
@@ -1231,6 +1196,235 @@
             </div>
 
             </div><!-- /sp-recon -->
+
+        </div>
+
+        <!-- ══════════════════════════════════════
+             MODULE 1B · SOURCING & COGS  (Supply-team negotiation cockpit)
+        ══════════════════════════════════════ -->
+        <div class="module" id="mod-sourcing">
+
+            <!-- SUB-TAB NAV -->
+            <div class="subtab-nav">
+                <button class="subtab active" onclick="setSubTab(this,'srcMfr')"><svg class="icon"><use href="#i-coin"/></svg>Manufacturer Health</button>
+                <button class="subtab" onclick="setSubTab(this,'srcTerms')"><svg class="icon"><use href="#i-target"/></svg>Payment Terms Arbitrage</button>
+                <button class="subtab" onclick="setSubTab(this,'srcRate')"><svg class="icon"><use href="#i-beaker"/></svg>Rate Cards → FG</button>
+                <button class="subtab" onclick="setSubTab(this,'srcSpot')"><svg class="icon"><use href="#i-tag"/></svg>Global Spot Prices</button>
+            </div>
+
+            <!-- ═══ SUB-PANE: MANUFACTURER HEALTH ═══ -->
+            <div class="subpane active" id="sp-srcMfr">
+
+                <div class="mg">
+                    <div class="mc">
+                        <div class="mc-l">Manufacturers Tracked</div>
+                        <div class="mc-v" style="color:var(--accent-l)">5</div>
+                        <div class="mc-c neu">RM · PM · contract manufacturers</div>
+                    </div>
+                    <div class="mc">
+                        <div class="mc-l">Net-Cash-Rich Partners</div>
+                        <div class="mc-v" style="color:var(--green)">2 of 5</div>
+                        <div class="mc-c pos">Net cash &gt; ₹100 Cr · push +5–7 days</div>
+                    </div>
+                    <div class="mc">
+                        <div class="mc-l">Avg Inventory Days Held</div>
+                        <div class="mc-v" style="color:var(--yellow)">67d</div>
+                        <div class="mc-c neu">WC-advance pushback basis</div>
+                    </div>
+                    <div class="mc">
+                        <div class="mc-l">Avg Negotiation Headroom</div>
+                        <div class="mc-v" style="color:var(--green)">+14d</div>
+                        <div class="mc-c pos">Receivable − payable across partners</div>
+                    </div>
+                </div>
+
+                <div class="tc">
+                    <div class="cc">
+                        <div class="ct">Manufacturer Financial Health — FY25 Revenue vs EBITDA</div>
+                        <div class="cs">5-yr financials (FY21–FY25) · illustrative · PrivateCircle / Tracxn proxy</div>
+                        <div class="cw"><canvas id="c-src-health" height="210"></canvas></div>
+                    </div>
+                    <div class="cc">
+                        <div class="ct">Net Cash → Payable-Days Headroom</div>
+                        <div class="cs">"Meaty bank" balance = room to push terms without hard negotiation</div>
+                        <div class="cw"><canvas id="c-src-headroom" height="210"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="alert-a">
+                    <svg class="icon"><use href="#i-coin"/></svg> <strong>Inventory-days pushback:</strong> most partners hold 60+ days of inventory yet may demand working-capital advances for "non-moving" RM. Their own standard inventory cover is the counter-argument — reject 30/60-day prepay requests.
+                </div>
+
+                <div class="tbc">
+                    <div class="ch">
+                        <div>
+                            <div class="ct">Manufacturer Financial Health &amp; Inventory</div>
+                            <div class="cs">ROCE + net cash → negotiation headroom · inventory days → WC-advance pushback</div>
+                        </div>
+                        <span class="badge ba">Illustrative · 5-yr filings proxy</span>
+                    </div>
+                    <div class="scroll-wrap">
+                        <table>
+                            <thead><tr><th>Manufacturer</th><th>FG / Materials</th><th>mcA Spend ₹Cr</th><th>ROCE %</th><th>Net Cash ₹Cr</th><th>Inventory Days</th><th>Headroom</th><th>WC-Advance Pushback</th></tr></thead>
+                            <tbody id="src-mfr-tbody"><!-- populated by JS --></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tbc">
+                    <div class="ch">
+                        <div>
+                            <div class="ct">Vendor Benchmarking — 20 Suppliers Sorted by ROC</div>
+                            <div class="cs">Real Indian RM, PM &amp; contract vendors · illustrative financials · "Negotiation Room: High" auto-flagged when ROC &gt; 30%</div>
+                        </div>
+                        <span class="badge ba">Illustrative financials</span>
+                    </div>
+                    <div class="scroll-wrap">
+                        <table>
+                            <thead><tr><th>Vendor</th><th>Category Supplied</th><th>mcA Spend ₹Cr</th><th>Reported Rev ₹Cr</th><th>Working Capital ₹Cr</th><th>ROC %</th><th>Negotiation Room</th></tr></thead>
+                            <tbody id="mfr-tbody"><!-- populated by JS --></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div><!-- /sp-srcMfr -->
+
+            <!-- ═══ SUB-PANE: PAYMENT TERMS ARBITRAGE ═══ -->
+            <div class="subpane" id="sp-srcTerms">
+
+                <div class="mg">
+                    <div class="mc">
+                        <div class="mc-l">Days We Could Claw Back</div>
+                        <div class="mc-v" style="color:var(--green)">68d</div>
+                        <div class="mc-c pos">Σ (receivable − payable) across 5 partners</div>
+                    </div>
+                    <div class="mc">
+                        <div class="mc-l">Biggest Single Gap</div>
+                        <div class="mc-v" style="color:var(--accent-l)">+17d</div>
+                        <div class="mc-c neu">Hindustan Foods · 55d vs 72d</div>
+                    </div>
+                    <div class="mc">
+                        <div class="mc-l">Competitors On Better Terms</div>
+                        <div class="mc-v" style="color:var(--red)">4 of 5</div>
+                        <div class="mc-c neu">≥1 competitor pays later than mcA</div>
+                    </div>
+                    <div class="mc">
+                        <div class="mc-l">Strongest Evidence</div>
+                        <div class="mc-v" style="color:var(--accent-l)">NG</div>
+                        <div class="mc-c pos">Plum 50d on 30% volume · mcA 60d</div>
+                    </div>
+                </div>
+
+                <div class="tbc">
+                    <div class="ch">
+                        <div>
+                            <div class="ct">Payable vs Receivable Days — Arbitrage by Manufacturer</div>
+                            <div class="cs">mcA's payable days vs the days each manufacturer grants its customer base · close the gap</div>
+                        </div>
+                        <span class="badge ba">Illustrative</span>
+                    </div>
+                    <div id="src-lev"><!-- leverage bars populated by JS --></div>
+                    <div class="insight" style="margin-top:14px;margin-bottom:0">
+                        <svg class="icon"><use href="#i-bulb"/></svg> <strong>Hindustan Foods grants others 72 days but bills mcA at 55</strong> — a 17-day working-capital opportunity on ₹12 Cr of spend. Anchor each ask to that partner's own receivable behaviour, not a generic request.
+                    </div>
+                </div>
+
+                <div class="tbc">
+                    <div class="ch">
+                        <div>
+                            <div class="ct">Competitor Terms on Shared Manufacturers — Negotiation Evidence</div>
+                            <div class="cs">Payable days competitors secure from the same manufacturers · MCA filings / trade proxy</div>
+                        </div>
+                        <span class="badge ba">Illustrative</span>
+                    </div>
+                    <table>
+                        <thead><tr><th>Manufacturer</th><th>Competitor</th><th>Competitor Volume Share</th><th>Competitor Payable Days</th><th>mcA Payable Days</th><th>Verdict</th></tr></thead>
+                        <tbody id="src-comp-tbody"><!-- populated by JS --></tbody>
+                    </table>
+                </div>
+
+            </div><!-- /sp-srcTerms -->
+
+            <!-- ═══ SUB-PANE: RATE CARDS → FG ═══ -->
+            <div class="subpane" id="sp-srcRate">
+
+                <div class="mg">
+                    <div class="mc">
+                        <div class="mc-l">Proposed FG Price</div>
+                        <div class="mc-v" style="color:var(--accent-l)">₹105</div>
+                        <div class="mc-c neu">per unit · Caffeine Face Wash 100ml</div>
+                    </div>
+                    <div class="mc">
+                        <div class="mc-l">RM + PM Share of FG</div>
+                        <div class="mc-v" style="color:var(--yellow)">70%</div>
+                        <div class="mc-c neu">primary negotiation lever</div>
+                    </div>
+                    <div class="mc">
+                        <div class="mc-l">CM Margin in FG Price</div>
+                        <div class="mc-v" style="color:var(--green)">13%</div>
+                        <div class="mc-c pos">manufacturer conversion margin</div>
+                    </div>
+                    <div class="mc">
+                        <div class="mc-l">FG Price as % of MRP</div>
+                        <div class="mc-v" style="color:var(--accent-l)">35%</div>
+                        <div class="mc-c neu">₹105 of ₹299 MRP</div>
+                    </div>
+                </div>
+
+                <div class="cc">
+                    <div class="ct">FG Price Build-Up — Caffeine Face Wash 100ml @ Hindustan Foods</div>
+                    <div class="cs">Vendor rate cards → RM + PM + Conversion + CM margin = Finished-Goods price/unit</div>
+                    <div class="cw"><canvas id="c-src-fg" height="150"></canvas></div>
+                </div>
+
+                <div class="alert-b">
+                    <svg class="icon"><use href="#i-beaker"/></svg> <strong>Negotiate the FG ceiling, not line items:</strong> Yasham's proposed RM card (SLES ₹110→112, glycerin ₹85→88, caffeine ₹1,850→1,880) plus Manjushree's PM card lift the build-up by ≈₹0.44/unit. Feed these cards to the manufacturer so the FG quote can be challenged component-by-component.
+                </div>
+
+                <div class="tbc">
+                    <div class="ch">
+                        <div>
+                            <div class="ct">Vendor Rate Cards — Proposed vs Current</div>
+                            <div class="cs">Representative RM &amp; PM lines feeding the FG build-up · per-FG contribution at stated usage</div>
+                        </div>
+                        <span class="badge ba">Illustrative</span>
+                    </div>
+                    <table>
+                        <thead><tr><th>Vendor</th><th>Type</th><th>Material</th><th>Unit</th><th>Current Rate</th><th>Proposed Rate</th><th>Δ%</th><th>Per-FG ₹</th></tr></thead>
+                        <tbody id="src-rate-tbody"><!-- populated by JS --></tbody>
+                    </table>
+                </div>
+
+            </div><!-- /sp-srcRate -->
+
+            <!-- ═══ SUB-PANE: GLOBAL SPOT PRICES ═══ -->
+            <div class="subpane" id="sp-srcSpot">
+
+                <div class="cc">
+                    <div class="ct">Vendor Premium over Global Spot — 4-Quarter Trend</div>
+                    <div class="cs">Top-3 RM/PM lines by spend · premium % = (vendor price − global spot) ÷ spot · is the gap widening?</div>
+                    <div class="cw"><canvas id="c-src-spot" height="220"></canvas></div>
+                </div>
+
+                <div class="alert-a">
+                    <svg class="icon"><use href="#i-trend-down"/></svg> <strong>Dispenser-pump premium is widening (16% → 18%)</strong> while caffeine's premium narrows — the pump vendor's "spring steel" claim is not supported by global spot movement. Prioritise pumps for renegotiation.
+                </div>
+
+                <div class="tbc">
+                    <div class="ch">
+                        <div>
+                            <div class="ct">Raw Material &amp; Packaging Overlay — Vendor Price vs Global Spot</div>
+                            <div class="cs">Validates / challenges supplier "war / manpower" claims · top-10 lines by spend</div>
+                        </div>
+                        <span class="badge ba">Illustrative</span>
+                    </div>
+                    <table>
+                        <thead><tr><th>Material</th><th>Type</th><th>Spend ₹Cr</th><th>Vendor Price</th><th>Global Spot</th><th>Delta</th><th>4Q Trend</th><th>Vendor Claim</th><th>Verdict</th></tr></thead>
+                        <tbody id="src-spot-tbody"><!-- populated by JS --></tbody>
+                    </table>
+                </div>
+
+            </div><!-- /sp-srcSpot -->
 
         </div>
 
@@ -1746,7 +1940,8 @@
 <script>
 /* ── NAVIGATION ── */
 const mods = {
-    pl:     ['mod-pl',     'P&L & Cash Flow'],
+    pl:       ['mod-pl',       'P&L & Cash Flow'],
+    sourcing: ['mod-sourcing', 'Sourcing & COGS'],
     comp:   ['mod-comp',   'Market Intelligence'],
     mktg:   ['mod-mktg',   'Marketing Spend & Channel Leverage'],
     social: ['mod-social', 'Social Sentiment & NPD'],
@@ -1967,6 +2162,83 @@ const plData = {
     ]
 };
 
+/* ── SOURCING / MANUFACTURER DATA — illustrative · structured for real-feed swap ──
+   All ₹Cr · days = calendar days · pct = whole numbers · rev[]/ebitda[] = FY21..FY25 (5y).
+   Manufacturer figures for Hindustan Foods & Galaxy tie back to plData.vendors. */
+const SRC_FY = ['FY21','FY22','FY23','FY24','FY25'];
+const srcData = {
+    competitors:['Plum','Mamaearth','The Derma Co','Minimalist'],
+    manufacturers:[
+        { key:'hindustanfoods', name:'Hindustan Foods Ltd', type:'Contract Manufacturer (bulk)',
+          fgCategories:['Face Wash','Body Wash','Shampoo'], mcaSpend:12.0,
+          mcaPayableDays:55, avgReceivableDays:72, inventoryDays:88,
+          rev:[2100,2650,3100,3500,3900], ebitda:[126,170,205,238,273], roce:18, netCash:140,
+          competitorTerms:{ Plum:{sharePct:30,payableDays:50}, Mamaearth:{sharePct:22,payableDays:65} },
+          notes:'Largest CM partner; net-cash rich → push +5-7 days' },
+        { key:'ng', name:'NG Cosmetics (Natural Glow)', type:'Contract Manufacturer (skin/hair)',
+          fgCategories:['Serum','Moisturiser','Sunscreen'], mcaSpend:6.4,
+          mcaPayableDays:60, avgReceivableDays:70, inventoryDays:75,
+          rev:[380,520,690,840,980], ebitda:[34,49,69,92,118], roce:24, netCash:55,
+          competitorTerms:{ Plum:{sharePct:30,payableDays:50}, 'The Derma Co':{sharePct:18,payableDays:55} },
+          notes:'Plum gets 50d on 30% of volume; mcA at 60d — hold/extend' },
+        { key:'galaxy', name:'Galaxy Surfactants (RM)', type:'Raw-material supplier',
+          fgCategories:['Surfactant base (SLES)','Mild surfactants'], mcaSpend:5.2,
+          mcaPayableDays:45, avgReceivableDays:58, inventoryDays:40,
+          rev:[2600,3100,3600,3900,4200], ebitda:[286,360,432,468,504], roce:36, netCash:210,
+          competitorTerms:{ Mamaearth:{sharePct:25,payableDays:55} },
+          notes:'Listed; ROCE 36% + large net cash → strong case for +days' },
+        { key:'eplsigma', name:'EPL Sigma Ltd', type:'Packaging supplier (dispensers)',
+          fgCategories:['Dispenser pumps','Closures'], mcaSpend:4.3,
+          mcaPayableDays:50, avgReceivableDays:62, inventoryDays:70,
+          rev:[520,600,670,730,780], ebitda:[42,52,62,70,78], roce:18, netCash:30,
+          competitorTerms:{ 'The Derma Co':{sharePct:15,payableDays:55} },
+          notes:'Single-source dispenser risk; thin net cash — limited push' },
+        { key:'manjushree', name:'Manjushree Technopack', type:'Packaging supplier (PET)',
+          fgCategories:['PET bottles','Jars'], mcaSpend:5.6,
+          mcaPayableDays:52, avgReceivableDays:68, inventoryDays:64,
+          rev:[1500,1700,1850,1980,2080], ebitda:[150,178,205,228,250], roce:23, netCash:85,
+          competitorTerms:{ Plum:{sharePct:20,payableDays:58}, Mamaearth:{sharePct:28,payableDays:60} },
+          notes:'Volume PM partner; 16-day gap to push' }
+    ],
+    rateCards:[
+        { vendor:'Yasham Speciality Ingredients', type:'RM', materials:[
+            { material:'SLES surfactant', unit:'kg', rateCurrent:110, rateProposed:112, gramsPerFG:18 },
+            { material:'Glycerin (USP)', unit:'kg', rateCurrent:85, rateProposed:88, gramsPerFG:6 },
+            { material:'Caffeine extract', unit:'kg', rateCurrent:1850, rateProposed:1880, gramsPerFG:1.2 } ] },
+        { vendor:'Manjushree Technopack', type:'PM', materials:[
+            { material:'PET bottle 250ml', unit:'unit', rateCurrent:7.2, rateProposed:7.4, qtyPerFG:1 },
+            { material:'Dispenser pump', unit:'unit', rateCurrent:4.5, rateProposed:4.6, qtyPerFG:1 },
+            { material:'Label (printed)', unit:'unit', rateCurrent:0.90, rateProposed:0.95, qtyPerFG:1 } ] }
+    ],
+    fgBuildup:{ sku:'Caffeine Face Wash 100ml', manufacturer:'Hindustan Foods Ltd',
+        components:[ {line:'RM cost',value:42,kind:'rm'}, {line:'PM cost',value:31,kind:'pm'},
+            {line:'Conversion',value:18,kind:'conv'}, {line:'CM margin',value:14,kind:'margin'} ],
+        fgPrice:105, mrp:299 },
+    spotQuarters:['Q1F25','Q2F25','Q3F25','Q4F25'],
+    spot:[
+        { material:'Caffeine extract', type:'RM', unit:'kg', spend:8.2, vendorPrice:1850, spotNow:1600,
+          claim:'EU sourcing premium', spotTrend:[1520,1560,1590,1600], vendorTrend:[1780,1810,1840,1850] },
+        { material:'Dispenser pumps', type:'PM', unit:'unit', spend:4.3, vendorPrice:4.50, spotNow:3.80,
+          claim:'Spring steel cost', spotTrend:[3.70,3.74,3.78,3.80], vendorTrend:[4.30,4.38,4.45,4.50] },
+        { material:'SLES surfactant', type:'RM', unit:'kg', spend:4.1, vendorPrice:110, spotNow:98,
+          claim:'Supplier manpower', spotTrend:[94,96,97,98], vendorTrend:[106,108,109,110] },
+        { material:'Shrink film', type:'PM', unit:'kg', spend:0.8, vendorPrice:240, spotNow:210,
+          claim:'Diesel cost', spotTrend:[200,205,208,210], vendorTrend:[228,232,236,240] },
+        { material:'PET bottles (250ml)', type:'PM', unit:'unit', spend:5.6, vendorPrice:7.20, spotNow:6.40,
+          claim:'Resin volatility', spotTrend:[6.10,6.25,6.35,6.40], vendorTrend:[6.90,7.00,7.10,7.20] },
+        { material:'Labels (printed)', type:'PM', unit:'unit', spend:1.4, vendorPrice:0.90, spotNow:0.80,
+          claim:'Adhesive imports', spotTrend:[0.76,0.78,0.79,0.80], vendorTrend:[0.84,0.86,0.88,0.90] },
+        { material:'Glycerin (USP)', type:'RM', unit:'kg', spend:3.5, vendorPrice:85, spotNow:78,
+          claim:'Logistics surcharge', spotTrend:[74,76,77,78], vendorTrend:[80,82,84,85] },
+        { material:'Closures / caps', type:'PM', unit:'unit', spend:2.1, vendorPrice:1.20, spotNow:1.10,
+          claim:'Mold maintenance', spotTrend:[1.05,1.07,1.09,1.10], vendorTrend:[1.14,1.16,1.18,1.20] },
+        { material:'Cartons', type:'PM', unit:'unit', spend:3.2, vendorPrice:14.0, spotNow:13.5,
+          claim:'Paper pulp', spotTrend:[13.2,13.3,13.4,13.5], vendorTrend:[13.7,13.8,13.9,14.0] },
+        { material:'Fragrance compound', type:'RM', unit:'kg', spend:2.8, vendorPrice:2400, spotNow:2350,
+          claim:'Custom blend', spotTrend:[2300,2320,2335,2350], vendorTrend:[2350,2370,2385,2400] }
+    ]
+};
+
 /* ── helpers ── */
 const plSum = (field, sub) => plData.channels.reduce((s,c)=>s+(sub?c[field][sub]:c[field]),0);
 const plPct = (n,d) => d===0?0:n/d;
@@ -1975,6 +2247,9 @@ const plNegRoom = roc => roc>30?'high':roc>20?'medium':'low';
 const plBadge = lvl => ({high:'by',medium:'bb',low:'bg'}[lvl]);
 const plCredBadge = lvl => ({high:'bg',medium:'by',low:'br'}[lvl]);
 const plCredLabel = lvl => ({high:'High',medium:'Medium',low:'Low'}[lvl]);
+/* Manufacturer payable-day headroom from net cash + ROCE ("meaty bank" → push terms). */
+const srcHeadroom = m => (m.netCash>120 || (m.netCash>100 && m.roce>=18)) ? 'high'
+                       : (m.netCash>50  || m.roce>=18) ? 'medium' : 'low';
 
 /* ── consistency checks (devtools console.assert) ── */
 (function(){
@@ -1999,12 +2274,32 @@ const plCredLabel = lvl => ({high:'High',medium:'Medium',low:'Low'}[lvl]);
         : `${failed.length} reconciliation failure(s): ${failed.map(f=>f[0]).join(' · ')}`;
 })();
 
+/* ── sourcing data consistency checks (devtools console.assert) ── */
+(function(){
+    const m = srcData.manufacturers;
+    const v = Object.fromEntries(plData.vendors.map(x=>[x.name,x]));
+    const fg = srcData.fgBuildup;
+    const hf = m.find(x=>x.key==='hindustanfoods');
+    const gx = m.find(x=>x.key==='galaxy');
+    const checks = [
+        ['FG build-up sums to fgPrice',            Math.abs(fg.components.reduce((s,c)=>s+c.value,0)-fg.fgPrice)<=0.5],
+        ['EBITDA <= revenue every year (all mfrs)', m.every(x=>x.ebitda.every((e,i)=>e<=x.rev[i]))],
+        ['payable <= receivable (arbitrage premise)',m.every(x=>x.mcaPayableDays<=x.avgReceivableDays)],
+        ['Hindustan Foods spend ties to plData.vendors', !!v['Hindustan Foods Ltd'] && Math.abs(hf.mcaSpend-v['Hindustan Foods Ltd'].spend)<=0.1],
+        ['Galaxy FY25 rev ties to plData.vendors',  !!v['Galaxy Surfactants'] && gx.rev[gx.rev.length-1]===v['Galaxy Surfactants'].rev]
+    ];
+    checks.forEach(c => console.assert(c[1], 'Sourcing data:', c[0]));
+})();
+
 /* ════ MODULE 1 — P&L ════ */
 
 /* ── SUB-TAB SWITCHER (Overview / COGS / Fulfilment / Reconciliation) ── */
 function setSubTab(btn, key){
-    document.querySelectorAll('.subtab').forEach(b=>b.classList.remove('active'));
-    document.querySelectorAll('.subpane').forEach(p=>p.classList.remove('active'));
+    // Scope to the button's own module so switching subtabs in one module doesn't
+    // clear another module's active subpane (P&L and Sourcing both use subtabs).
+    const scope = btn.closest('.module') || document;
+    scope.querySelectorAll('.subtab').forEach(b=>b.classList.remove('active'));
+    scope.querySelectorAll('.subpane').forEach(p=>p.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('sp-'+key).classList.add('active');
     // Re-render charts when their pane becomes visible (avoids 0-size canvas issue)
@@ -2561,6 +2856,253 @@ new Chart('c-fulfil-abs',{type:'bar',
         </tr>`;
     }).join('');
 })();
+
+/* ════ MODULE 1B — SOURCING & COGS ════ */
+
+/* ── Cap 4+5: Manufacturer health & inventory table ── */
+(function renderSrcMfr(){
+    const tb = document.getElementById('src-mfr-tbody');
+    if (!tb) return;
+    tb.innerHTML = srcData.manufacturers.map(m=>{
+        const lvl = srcHeadroom(m);
+        const hb = {high:'bg',medium:'by',low:'br'}[lvl];
+        const hl = {high:'High · +5–7d',medium:'Medium · +3–5d',low:'Low'}[lvl];
+        const ncColor = m.netCash>120?'var(--green)':m.netCash>50?'var(--yellow)':'var(--t1)';
+        const roceColor = m.roce>=30?'var(--accent-l)':m.roce>=18?'var(--yellow)':'var(--t1)';
+        const wc = m.inventoryDays>=60
+            ? `<span class="badge bg">Holds ${m.inventoryDays}d — reject prepay</span>`
+            : `<span class="badge by">Thin (${m.inventoryDays}d)</span>`;
+        return `<tr>
+            <td class="fw">${m.name}</td>
+            <td style="color:var(--t1);font-size:12px">${m.fgCategories.join(' · ')}</td>
+            <td>₹${m.mcaSpend}</td>
+            <td class="fw" style="color:${roceColor}">${m.roce}%</td>
+            <td class="fw" style="color:${ncColor}">₹${m.netCash.toLocaleString('en-IN')}</td>
+            <td>${m.inventoryDays}d</td>
+            <td><span class="badge ${hb}">${hl}</span></td>
+            <td>${wc}</td>
+        </tr>`;
+    }).join('');
+})();
+
+/* ── Cap 2: Payable-vs-receivable arbitrage leverage bars ── */
+(function renderSrcLev(){
+    const box = document.getElementById('src-lev');
+    if (!box) return;
+    const list = srcData.manufacturers;
+    box.innerHTML = list.map((m,i)=>{
+        const gap = m.avgReceivableDays - m.mcaPayableDays;
+        const fill = Math.max(8, Math.min(100, Math.round(m.mcaPayableDays/m.avgReceivableDays*100)));
+        const col = gap>=15?'var(--green)':gap>=8?'var(--yellow)':'var(--red)';
+        const badge = gap>=15?'bg':gap>=8?'by':'br';
+        const txt = gap>=8?`Push +${gap}d`:'Limited room';
+        const last = i===list.length-1?' style="margin-bottom:0"':'';
+        return `<div class="lev-r"${last}>
+            <div class="lev-n">${m.name}</div>
+            <div class="lev-bw">
+                <div style="font-size:9px;color:var(--t2);margin-bottom:3px;display:flex;justify-content:space-between"><span>mcA payable: ${m.mcaPayableDays}d</span><span style="color:var(--blue)">They grant: ${m.avgReceivableDays}d</span></div>
+                <div class="lev-bar"><div class="lev-fill" style="width:${fill}%;background:${col}"></div></div>
+            </div>
+            <div class="lev-v">+${gap}d</div>
+            <div class="lev-b"><span class="badge ${badge}">${txt}</span></div>
+        </div>`;
+    }).join('');
+})();
+
+/* ── Cap 3: Competitor terms on shared manufacturers ── */
+(function renderSrcComp(){
+    const tb = document.getElementById('src-comp-tbody');
+    if (!tb) return;
+    const rows = [];
+    srcData.manufacturers.forEach(m=>{
+        Object.entries(m.competitorTerms||{}).forEach(([comp,t])=>{
+            rows.push({mfr:m.name, comp, share:t.sharePct, compD:t.payableDays, mcaD:m.mcaPayableDays});
+        });
+    });
+    rows.sort((a,b)=>(b.compD-b.mcaD)-(a.compD-a.mcaD));
+    tb.innerHTML = rows.map(r=>{
+        const d = r.compD - r.mcaD;
+        const badge = d>0?'br':d<0?'bg':'by';
+        const txt = d>0?`Close gap (+${d}d)`:d<0?`mcA ahead (${-d}d)`:'Parity';
+        return `<tr>
+            <td class="fw">${r.mfr}</td>
+            <td style="color:var(--t1)">${r.comp}</td>
+            <td><span class="badge ba">${r.share}%</span></td>
+            <td>${r.compD}d</td>
+            <td class="fw">${r.mcaD}d</td>
+            <td><span class="badge ${badge}">${txt}</span></td>
+        </tr>`;
+    }).join('');
+})();
+
+/* ── Cap 1: Rate cards → FG build-up table ── */
+(function renderRateCards(){
+    const tb = document.getElementById('src-rate-tbody');
+    if (!tb) return;
+    const rows = [];
+    srcData.rateCards.forEach(c=>{
+        c.materials.forEach(mt=>{
+            const contrib = mt.gramsPerFG!=null ? mt.rateProposed*mt.gramsPerFG/1000 : mt.rateProposed*(mt.qtyPerFG||0);
+            const delta = (mt.rateProposed-mt.rateCurrent)/mt.rateCurrent*100;
+            rows.push({vendor:c.vendor, type:c.type, mt, contrib, delta});
+        });
+    });
+    tb.innerHTML = rows.map(r=>{
+        const tbg = r.type==='RM'?'bb':'bp';
+        const dCls = r.delta>0?'neg':'neu';
+        return `<tr>
+            <td class="fw">${r.vendor}</td>
+            <td><span class="badge ${tbg}">${r.type}</span></td>
+            <td style="color:var(--t1)">${r.mt.material}</td>
+            <td style="color:var(--t2)">/${r.mt.unit}</td>
+            <td>₹${r.mt.rateCurrent.toLocaleString('en-IN')}</td>
+            <td class="fw">₹${r.mt.rateProposed.toLocaleString('en-IN')}</td>
+            <td class="${dCls}">+${r.delta.toFixed(1)}%</td>
+            <td>₹${r.contrib.toFixed(2)}</td>
+        </tr>`;
+    }).join('');
+})();
+
+/* ── Cap 6: Global spot vs vendor overlay table ── */
+(function renderSpot(){
+    const tb = document.getElementById('src-spot-tbody');
+    if (!tb) return;
+    const fRate = (v,u) => '₹'+(+v).toLocaleString('en-IN',{maximumFractionDigits:2})+'/'+u;
+    tb.innerHTML = srcData.spot.map(r=>{
+        const d = (r.vendorPrice-r.spotNow)/r.spotNow*100;
+        const verdict = d>15?['br','Inflated']:d>=8?['by','Renegotiate']:['bg','Valid'];
+        const tbg = r.type==='RM'?'bb':'bp';
+        const dCls = d>=10?'neg':'neu';
+        let trend = '<span style="color:var(--t2)">—</span>';
+        if (r.spotTrend && r.vendorTrend){
+            const p0 = (r.vendorTrend[0]-r.spotTrend[0])/r.spotTrend[0]*100;
+            const dd = d - p0;
+            trend = dd>0.6 ? '<span style="color:var(--red)">↑ widening</span>'
+                  : dd<-0.6 ? '<span style="color:var(--green)">↓ narrowing</span>'
+                  : '<span style="color:var(--t2)">→ stable</span>';
+        }
+        return `<tr>
+            <td class="fw">${r.material}</td>
+            <td><span class="badge ${tbg}">${r.type}</span></td>
+            <td>₹${r.spend}</td>
+            <td>${fRate(r.vendorPrice,r.unit)}</td>
+            <td>${fRate(r.spotNow,r.unit)}</td>
+            <td class="${dCls} fw">+${d.toFixed(1)}%</td>
+            <td>${trend}</td>
+            <td style="color:var(--t1);font-size:12px">${r.claim}</td>
+            <td><span class="badge ${verdict[0]}">${verdict[1]}</span></td>
+        </tr>`;
+    }).join('');
+})();
+
+/* ── Cap 4: Manufacturer financial health — FY25 revenue vs EBITDA ── */
+new Chart('c-src-health',{type:'bar',
+    data:{
+        labels:srcData.manufacturers.map(m=>m.name.split(' (')[0]),
+        datasets:[
+            {label:'FY25 Revenue ₹Cr', data:srcData.manufacturers.map(m=>m.rev[m.rev.length-1]),     backgroundColor:'rgba(96,165,250,0.6)', borderRadius:4},
+            {label:'FY25 EBITDA ₹Cr',  data:srcData.manufacturers.map(m=>m.ebitda[m.ebitda.length-1]),backgroundColor:'rgba(45,212,191,0.6)', borderRadius:4}
+        ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{
+            legend:{position:'top'},
+            tooltip:{mode:'index',intersect:false,
+                callbacks:{
+                    title: items => items[0].label,
+                    label: ctx => `  ${ctx.dataset.label}: ${fCrk(ctx.parsed.y)}`,
+                    afterBody: items => {
+                        const m = srcData.manufacturers[items[0].dataIndex];
+                        return 'EBITDA margin ' + fPct(m.ebitda[m.ebitda.length-1]/m.rev[m.rev.length-1]*100) + ' · ROCE ' + m.roce + '%';
+                    }
+                }
+            }
+        },
+        scales:{x:{grid:NG},y:{grid:GR,ticks:{callback:crore}}}
+    }
+});
+
+/* ── Cap 4: Net cash → payable-day headroom ── */
+new Chart('c-src-headroom',{type:'bar',
+    data:{
+        labels:srcData.manufacturers.map(m=>m.name.split(' (')[0]),
+        datasets:[{label:'Net Cash ₹Cr', data:srcData.manufacturers.map(m=>m.netCash),
+            backgroundColor:srcData.manufacturers.map(m=>{const l=srcHeadroom(m);return l==='high'?'rgba(94,234,212,0.7)':l==='medium'?'rgba(251,191,36,0.7)':'rgba(122,162,247,0.5)';}), borderRadius:4}]
+    },
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{
+            legend:{display:false},
+            tooltip:{
+                callbacks:{
+                    title: items => items[0].label,
+                    label: ctx => '  Net Cash: ' + fCrk(ctx.parsed.x),
+                    afterLabel: ctx => {
+                        const m = srcData.manufacturers[ctx.dataIndex];
+                        const l = srcHeadroom(m);
+                        return l==='high' ? `Strong bank · ROCE ${m.roce}% → push +5–7 payable days`
+                             : l==='medium' ? `Moderate cash → push +3–5 days`
+                             : `Thin cash → limited room`;
+                    }
+                }
+            }
+        },
+        scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG}}
+    }
+});
+
+/* ── Cap 1: FG price build-up (stacked) ── */
+new Chart('c-src-fg',{type:'bar',
+    data:{
+        labels:['FG /unit'],
+        datasets:srcData.fgBuildup.components.map(c=>({
+            label:c.line,
+            data:[c.value],
+            backgroundColor:{rm:B,pm:P,conv:Y,margin:T}[c.kind],
+            borderRadius:3
+        }))
+    },
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{
+            legend:{position:'top'},
+            tooltip:{mode:'index',intersect:false,
+                callbacks:{
+                    title: () => srcData.fgBuildup.sku,
+                    label: ctx => `  ${ctx.dataset.label}: ₹${(+ctx.parsed.x).toFixed(0)}/unit`,
+                    footer: items => 'FG price ₹' + items.reduce((s,i)=>s+i.parsed.x,0).toFixed(0) + '/unit · MRP ₹' + srcData.fgBuildup.mrp
+                }
+            }
+        },
+        scales:{x:{stacked:true,grid:GR,ticks:{callback:v=>'₹'+v}},y:{stacked:true,grid:NG}}
+    }
+});
+
+/* ── Cap 6: Vendor premium over spot — 4-quarter trend (top-3 by spend) ── */
+new Chart('c-src-spot',{type:'line',
+    data:{
+        labels:srcData.spotQuarters,
+        datasets:(function(){
+            const cols=[B,P,R];
+            const top3 = srcData.spot.filter(r=>r.spotTrend&&r.vendorTrend).slice().sort((a,b)=>b.spend-a.spend).slice(0,3);
+            return top3.map((r,i)=>({
+                label:r.material,
+                data:r.spotTrend.map((s,q)=>+(((r.vendorTrend[q]-s)/s*100).toFixed(1))),
+                borderColor:cols[i], backgroundColor:cols[i], tension:.3, borderWidth:2, fill:false, pointRadius:3
+            }));
+        })()
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{
+            legend:{position:'top'},
+            tooltip:{mode:'index',intersect:false,
+                callbacks:{
+                    title: items => 'Vendor premium over spot · ' + items[0].label,
+                    label: ctx => `  ${ctx.dataset.label}: ${fPct(ctx.parsed.y)}`
+                }
+            }
+        },
+        scales:{y:{grid:GR,ticks:{callback:v=>v+'%'}},x:{grid:NG}}
+    }
+});
 
 /* ════ MODULE 2 ════ */
 
