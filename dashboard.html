@@ -1793,6 +1793,7 @@ Chart.defaults.plugins.tooltip.displayColors = true;
 Chart.defaults.plugins.tooltip.boxPadding = 5;
 Chart.defaults.plugins.tooltip.mode = 'index';
 Chart.defaults.plugins.tooltip.intersect = false;
+Chart.defaults.plugins.tooltip.animation = false;   // no fade → a tooltip can never freeze at partial opacity (the "ghost" that sticks)
 Chart.register(ChartDataLabels);
 Chart.defaults.plugins.datalabels = { display:false }; // off by default; opt-in per chart
 
@@ -1817,6 +1818,31 @@ function resizeVisibleCharts(){
             if (ch) ch.resize();
         });
     }));
+}
+/* Guarantee a tooltip clears when the pointer leaves a chart. With
+   mode:'index' + intersect:false, Chart.js can miss the final "hide" event
+   (e.g. a fast exit off a bar or off the canvas), leaving a stale tooltip
+   painted on the canvas — the "stuck" tooltip. On leave we drop the active
+   elements and repaint with 'none' (no re-animation), which erases it. The
+   chart is resolved per-event so this keeps working across rebuilds, e.g. the
+   Channel Explorer re-creates its chart on every toggle. */
+function clearChartTooltip(cv){
+    const ch = Chart.getChart(cv);
+    if (!ch) return;
+    try {
+        ch.setActiveElements([]);
+        if (ch.tooltip) ch.tooltip.setActiveElements([], {x:0, y:0});
+        ch.update('none');
+    } catch(e){}
+}
+function hardenTooltips(){
+    document.querySelectorAll('canvas').forEach(cv => {
+        if (cv.dataset.ttHardened) return;          // attach once per canvas
+        cv.dataset.ttHardened = '1';
+        ['pointerleave','mouseleave','pointercancel'].forEach(
+            ev => cv.addEventListener(ev, () => clearChartTooltip(cv))
+        );
+    });
 }
 
 /* ── Tooltip formatters — exact-number helpers ── */
@@ -2810,6 +2836,9 @@ new Chart('c-peploss',{type:'bar',
         scales:{y:{grid:GR,ticks:{callback:crore}},x:{grid:NG}}
     }
 });
+
+/* All charts are built — attach the leave-to-clear guard so no tooltip sticks. */
+hardenTooltips();
 </script>
 </body>
 </html>
