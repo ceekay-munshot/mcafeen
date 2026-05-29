@@ -1846,13 +1846,29 @@ function clearChartTooltip(cv){
     } catch(e){}
 }
 function hardenTooltips(){
-    document.querySelectorAll('canvas').forEach(cv => {
+    const canvases = document.querySelectorAll('canvas');
+    canvases.forEach(cv => {
         if (cv.dataset.ttHardened) return;          // attach once per canvas
         cv.dataset.ttHardened = '1';
         ['pointerleave','mouseleave','pointercancel'].forEach(
             ev => cv.addEventListener(ev, () => clearChartTooltip(cv))
         );
     });
+    /* Bulletproof catch-all. The per-canvas leave events above can still be missed —
+       a fast exit, the pointer leaving the window, or a chart redraw mid-hover — which
+       strands a tooltip painted on the chart (the "stuck" tooltip). So also watch
+       pointer movement at the document level and clear any chart whose tooltip is still
+       showing the moment the pointer is no longer over that chart's canvas. Registered
+       once; the canvas set is fixed after load (the Explorer reuses its canvas). */
+    if (window.__ttGuardInstalled) return;
+    window.__ttGuardInstalled = true;
+    const clearStray = over => canvases.forEach(cv => {
+        if (cv === over) return;                    // pointer is on this chart — keep its tooltip
+        const ch = Chart.getChart(cv);
+        if (ch && ch.tooltip && ch.tooltip.opacity > 0) clearChartTooltip(cv);
+    });
+    document.addEventListener('pointermove', e => clearStray(e.target), true);
+    window.addEventListener('blur', () => clearStray(null));
 }
 
 /* ── Tooltip formatters — exact-number helpers ── */
