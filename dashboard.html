@@ -1758,6 +1758,7 @@ function nav(el, k, label) {
     el.classList.add('active');
     document.getElementById(mods[k][0]).classList.add('active');
     document.getElementById('tb-title').innerHTML = mods[k][1];
+    resizeVisibleCharts();   // charts in the now-visible module were sized while hidden
 }
 document.querySelectorAll('.db').forEach(b => b.addEventListener('click', function(){
     document.querySelectorAll('.db').forEach(x=>x.classList.remove('active'));
@@ -1794,6 +1795,29 @@ Chart.defaults.plugins.tooltip.mode = 'index';
 Chart.defaults.plugins.tooltip.intersect = false;
 Chart.register(ChartDataLabels);
 Chart.defaults.plugins.datalabels = { display:false }; // off by default; opt-in per chart
+
+/* ── CHART RENDERING ROBUSTNESS ──
+   Charts live inside modules / sub-panes that toggle display:none. A Chart.js
+   canvas that is sized while hidden — or hidden then re-shown without a resize —
+   ends up with a 0 / stale internal size. That surfaces as (a) blank charts
+   after switching tabs and (b) tooltips that "stick", because hover hit-testing
+   runs against stale geometry and never clears. Two-part fix:
+   1) Lock every chart wrapper to a stable height so responsive (maintainAspect
+      Ratio:false) sizing can never collapse to zero.
+   2) After any navigation, resize whatever charts are currently visible. */
+document.querySelectorAll('.cw canvas[height]').forEach(cv => {
+    const wrap = cv.closest('.cw');
+    if (wrap && !wrap.style.height) wrap.style.height = cv.getAttribute('height') + 'px';
+});
+function resizeVisibleCharts(){
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.querySelectorAll('canvas').forEach(cv => {
+            if (cv.offsetParent === null) return;   // skip if hidden by a display:none ancestor
+            const ch = Chart.getChart(cv);
+            if (ch) ch.resize();
+        });
+    }));
+}
 
 /* ── Tooltip formatters — exact-number helpers ── */
 const fCr  = v => '₹' + (+v).toLocaleString('en-IN', {maximumFractionDigits:2}) + ' Cr';
@@ -1932,11 +1956,7 @@ function setSubTab(btn, key){
     btn.classList.add('active');
     document.getElementById('sp-'+key).classList.add('active');
     // Re-render charts when their pane becomes visible (avoids 0-size canvas issue)
-    requestAnimationFrame(()=>{
-        Object.values(Chart.instances || {}).forEach(c => {
-            if (c.canvas && c.canvas.offsetParent !== null) c.resize();
-        });
-    });
+    resizeVisibleCharts();
 }
 
 /* ── S2: MASTER WATERFALL ── */
@@ -2354,20 +2374,28 @@ new Chart('c-cogs-split',{type:'bar',
     data:{
         labels:chLabels,
         datasets:[
-            {label:'Raw Material',  data:chFy.map(f=>plData.cogs[f].rm),         backgroundColor:'rgba(96,165,250,0.65)', borderRadius:4},
-            {label:'Packaging',     data:chFy.map(f=>plData.cogs[f].pm),         backgroundColor:'rgba(167,139,250,0.65)',borderRadius:4},
-            {label:'Conversion',    data:chFy.map(f=>plData.cogs[f].conversion), backgroundColor:'rgba(251,191,36,0.55)', borderRadius:4},
-            {label:'Labour',        data:chFy.map(f=>plData.cogs[f].labour),     backgroundColor:'rgba(45,212,191,0.55)',  borderRadius:4}
+            {label:'Raw Material',  data:chFy.map(f=>plData.cogs[f].rm),         backgroundColor:'rgba(96,165,250,0.65)', hoverBackgroundColor:'rgba(96,165,250,0.95)', borderRadius:4},
+            {label:'Packaging',     data:chFy.map(f=>plData.cogs[f].pm),         backgroundColor:'rgba(167,139,250,0.65)',hoverBackgroundColor:'rgba(167,139,250,0.95)',borderRadius:4},
+            {label:'Conversion',    data:chFy.map(f=>plData.cogs[f].conversion), backgroundColor:'rgba(251,191,36,0.55)', hoverBackgroundColor:'rgba(251,191,36,0.9)', borderRadius:4},
+            {label:'Labour',        data:chFy.map(f=>plData.cogs[f].labour),     backgroundColor:'rgba(45,212,191,0.55)',  hoverBackgroundColor:'rgba(45,212,191,0.9)',  borderRadius:4}
         ]
     },
     options:{responsive:true,maintainAspectRatio:false,
+        interaction:{mode:'index', intersect:false},
+        onHover:(e,els,chart)=>{ chart.canvas.style.cursor = els.length ? 'pointer' : 'default'; },
+        elements:{bar:{hoverBorderColor:'rgba(255,255,255,0.55)', hoverBorderWidth:1.5}},
         plugins:{
             legend:{position:'top',labels:{boxWidth:10,padding:8}},
             tooltip:{
                 mode:'index', intersect:false,
                 callbacks:{
                     title: items => items[0].label + ' · COGS Breakdown',
-                    label: ctx => `  ${ctx.dataset.label}: ${fCr(ctx.parsed.y)}`,
+                    label: ctx => {
+                        const i = ctx.dataIndex;
+                        const colTotal = ctx.chart.data.datasets.reduce((s,d)=>s+(+d.data[i]||0),0);
+                        const pct = colTotal ? ctx.parsed.y/colTotal*100 : 0;
+                        return `  ${ctx.dataset.label}: ${fCr(ctx.parsed.y)} · ${fPct(pct)}`;
+                    },
                     footer: ttTotalCr
                 }
             }
