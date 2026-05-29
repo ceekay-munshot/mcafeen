@@ -913,7 +913,7 @@
             <!-- SUB-TAB NAV -->
             <div class="subtab-nav">
                 <button class="subtab active" onclick="setSubTab(this,'overview')"><svg class="icon"><use href="#i-eye"/></svg>Overview &amp; Channels</button>
-                <button class="subtab" onclick="setSubTab(this,'cogs')"><svg class="icon"><use href="#i-beaker"/></svg>COGS &amp; Manufacturers</button>
+                <button class="subtab" onclick="setSubTab(this,'cogs')"><svg class="icon"><use href="#i-beaker"/></svg>COGS &amp; Vendors</button>
                 <button class="subtab" onclick="setSubTab(this,'fulfil')"><svg class="icon"><use href="#i-store"/></svg>Fulfilment &amp; Last-Mile</button>
                 <button class="subtab" onclick="setSubTab(this,'recon')"><svg class="icon"><use href="#i-lock"/></svg>Reconciliation</button>
             </div>
@@ -1069,7 +1069,7 @@
 
             </div><!-- /sp-overview -->
 
-            <!-- ═══ SUB-PANE: COGS & MANUFACTURERS ═══ -->
+            <!-- ═══ SUB-PANE: COGS & VENDORS ═══ -->
             <div class="subpane" id="sp-cogs">
 
             <!-- S10 — COGS BREAKDOWN -->
@@ -1086,7 +1086,7 @@
                 </div>
             </div>
             <div class="alert-a">
-                <svg class="icon"><use href="#i-beaker"/></svg> <strong>RM + PM dominate at 67% of COGS:</strong> Raw materials (₹26 Cr) + packaging (₹18 Cr) = ₹44 Cr. Even a 5% renegotiation = ₹2.2 Cr direct CM1 expansion. Below: top-10 RM/PM lines and 20 contract manufacturers with ROC benchmarking to identify negotiation room.
+                <svg class="icon"><use href="#i-beaker"/></svg> <strong>RM + PM dominate at 67% of COGS:</strong> Raw materials (₹26 Cr) + packaging (₹18 Cr) = ₹44 Cr. Even a 5% renegotiation = ₹2.2 Cr direct CM1 expansion. Below: top-10 RM/PM lines and 20 key vendors with ROC benchmarking to identify negotiation room.
             </div>
 
             <!-- S11 — RM & PM OVERLAY -->
@@ -1115,18 +1115,18 @@
                 </table>
             </div>
 
-            <!-- S12 — MANUFACTURER BENCHMARKING -->
+            <!-- S12 — VENDOR BENCHMARKING -->
             <div class="tbc">
                 <div class="ch">
                     <div>
-                        <div class="ct">Manufacturer Benchmarking — 20 Suppliers Sorted by ROC</div>
-                        <div class="cs">Real Indian contract manufacturers · illustrative financials · "Negotiation Room: High" auto-flagged when ROC &gt; 30%</div>
+                        <div class="ct">Vendor Benchmarking — 20 Suppliers Sorted by ROC</div>
+                        <div class="cs">Real Indian RM, PM &amp; contract vendors · illustrative financials · "Negotiation Room: High" auto-flagged when ROC &gt; 30%</div>
                     </div>
                     <span class="badge ba">Illustrative financials</span>
                 </div>
                 <div class="scroll-wrap">
                     <table>
-                        <thead><tr><th>Manufacturer</th><th>Category Supplied</th><th>mcA Spend ₹Cr</th><th>Reported Rev ₹Cr</th><th>Working Capital ₹Cr</th><th>ROC %</th><th>Negotiation Room</th></tr></thead>
+                        <thead><tr><th>Vendor</th><th>Category Supplied</th><th>mcA Spend ₹Cr</th><th>Reported Rev ₹Cr</th><th>Working Capital ₹Cr</th><th>ROC %</th><th>Negotiation Room</th></tr></thead>
                         <tbody id="mfr-tbody">
                             <!-- populated by JS -->
                         </tbody>
@@ -1810,6 +1810,16 @@ document.querySelectorAll('.cw canvas[height]').forEach(cv => {
     const wrap = cv.closest('.cw');
     if (wrap && !wrap.style.height) wrap.style.height = cv.getAttribute('height') + 'px';
 });
+/* 1b) Build-while-visible. The resize-on-show in (2) below cannot reliably recover
+   a chart that was constructed inside a display:none section — Chart.js leans on a
+   ResizeObserver that fires late/inconsistently for elements revealed from
+   display:none, so resize() reads a stale 0 size and the chart stays blank. The
+   dependable cure is to never construct a chart while hidden: briefly reveal every
+   hidden section now (synchronously, before the browser paints), let the charts
+   below size correctly at construction, then restore the hidden state at the very
+   end of this script. No flash occurs because no paint happens mid-script. */
+const _hiddenAtLoad = [...document.querySelectorAll('.module:not(.active), .subpane:not(.active)')];
+_hiddenAtLoad.forEach(el => { el.style.display = 'block'; });
 function resizeVisibleCharts(){
     requestAnimationFrame(() => requestAnimationFrame(() => {
         document.querySelectorAll('canvas').forEach(cv => {
@@ -1909,8 +1919,8 @@ const plData = {
         nyk: [25,24,24,23,23,22,21,21],
         qc:  [34,33,32,32,31,30,30,29]
     },
-    manufacturers: [
-        // Real Indian CMs · illustrative ₹Cr figures · sorted ROC desc
+    vendors: [
+        // Real Indian RM/PM & contract vendors · illustrative ₹Cr figures · sorted ROC desc
         { name:'S H Kelkar & Co',          cat:'Fragrance compounds',         spend:3.5, rev:1850, wc:280, roc:38, notes:'Premium aroma supplier; high ROC = margin headroom' },
         { name:'Galaxy Surfactants',       cat:'Surfactants / SLES blends',   spend:5.2, rev:4200, wc:850, roc:36, notes:'Listed; dominant pricing power' },
         { name:'Fine Organics',            cat:'Emollients / additives',      spend:2.1, rev:2150, wc:380, roc:35, notes:'Specialty additives; renegotiate slabs' },
@@ -2448,11 +2458,11 @@ new Chart('c-cogs-mix',{type:'doughnut',
     }
 });
 
-/* ── S12: MANUFACTURER TABLE (rendered from data) ── */
-(function renderMfr(){
+/* ── S12: VENDOR TABLE (rendered from data) ── */
+(function renderVendors(){
     const tb = document.getElementById('mfr-tbody');
     if (!tb) return;
-    tb.innerHTML = plData.manufacturers.map(m=>{
+    tb.innerHTML = plData.vendors.map(m=>{
         const lvl = plNegRoom(m.roc);
         const badge = plBadge(lvl);
         const label = lvl==='high'?'High':lvl==='medium'?'Medium':'Low';
@@ -2839,6 +2849,10 @@ new Chart('c-peploss',{type:'bar',
 
 /* All charts are built — attach the leave-to-clear guard so no tooltip sticks. */
 hardenTooltips();
+
+/* Restore the sections we revealed in (1b) for chart sizing. Each canvas keeps the
+   dimensions it was built with, so switching tabs/modules now shows it fully drawn. */
+_hiddenAtLoad.forEach(el => { el.style.display = ''; });
 </script>
 </body>
 </html>
