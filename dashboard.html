@@ -881,9 +881,6 @@
         <div class="ni" onclick="nav(this,'social','Social Sentiment &amp; NPD')">
             <span class="nico"><svg class="icon"><use href="#i-message"/></svg></span> Social &amp; NPD
         </div>
-        <div class="ni" onclick="nav(this,'rp','Related Party Tracking')">
-            <span class="nico"><svg class="icon"><use href="#i-link"/></svg></span> Related Parties
-        </div>
     </div>
     <div class="nav-g" style="border-top:1px solid var(--border);margin-top:4px">
         <div class="nav-gl">Config</div>
@@ -1606,6 +1603,15 @@
         ══════════════════════════════════════ -->
         <div class="module" id="mod-comp">
 
+            <div class="subtab-nav">
+                <button class="subtab active" onclick="setSubTab(this,'miLandscape')"><svg class="icon"><use href="#i-chart"/></svg>Competitive Landscape</button>
+                <button class="subtab" onclick="setSubTab(this,'miProxies')"><svg class="icon"><use href="#i-compass"/></svg>Public Proxies &amp; Geography</button>
+                <button class="subtab" onclick="setSubTab(this,'miCapTable')"><svg class="icon"><use href="#i-link"/></svg>Cap Table &amp; Celebrity Deals</button>
+                <button class="subtab" onclick="setSubTab(this,'miMktg')"><svg class="icon"><use href="#i-megaphone"/></svg>Competitor Mktg &amp; NPD</button>
+            </div>
+
+            <div class="subpane active" id="sp-miLandscape">
+
             <div class="mg">
                 <div class="mc">
                     <div class="mc-l">mcAFFEINE Revenue (FY25)</div>
@@ -1747,6 +1753,201 @@
                     </tbody>
                 </table>
             </div>
+
+            <!-- Cap 1 — Sales prediction via review scraping -->
+            <div class="cms" style="margin-top:16px">
+                <div class="cc">
+                    <div class="ct">Predicted Revenue from Review Scraping</div>
+                    <div class="cs">Category reviews (Amazon/Flipkart) × sales-per-review ratio → predicted ₹Cr</div>
+                    <div class="cw"><canvas id="c-mi-predrev" height="210"></canvas></div>
+                </div>
+                <div class="cc">
+                    <div class="ct">Review Velocity — Growth Speed</div>
+                    <div class="cs">New reviews/month · sales-momentum proxy vs mcAFFEINE</div>
+                    <div class="cw"><canvas id="c-mi-velocity" height="210"></canvas></div>
+                </div>
+            </div>
+            <div class="tbc">
+                <div class="ch"><div><div class="ct">Review → Sales Prediction Model</div><div class="cs">Benchmark ≈ 15 sales per review (Mamaearth, face category) · scrape-driven revenue estimate</div></div><span class="badge ba">Illustrative model</span></div>
+                <table>
+                    <thead><tr><th>Brand</th><th>Category Reviews</th><th>Sales / Review</th><th>Predicted Units</th><th>Predicted ₹Cr</th><th>Reviews / mo</th><th>vs mcA Velocity</th></tr></thead>
+                    <tbody id="mi-revsale-tbody"><!-- populated by JS --></tbody>
+                </table>
+                <div class="insight" style="margin-top:14px;margin-bottom:0"><svg class="icon"><use href="#i-bulb"/></svg> <strong>Mamaearth adds reviews ~2.2× faster than mcAFFEINE</strong> in the face category — at ≈15 sales/review that implies a widening revenue lead. Track velocity monthly as an early signal before filings publish.</div>
+            </div>
+
+            </div><!-- /sp-miLandscape -->
+
+            <!-- ═══ SUB-PANE: PUBLIC PROXIES & GEOGRAPHY ═══ -->
+            <div class="subpane" id="sp-miProxies">
+                <div class="mg">
+                    <div class="mc"><div class="mc-l">Public / Acquired Peers</div><div class="mc-v" style="color:var(--accent-l)">5</div><div class="mc-c neu">filings + annual-report proxies</div></div>
+                    <div class="mc"><div class="mc-l">Avg Peer Gross Margin</div><div class="mc-v" style="color:var(--blue)">66.6%</div><div class="mc-c neu">listed / acquired set</div></div>
+                    <div class="mc"><div class="mc-l">mcA GM Premium</div><div class="mc-v" style="color:var(--green)">+5.9 pp</div><div class="mc-c pos">72.5% vs 66.6% peer avg</div></div>
+                    <div class="mc"><div class="mc-l">Top Serum Region</div><div class="mc-v" style="color:var(--accent-l)">South</div><div class="mc-c neu">38% of serum sales</div></div>
+                </div>
+                <div class="cms">
+                    <div class="cc">
+                        <div class="ct">Geographic Sales Mix — Serums vs Body Care</div>
+                        <div class="cs">% of category sales by region · serums over-index in South India (ingredient-educated consumers)</div>
+                        <div class="cw"><canvas id="c-mi-geo" height="220"></canvas></div>
+                    </div>
+                    <div class="cc">
+                        <div class="ct">Gross Margin — Public / Acquired Proxies</div>
+                        <div class="cs">Read from annual reports &amp; filings (HUL / Honasa / MCA)</div>
+                        <div class="cw"><canvas id="c-mi-gm" height="220"></canvas></div>
+                    </div>
+                </div>
+                <div class="tbc">
+                    <div class="ch"><div><div class="ct">Public-Company Margin &amp; Source Proxies</div><div class="cs">Read gross margins &amp; category mix from listed / acquired peers' disclosures</div></div><span class="badge ba">Illustrative</span></div>
+                    <table>
+                        <thead><tr><th>Company</th><th>Ownership</th><th>Gross Margin</th><th>Disclosure Source</th><th>Read-Across</th></tr></thead>
+                        <tbody id="mi-proxy-tbody"><!-- populated by JS --></tbody>
+                    </table>
+                    <div class="insight" style="margin-top:14px;margin-bottom:0"><svg class="icon"><use href="#i-bulb"/></svg> <strong>Serums over-index in South India (38% vs 22% for body care)</strong> — consumers there are more ingredient-educated. Prioritise serum SKUs &amp; regional marketing in the South; benchmark mcA's 72.5% GM against HUL/Honasa disclosures.</div>
+                </div>
+            </div><!-- /sp-miProxies -->
+
+            <!-- ═══ SUB-PANE: CAP TABLE & CELEBRITY DEALS ═══ -->
+            <div class="subpane" id="sp-miCapTable">
+                <div class="cc" style="margin-bottom:16px">
+                    <div class="ct">Celebrity Equity Stakes — Competitor Deals</div>
+                    <div class="cs">Equity % celebrities hold in rival brands (MCA MGT-7 proxy) · reference band for mcA's celeb BD</div>
+                    <div class="cw"><canvas id="c-mi-celeb" height="180"></canvas></div>
+                </div>
+                <div class="tbc">
+                    <div class="ch"><div><div class="ct">Cap Table &amp; Celebrity Deal Tracker</div><div class="cs">Competitor equity structures &amp; celebrity partnerships from MCA filings</div></div><span class="badge ba">Illustrative · MGT-7 proxy</span></div>
+                    <table>
+                        <thead><tr><th>Brand</th><th>Celebrity</th><th>Deal Type</th><th>Equity %</th><th>Valuation / Round</th><th>Notes</th></tr></thead>
+                        <tbody id="mi-cap-tbody"><!-- populated by JS --></tbody>
+                    </table>
+                    <div class="insight" style="margin-top:14px;margin-bottom:0"><svg class="icon"><use href="#i-bulb"/></svg> <strong>Celebrity equity benchmarks:</strong> Ranveer Singh's ~9% co-founder stake in "Super You" and Samantha's equity in "Alchemy" set the reference band (6–9% for an anchor face, founder-level for co-creation) for mcAFFEINE's next celebrity BD deal.</div>
+                </div>
+
+                <div class="sh" style="margin-top:4px">
+                    <div>
+                        <div class="st">Pep Technologies — Related-Party &amp; Group View</div>
+                        <div class="ss">Own cap-table · sister brands · investors — merged from the former Related Parties tab</div>
+                    </div>
+                    <span class="badge ba">Group</span>
+                </div>
+
+            <div class="mg">
+                <div class="mc">
+                    <div class="mc-l">Parent Entity</div>
+                    <div class="mc-v" style="color:var(--accent-l);font-size:18px">Pep Technologies</div>
+                    <div class="mc-c neu">House of Brands — mcAFFEINE + Hyphen</div>
+                </div>
+                <div class="mc">
+                    <div class="mc-l">Pep Group Revenue (FY25)</div>
+                    <div class="mc-v" style="color:var(--blue)">₹289 Cr</div>
+                    <div class="mc-c pos">mcA ₹239 Cr + Hyphen ₹50 Cr</div>
+                </div>
+                <div class="mc">
+                    <div class="mc-l">Total Funding Raised</div>
+                    <div class="mc-v">$50.6 M</div>
+                    <div class="mc-c neu">9 rounds · 102 investors</div>
+                </div>
+                <div class="mc">
+                    <div class="mc-l">Group Valuation</div>
+                    <div class="mc-v" style="color:var(--green)">₹1,000 Cr</div>
+                    <div class="mc-c neu">Last funding round basis</div>
+                </div>
+            </div>
+
+            <div class="alert-a">
+                <svg class="icon"><use href="#i-bolt"/></svg> <strong>Sister Brand Watch — Hyphen (Kreative Beauty):</strong> Hyphen posted ₹50 Cr revenue in FY25 — a 6.6× growth year. The brand (backed by Kriti Sanon) is now on a ₹100 Cr+ run-rate and growing faster than mcAFFEINE. ~50% of Hyphen revenue comes from D2C vs mcAFFEINE's lower D2C mix. Cross-brand learnings on D2C conversion and retention are a key internal opportunity.
+            </div>
+
+            <div class="tbc">
+                <div class="ch">
+                    <div>
+                        <div class="ct">Pep Technologies — Related Entity Tracker</div>
+                        <div class="cs">Monthly monitor — not a daily metric — financial relationships within group</div>
+                    </div>
+                    <span class="badge bb">Monthly Refresh</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr><th>Entity</th><th>Relationship</th><th>Nature</th><th>FY25 Revenue</th><th>Trend</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="self-row"><td class="fw" style="color:var(--accent)">mcAFFEINE (PepTech) ★</td><td>Core Brand</td><td>Operating Brand</td><td class="fw pos">₹239 Cr</td><td>↑ 21% YoY</td><td><span class="badge bg">Growing</span></td></tr>
+                        <tr><td class="fw">Hyphen / Kreative Beauty</td><td>Sister Brand (Pep)</td><td>D2C Skincare Brand</td><td class="fw pos">₹50 Cr</td><td>↑ 6.6× YoY</td><td><span class="badge bg">Hypergrowth</span></td></tr>
+                        <tr><td class="fw">Pep Technologies Pvt. Ltd.</td><td>Parent HoldCo</td><td>Brand Management / IP</td><td>Group Consolidated</td><td>Narrowing losses</td><td><span class="badge ba">Parent</span></td></tr>
+                        <tr><td class="fw">Paragon Partners</td><td>Investor (Lead)</td><td>Equity — D2C Consumer</td><td>—</td><td>Monitoring exit</td><td><span class="badge bb">Active Investor</span></td></tr>
+                        <tr><td class="fw">DSG Consumer Partners</td><td>Investor</td><td>Equity — Consumer FMCG</td><td>—</td><td>Long-hold</td><td><span class="badge bb">Active Investor</span></td></tr>
+                        <tr><td class="fw">LogiFirst 3PL</td><td>Fulfillment Partner</td><td>Warehousing + Last-Mile</td><td>~₹20 Cr contracted</td><td>→ Flat</td><td><span class="badge by">Renegotiate</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tc">
+                <div class="cc">
+                    <div class="ct">Pep Technologies Group — Revenue by Brand</div>
+                    <div class="cs">FY23 · FY24 · FY25 — mcAFFEINE (core) + Hyphen (emerging)</div>
+                    <div class="cw"><canvas id="c-peprev" height="200"></canvas></div>
+                </div>
+                <div class="cc">
+                    <div class="ct">Group Losses vs Funding Runway</div>
+                    <div class="cs">Annual net loss trend — path to group breakeven</div>
+                    <div class="cw"><canvas id="c-peploss" height="200"></canvas></div>
+                </div>
+            </div>
+
+            <div class="tbc" style="margin-bottom:0">
+                <div class="ch">
+                    <div>
+                        <div class="ct">Next-3-Month Related Party Forecast</div>
+                        <div class="cs">Estimated inter-company and related-entity flows — Jun–Aug 2026</div>
+                    </div>
+                    <span class="badge by">Monthly Monitor</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr><th>Entity</th><th>Type</th><th>Jun 2026 (Fcst.)</th><th>Jul 2026 (Fcst.)</th><th>Aug 2026 (Fcst.)</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="fw">Kreative Beauty (Hyphen)</td><td>Shared Services Allocation</td><td>₹1.8 Cr</td><td>₹2.0 Cr</td><td>₹2.1 Cr</td><td><span class="badge bg">Active</span></td></tr>
+                        <tr><td class="fw">Pep Technologies HoldCo</td><td>Management Fees / IP</td><td>₹0.9 Cr</td><td>₹0.9 Cr</td><td>₹0.9 Cr</td><td><span class="badge bg">Active</span></td></tr>
+                        <tr><td class="fw">Founder Holdings LLP</td><td>Loan Repayment</td><td>₹0.5 Cr</td><td>₹0.5 Cr</td><td>₹0.5 Cr</td><td><span class="badge by">Scheduled</span></td></tr>
+                        <tr><td class="fw">LogiFirst 3PL</td><td>Fulfillment Contract</td><td>₹1.6 Cr</td><td>₹1.7 Cr</td><td>₹1.8 Cr</td><td><span class="badge by">Renegotiate</span></td></tr>
+                        <tr><td class="fw">Caffeine Labs R&amp;D</td><td>Formulation Services</td><td>₹1.2 Cr</td><td>₹1.2 Cr</td><td>₹1.3 Cr</td><td><span class="badge bg">Active</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            </div><!-- /sp-miCapTable -->
+
+            <!-- ═══ SUB-PANE: COMPETITOR MKTG & NPD ═══ -->
+            <div class="subpane" id="sp-miMktg">
+                <div class="mg">
+                    <div class="mc"><div class="mc-l">mcA Influencer Lean</div><div class="mc-v" style="color:var(--accent-l)">14%</div><div class="mc-c neu">% of rev — highest in the set</div></div>
+                    <div class="mc"><div class="mc-l">mcA Influencer ROI</div><div class="mc-v" style="color:var(--red)">2.5×</div><div class="mc-c neg">lowest vs peers (Minimalist 3.6×)</div></div>
+                    <div class="mc"><div class="mc-l">Reformulation Wins Tracked</div><div class="mc-v" style="color:var(--green)">4</div><div class="mc-c pos">competitor fixes → sales spikes</div></div>
+                    <div class="mc"><div class="mc-l">Top NPD Signal</div><div class="mc-v" style="color:var(--accent-l);font-size:17px">Greasy residue</div><div class="mc-c neu">Plum fix drove 2.0× · mcA's #1 complaint</div></div>
+                </div>
+                <div class="cc">
+                    <div class="ct">Competitor Influencer Spend &amp; ROI</div>
+                    <div class="cs">Influencer / creator spend as % of revenue · tooltip shows ROI (mcA over-indexed, low ROI)</div>
+                    <div class="cw"><canvas id="c-mi-compinf" height="200"></canvas></div>
+                </div>
+                <div class="tbc">
+                    <div class="ch"><div><div class="ct">Competitor Marketing Shift &amp; ROI</div><div class="cs">Where rivals are moving spend and the return they get</div></div><span class="badge ba">Illustrative</span></div>
+                    <table>
+                        <thead><tr><th>Brand</th><th>Influencer % of Rev</th><th>Total Mktg % of Rev</th><th>Influencer ROI</th><th>Spend Shift</th></tr></thead>
+                        <tbody id="mi-mktg-tbody"><!-- populated by JS --></tbody>
+                    </table>
+                </div>
+                <div class="tbc">
+                    <div class="ch"><div><div class="ct">Reformulation → Sales Spike (NPD Signals)</div><div class="cs">Competitor fixed a consumer problem → measured sales lift · prioritise the same fixes</div></div><span class="badge ba">Illustrative</span></div>
+                    <table>
+                        <thead><tr><th>Competitor</th><th>Product</th><th>Problem Solved</th><th>Sales Spike</th><th>Signal for mcAFFEINE</th></tr></thead>
+                        <tbody id="mi-reform-tbody"><!-- populated by JS --></tbody>
+                    </table>
+                    <div class="insight" style="margin-top:14px;margin-bottom:0"><svg class="icon"><use href="#i-bulb"/></svg> <strong>Plum's non-greasy face-wash reformulation drove a 2.0× sales spike</strong> — and "greasy residue" is mcAFFEINE's #1 review complaint (1,240 mentions). Fast-track the lighter face-wash NPD already in the Social pipeline.</div>
+                </div>
+            </div><!-- /sp-miMktg -->
 
         </div>
 
@@ -2015,98 +2216,6 @@
 
         </div>
 
-        <!-- ══════════════════════════════════════
-             MODULE 5 · RELATED PARTIES
-        ══════════════════════════════════════ -->
-        <div class="module" id="mod-rp">
-
-            <div class="mg">
-                <div class="mc">
-                    <div class="mc-l">Parent Entity</div>
-                    <div class="mc-v" style="color:var(--accent-l);font-size:18px">Pep Technologies</div>
-                    <div class="mc-c neu">House of Brands — mcAFFEINE + Hyphen</div>
-                </div>
-                <div class="mc">
-                    <div class="mc-l">Pep Group Revenue (FY25)</div>
-                    <div class="mc-v" style="color:var(--blue)">₹289 Cr</div>
-                    <div class="mc-c pos">mcA ₹239 Cr + Hyphen ₹50 Cr</div>
-                </div>
-                <div class="mc">
-                    <div class="mc-l">Total Funding Raised</div>
-                    <div class="mc-v">$50.6 M</div>
-                    <div class="mc-c neu">9 rounds · 102 investors</div>
-                </div>
-                <div class="mc">
-                    <div class="mc-l">Group Valuation</div>
-                    <div class="mc-v" style="color:var(--green)">₹1,000 Cr</div>
-                    <div class="mc-c neu">Last funding round basis</div>
-                </div>
-            </div>
-
-            <div class="alert-a">
-                <svg class="icon"><use href="#i-bolt"/></svg> <strong>Sister Brand Watch — Hyphen (Kreative Beauty):</strong> Hyphen posted ₹50 Cr revenue in FY25 — a 6.6× growth year. The brand (backed by Kriti Sanon) is now on a ₹100 Cr+ run-rate and growing faster than mcAFFEINE. ~50% of Hyphen revenue comes from D2C vs mcAFFEINE's lower D2C mix. Cross-brand learnings on D2C conversion and retention are a key internal opportunity.
-            </div>
-
-            <div class="tbc">
-                <div class="ch">
-                    <div>
-                        <div class="ct">Pep Technologies — Related Entity Tracker</div>
-                        <div class="cs">Monthly monitor — not a daily metric — financial relationships within group</div>
-                    </div>
-                    <span class="badge bb">Monthly Refresh</span>
-                </div>
-                <table>
-                    <thead>
-                        <tr><th>Entity</th><th>Relationship</th><th>Nature</th><th>FY25 Revenue</th><th>Trend</th><th>Status</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr class="self-row"><td class="fw" style="color:var(--accent)">mcAFFEINE (PepTech) ★</td><td>Core Brand</td><td>Operating Brand</td><td class="fw pos">₹239 Cr</td><td>↑ 21% YoY</td><td><span class="badge bg">Growing</span></td></tr>
-                        <tr><td class="fw">Hyphen / Kreative Beauty</td><td>Sister Brand (Pep)</td><td>D2C Skincare Brand</td><td class="fw pos">₹50 Cr</td><td>↑ 6.6× YoY</td><td><span class="badge bg">Hypergrowth</span></td></tr>
-                        <tr><td class="fw">Pep Technologies Pvt. Ltd.</td><td>Parent HoldCo</td><td>Brand Management / IP</td><td>Group Consolidated</td><td>Narrowing losses</td><td><span class="badge ba">Parent</span></td></tr>
-                        <tr><td class="fw">Paragon Partners</td><td>Investor (Lead)</td><td>Equity — D2C Consumer</td><td>—</td><td>Monitoring exit</td><td><span class="badge bb">Active Investor</span></td></tr>
-                        <tr><td class="fw">DSG Consumer Partners</td><td>Investor</td><td>Equity — Consumer FMCG</td><td>—</td><td>Long-hold</td><td><span class="badge bb">Active Investor</span></td></tr>
-                        <tr><td class="fw">LogiFirst 3PL</td><td>Fulfillment Partner</td><td>Warehousing + Last-Mile</td><td>~₹20 Cr contracted</td><td>→ Flat</td><td><span class="badge by">Renegotiate</span></td></tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="tc">
-                <div class="cc">
-                    <div class="ct">Pep Technologies Group — Revenue by Brand</div>
-                    <div class="cs">FY23 · FY24 · FY25 — mcAFFEINE (core) + Hyphen (emerging)</div>
-                    <div class="cw"><canvas id="c-peprev" height="200"></canvas></div>
-                </div>
-                <div class="cc">
-                    <div class="ct">Group Losses vs Funding Runway</div>
-                    <div class="cs">Annual net loss trend — path to group breakeven</div>
-                    <div class="cw"><canvas id="c-peploss" height="200"></canvas></div>
-                </div>
-            </div>
-
-            <div class="tbc" style="margin-bottom:0">
-                <div class="ch">
-                    <div>
-                        <div class="ct">Next-3-Month Related Party Forecast</div>
-                        <div class="cs">Estimated inter-company and related-entity flows — Jun–Aug 2026</div>
-                    </div>
-                    <span class="badge by">Monthly Monitor</span>
-                </div>
-                <table>
-                    <thead>
-                        <tr><th>Entity</th><th>Type</th><th>Jun 2026 (Fcst.)</th><th>Jul 2026 (Fcst.)</th><th>Aug 2026 (Fcst.)</th><th>Status</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td class="fw">Kreative Beauty (Hyphen)</td><td>Shared Services Allocation</td><td>₹1.8 Cr</td><td>₹2.0 Cr</td><td>₹2.1 Cr</td><td><span class="badge bg">Active</span></td></tr>
-                        <tr><td class="fw">Pep Technologies HoldCo</td><td>Management Fees / IP</td><td>₹0.9 Cr</td><td>₹0.9 Cr</td><td>₹0.9 Cr</td><td><span class="badge bg">Active</span></td></tr>
-                        <tr><td class="fw">Founder Holdings LLP</td><td>Loan Repayment</td><td>₹0.5 Cr</td><td>₹0.5 Cr</td><td>₹0.5 Cr</td><td><span class="badge by">Scheduled</span></td></tr>
-                        <tr><td class="fw">LogiFirst 3PL</td><td>Fulfillment Contract</td><td>₹1.6 Cr</td><td>₹1.7 Cr</td><td>₹1.8 Cr</td><td><span class="badge by">Renegotiate</span></td></tr>
-                        <tr><td class="fw">Caffeine Labs R&amp;D</td><td>Formulation Services</td><td>₹1.2 Cr</td><td>₹1.2 Cr</td><td>₹1.3 Cr</td><td><span class="badge bg">Active</span></td></tr>
-                    </tbody>
-                </table>
-            </div>
-
-        </div>
-
     </div><!-- /content -->
 </main>
 
@@ -2119,7 +2228,6 @@ const mods = {
     comp:   ['mod-comp',   'Market Intelligence'],
     mktg:   ['mod-mktg',   'Marketing Spend & Channel Leverage'],
     social: ['mod-social', 'Social Sentiment & NPD'],
-    rp:     ['mod-rp',     'Related Party Tracking'],
 };
 function nav(el, k, label) {
     document.querySelectorAll('.ni').forEach(n => n.classList.remove('active'));
@@ -2447,6 +2555,48 @@ const chData = {
         { name:'Coffee Eye Patches',          category:'Eye Care',  mrp:499, gmvByVertical:{d2c:3.0, horz:2.0, nyk:0.8, qc:0.2} },
         { name:'Green Tea 15% Vit C Serum',   category:'Face Care', mrp:699, gmvByVertical:{d2c:3.5, horz:1.0, nyk:1.5, qc:0.2} },
         { name:'007 Perfume for Men 100ml',   category:'Perfumes',  mrp:899, gmvByVertical:{d2c:3.0, horz:1.5, nyk:0.4, qc:0.1} }
+    ]
+};
+
+/* ── MARKET INTELLIGENCE DATA (Module 3) — illustrative · feed-swap ready ──
+   reviewSales: scrape-driven revenue prediction. proxies/geography: public-co reads.
+   capTable: competitor celebrity equity (MGT-7 proxy). competitorMktg + reformulations: NPD signals. */
+const miData = {
+    reviewSales:[
+        { brand:'mcAFFEINE',     reviews:42000,  ratio:14, asp:380, monthlyReviews:2800, self:true },
+        { brand:'Mamaearth',     reviews:131000, ratio:15, asp:420, monthlyReviews:6200 },
+        { brand:'The Derma Co',  reviews:58000,  ratio:14, asp:510, monthlyReviews:4100 },
+        { brand:'Minimalist',    reviews:47000,  ratio:16, asp:590, monthlyReviews:3400 },
+        { brand:'Plum',          reviews:39000,  ratio:13, asp:450, monthlyReviews:2300 },
+        { brand:'Dot & Key',     reviews:28000,  ratio:14, asp:480, monthlyReviews:2600 }
+    ],
+    proxies:[
+        { company:'mcAFFEINE',             owner:'Private (Pep)', grossMargin:72.5, source:'Internal audited',       read:'Coffee BPC · benchmark', self:true },
+        { company:'Minimalist (HUL)',      owner:'HUL acquired',  grossMargin:70,   source:'HUL FY25 segment note', read:'Serums / actives lead' },
+        { company:'Mamaearth (Honasa)',    owner:'Listed',        grossMargin:68,   source:'Honasa FY24 AR',        read:'Multi-category' },
+        { company:'The Derma Co (Honasa)', owner:'Listed',        grossMargin:65,   source:'Honasa FY24 AR',        read:'Active derma' },
+        { company:'Plum',                  owner:'Private',       grossMargin:60,   source:'MCA filings',           read:'Vegan skincare' }
+    ],
+    geography:{ regions:['North','South','West','East'], serums:[22,38,28,12], bodycare:[32,22,30,16] },
+    capTable:[
+        { brand:'Super You',       celeb:'Ranveer Singh',        dealType:'Co-founder / Equity',     equityPct:9,  valuation:'₹300 Cr seed',           note:"Men's grooming D2C launch" },
+        { brand:'Alchemy',         celeb:'Samantha Ruth Prabhu', dealType:'Investor / Equity',       equityPct:6,  valuation:'₹120 Cr',                note:'Wellness / skincare' },
+        { brand:'Hyphen',          celeb:'Kriti Sanon',          dealType:'Co-founder (Pep sister)', equityPct:35, valuation:'part of ₹1,000 Cr group',note:'mcA sister brand' },
+        { brand:'Quench Botanics', celeb:'Tara Sutaria',         dealType:'Ambassador + equity',     equityPct:3,  valuation:'₹80 Cr',                 note:'K-beauty' },
+        { brand:'Mamaearth',       celeb:'Shilpa Shetty',        dealType:'Early investor',          equityPct:2,  valuation:'Listed (Honasa)',        note:'Early brand equity' }
+    ],
+    competitorMktg:[
+        { brand:'mcAFFEINE',    influencerPct:14, totalMktgPct:40, roiX:2.5, shift:'Holding',                self:true },
+        { brand:'Mamaearth',    influencerPct:9,  totalMktgPct:32, roiX:3.1, shift:'↓ trimming influencer' },
+        { brand:'The Derma Co', influencerPct:12, totalMktgPct:35, roiX:2.8, shift:'↑ scaling creators' },
+        { brand:'Plum',         influencerPct:8,  totalMktgPct:30, roiX:2.2, shift:'→ flat' },
+        { brand:'Minimalist',   influencerPct:6,  totalMktgPct:22, roiX:3.6, shift:'↓ performance-led' }
+    ],
+    reformulations:[
+        { brand:'Plum',         product:'Green Tea Face Wash', problem:'Greasy residue',         spike:2.0, signal:"mcA's #1 complaint (1,240) — fast-track lighter wash" },
+        { brand:'Minimalist',   product:'10% Vit C Serum',     problem:'Stinging / irritation',  spike:1.8, signal:'Buffered formula — de-risk mcA serum launch' },
+        { brand:'The Derma Co', product:'Travel Kit',          problem:'Leak-proof travel kit',  spike:1.6, signal:'Sealed caps drove repeat — mirror in kits' },
+        { brand:'Mamaearth',    product:'Ubtan Face Wash',     problem:'Fragrance overpowering', spike:1.5, signal:'Milder variant — mcA fragrance is a top complaint' }
     ]
 };
 
@@ -3648,6 +3798,179 @@ new Chart('c-facew',{type:'doughnut',
         cutout:'65%'
     }
 });
+
+/* ════ MODULE 2X — MARKET INTELLIGENCE (consolidated) ════ */
+
+const miColorFor = b => b.self ? A : B;
+
+/* ── Cap 1: Review → sales prediction table ── */
+(function renderReviewSales(){
+    const tb=document.getElementById('mi-revsale-tbody'); if(!tb)return;
+    const mcaVel=miData.reviewSales.find(b=>b.self).monthlyReviews;
+    tb.innerHTML=miData.reviewSales.map(b=>{
+        const units=b.reviews*b.ratio, rev=units*b.asp/1e7, vel=b.monthlyReviews/mcaVel;
+        const velColor=b.self?'var(--t1)':vel>1?'var(--red)':'var(--green)';
+        const velTxt=b.self?'— baseline':vel.toFixed(1)+'×';
+        return `<tr${b.self?' class="self-row"':''}>
+            <td class="fw"${b.self?' style="color:var(--accent)"':''}>${b.brand}${b.self?' ★':''}</td>
+            <td>${b.reviews.toLocaleString('en-IN')}</td>
+            <td>${b.ratio}×</td>
+            <td>${units.toLocaleString('en-IN')}</td>
+            <td class="fw">${fCr(rev)}</td>
+            <td>${b.monthlyReviews.toLocaleString('en-IN')}</td>
+            <td class="fw" style="color:${velColor}">${velTxt}</td>
+        </tr>`;
+    }).join('');
+})();
+
+/* ── Cap 2: Public-company proxies table ── */
+(function renderProxies(){
+    const tb=document.getElementById('mi-proxy-tbody'); if(!tb)return;
+    tb.innerHTML=miData.proxies.map(p=>`<tr${p.self?' class="self-row"':''}>
+        <td class="fw"${p.self?' style="color:var(--accent)"':''}>${p.company}${p.self?' ★':''}</td>
+        <td style="color:var(--t1)">${p.owner}</td>
+        <td class="fw" style="color:${p.grossMargin>=70?'var(--green)':p.grossMargin>=64?'var(--blue)':'var(--t1)'}">${fPct(p.grossMargin)}</td>
+        <td style="color:var(--t1);font-size:12px">${p.source}</td>
+        <td style="color:var(--t2);font-size:11.5px">${p.read}</td>
+    </tr>`).join('');
+})();
+
+/* ── Cap 4: Cap table / celebrity deals table ── */
+(function renderCapTable(){
+    const tb=document.getElementById('mi-cap-tbody'); if(!tb)return;
+    tb.innerHTML=miData.capTable.map(c=>`<tr>
+        <td class="fw">${c.brand}</td>
+        <td style="color:var(--accent-l)">${c.celeb}</td>
+        <td style="color:var(--t1);font-size:12px">${c.dealType}</td>
+        <td class="fw">${c.equityPct}%</td>
+        <td>${c.valuation}</td>
+        <td style="color:var(--t2);font-size:11.5px">${c.note}</td>
+    </tr>`).join('');
+})();
+
+/* ── Cap 5: Competitor marketing table ── */
+(function renderCompMktg(){
+    const tb=document.getElementById('mi-mktg-tbody'); if(!tb)return;
+    tb.innerHTML=miData.competitorMktg.map(m=>{
+        const roiColor=m.roiX>=3?'var(--green)':m.roiX>=2.6?'var(--yellow)':'var(--red)';
+        return `<tr${m.self?' class="self-row"':''}>
+            <td class="fw"${m.self?' style="color:var(--accent)"':''}>${m.brand}${m.self?' ★':''}</td>
+            <td class="fw" style="color:${m.influencerPct>=12?'var(--red)':'var(--t1)'}">${m.influencerPct}%</td>
+            <td>${m.totalMktgPct}%</td>
+            <td class="fw" style="color:${roiColor}">${m.roiX.toFixed(1)}×</td>
+            <td style="color:var(--t1);font-size:12px">${m.shift}</td>
+        </tr>`;
+    }).join('');
+})();
+
+/* ── Cap 3: Reformulation → sales spike table ── */
+(function renderReform(){
+    const tb=document.getElementById('mi-reform-tbody'); if(!tb)return;
+    tb.innerHTML=miData.reformulations.map(r=>{
+        const sc=r.spike>=2?'var(--green)':r.spike>=1.6?'var(--accent-l)':'var(--yellow)';
+        return `<tr>
+            <td class="fw">${r.brand}</td>
+            <td style="color:var(--t1)">${r.product}</td>
+            <td><span class="badge by">${r.problem}</span></td>
+            <td class="fw" style="color:${sc}">${r.spike.toFixed(1)}×</td>
+            <td style="color:var(--t2);font-size:11.5px">${r.signal}</td>
+        </tr>`;
+    }).join('');
+})();
+
+/* ── Cap 1 charts: predicted revenue + review velocity ── */
+new Chart('c-mi-predrev',{type:'bar',
+    data:{labels:miData.reviewSales.map(b=>b.brand),
+        datasets:[{label:'Predicted ₹Cr',data:miData.reviewSales.map(b=>+(b.reviews*b.ratio*b.asp/1e7).toFixed(1)),backgroundColor:miData.reviewSales.map(miColorFor),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{
+            title:items=>items[0].label,
+            label:ctx=>'  Predicted: '+fCr(ctx.parsed.y),
+            afterLabel:ctx=>{const b=miData.reviewSales[ctx.dataIndex];return `${b.reviews.toLocaleString('en-IN')} reviews × ${b.ratio} sales/review`;}
+        }}},
+        scales:{x:{grid:NG,ticks:{font:{size:10}}},y:{grid:GR,ticks:{callback:crore}}}
+    }
+});
+new Chart('c-mi-velocity',{type:'bar',
+    data:{labels:miData.reviewSales.map(b=>b.brand),
+        datasets:[{label:'Reviews/mo',data:miData.reviewSales.map(b=>b.monthlyReviews),backgroundColor:miData.reviewSales.map(miColorFor),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{
+            title:items=>items[0].label,
+            label:ctx=>'  '+fNum(ctx.parsed.y)+' reviews/mo'
+        }}},
+        scales:{x:{grid:NG,ticks:{font:{size:10}}},y:{grid:GR,ticks:{callback:fNum}}}
+    }
+});
+
+/* ── Cap 2 charts: geography + proxy gross margins ── */
+new Chart('c-mi-geo',{type:'bar',
+    data:{labels:miData.geography.regions,
+        datasets:[
+            {label:'Serums',data:miData.geography.serums,backgroundColor:'rgba(212,160,94,0.7)',borderRadius:4},
+            {label:'Body Care',data:miData.geography.bodycare,backgroundColor:'rgba(122,162,247,0.6)',borderRadius:4}
+        ]},
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top'},tooltip:{mode:'index',intersect:false,callbacks:{
+            title:items=>items[0].label+' India',
+            label:ctx=>`  ${ctx.dataset.label}: ${fPct(ctx.parsed.y)} of category`
+        }}},
+        scales:{x:{grid:NG},y:{grid:GR,ticks:{callback:v=>v+'%'}}}
+    }
+});
+new Chart('c-mi-gm',{type:'bar',
+    data:{labels:miData.proxies.map(p=>p.company.split(' (')[0]),
+        datasets:[{label:'Gross Margin %',data:miData.proxies.map(p=>p.grossMargin),backgroundColor:miData.proxies.map(p=>p.self?A:B),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{
+            title:items=>items[0].label,
+            label:ctx=>'  GM: '+fPct(ctx.parsed.y),
+            afterLabel:ctx=>miData.proxies[ctx.dataIndex].source
+        }}},
+        scales:{x:{grid:NG,ticks:{font:{size:10}}},y:{grid:GR,min:50,ticks:{callback:v=>v+'%'}}}
+    }
+});
+
+/* ── Cap 4 chart: celebrity equity ── */
+new Chart('c-mi-celeb',{type:'bar',
+    data:{labels:miData.capTable.map(c=>c.brand+' · '+c.celeb.split(' ')[0]),
+        datasets:[{label:'Equity %',data:miData.capTable.map(c=>c.equityPct),backgroundColor:AL,borderRadius:4}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{
+            title:items=>{const c=miData.capTable[items[0].dataIndex];return c.celeb+' · '+c.brand;},
+            label:ctx=>'  Equity: '+fPct(ctx.parsed.x),
+            afterLabel:ctx=>{const c=miData.capTable[ctx.dataIndex];return c.dealType+' · '+c.valuation;}
+        }}},
+        scales:{x:{grid:GR,ticks:{callback:v=>v+'%'}},y:{grid:NG,ticks:{font:{size:10}}}}
+    }
+});
+
+/* ── Cap 5 chart: competitor influencer spend ── */
+new Chart('c-mi-compinf',{type:'bar',
+    data:{labels:miData.competitorMktg.map(m=>m.brand),
+        datasets:[{label:'Influencer % of rev',data:miData.competitorMktg.map(m=>m.influencerPct),backgroundColor:miData.competitorMktg.map(m=>m.self?A:B),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{
+            title:items=>items[0].label,
+            label:ctx=>'  Influencer: '+fPct(ctx.parsed.y),
+            afterLabel:ctx=>{const m=miData.competitorMktg[ctx.dataIndex];return `ROI ${m.roiX.toFixed(1)}× · total mktg ${m.totalMktgPct}% · ${m.shift}`;}
+        }}},
+        scales:{x:{grid:NG,ticks:{font:{size:10}}},y:{grid:GR,ticks:{callback:v=>v+'%'}}}
+    }
+});
+
+/* ── Market-intelligence consistency checks (console.assert) ── */
+(function(){
+    const rs=miData.reviewSales[1]; // Mamaearth
+    const checks=[
+        ['reviewSales predRev math (Mamaearth ≈82.5)', Math.abs((rs.reviews*rs.ratio*rs.asp/1e7) - 82.53) <= 1],
+        ['geography serums sum to 100',  miData.geography.serums.reduce((a,b)=>a+b,0)===100],
+        ['geography bodycare sum to 100', miData.geography.bodycare.reduce((a,b)=>a+b,0)===100],
+        ['capTable equity within 0–100', miData.capTable.every(c=>c.equityPct>=0&&c.equityPct<=100)],
+        ['reformulation spikes >= 1×',   miData.reformulations.every(r=>r.spike>=1)]
+    ];
+    checks.forEach(c=>console.assert(c[1],'Market-intel data:',c[0]));
+})();
 
 /* ════ MODULE 3 ════ */
 
