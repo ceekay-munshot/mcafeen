@@ -1431,22 +1431,22 @@
                 <div class="mg">
                     <div class="mc">
                         <div class="mc-l">Carriers Tracked</div>
-                        <div class="mc-v" style="color:var(--accent-l)">5</div>
+                        <div class="mc-v" id="ch-kpi-carriers" style="color:var(--accent-l)">5</div>
                         <div class="mc-c neu">100% of mcA last-mile volume</div>
                     </div>
                     <div class="mc">
                         <div class="mc-l">Avg Credit Slip</div>
-                        <div class="mc-v" style="color:var(--yellow)">14d</div>
+                        <div class="mc-v" id="ch-kpi-slip" style="color:var(--yellow)">14d</div>
                         <div class="mc-c neu">observed − contracted remittance</div>
                     </div>
                     <div class="mc">
                         <div class="mc-l">Cash Trapped by Slippage</div>
-                        <div class="mc-v" style="color:var(--red)">₹9.0 Cr</div>
+                        <div class="mc-v" id="ch-kpi-trapped" style="color:var(--red)">₹9.0 Cr</div>
                         <div class="mc-c neg">working capital in transit beyond contract</div>
                     </div>
                     <div class="mc">
                         <div class="mc-l">Bulk-Discount Candidates</div>
-                        <div class="mc-v" style="color:var(--green)">2 of 5</div>
+                        <div class="mc-v" id="ch-kpi-bulk" style="color:var(--green)">2 of 5</div>
                         <div class="mc-c pos">≥60K orders/mo → push 8–12%</div>
                     </div>
                 </div>
@@ -1503,22 +1503,22 @@
                 <div class="mg">
                     <div class="mc">
                         <div class="mc-l">Marketplace GMV (FY25)</div>
-                        <div class="mc-v" style="color:var(--accent-l)">₹129 Cr</div>
+                        <div class="mc-v" id="ch-kpi-mgmv" style="color:var(--accent-l)">₹129 Cr</div>
                         <div class="mc-c neu">Amazon · Flipkart · Nykaa · QC · Meesho</div>
                     </div>
                     <div class="mc">
                         <div class="mc-l">Commission Paid</div>
-                        <div class="mc-v" style="color:var(--red)">₹28 Cr</div>
+                        <div class="mc-v" id="ch-kpi-comm" style="color:var(--red)">₹28 Cr</div>
                         <div class="mc-c neu">21.9% blended take rate</div>
                     </div>
                     <div class="mc">
                         <div class="mc-l">Marketplace Mktg Spend</div>
-                        <div class="mc-v" style="color:var(--yellow)">₹22.8 Cr</div>
+                        <div class="mc-v" id="ch-kpi-mktg" style="color:var(--yellow)">₹22.8 Cr</div>
                         <div class="mc-c neu">platform ads + visibility</div>
                     </div>
                     <div class="mc">
                         <div class="mc-l">Blended Take Trend</div>
-                        <div class="mc-v" style="color:var(--red)">↑ 21.9%</div>
+                        <div class="mc-v" id="ch-kpi-blended" style="color:var(--red)">↑ 21.9%</div>
                         <div class="mc-c neg">20.4% → 21.9% · not scaling down</div>
                     </div>
                 </div>
@@ -2372,6 +2372,16 @@ const GR={color:'rgba(255,255,255,0.035)',drawBorder:false,drawTicks:false};
 const NG={display:false};
 const crore = v => '₹'+v+'Cr';
 
+/* ── Channels & Fulfilment — shared derivations (single source of truth) ──
+   Defined up here (before the relocated last-mile table renders) so every
+   table, chart and KPI card computes carrier/marketplace economics one way. */
+const CH_VKEYS   = ['d2c','horz','nyk','qc'];          // vertical keys: D2C / Horizontal / Vertical-Beauty / Quick-Commerce
+const CH_PALETTE = [A,B,P,T,Y,R,G,AL];                 // cycled per item so charts survive a growing carrier list
+const carrierSlip    = p => p.observed - p.contracted;
+const trappedCr      = p => carrierSlip(p)*(p.monthlyOrdersK||0)*1000*(p.aov||0)/30/1e7;  // working capital trapped, ₹Cr
+const carrierSpendCr = p => (p.monthlyOrdersK||0)*1000*(p.costPerOrder||0)/1e7;           // mcA monthly carrier spend, ₹Cr
+const commCr         = m => m.gmv*m.take/100;                                             // marketplace commission, ₹Cr
+
 /* ── P&L WATERFALL DATA — single source of truth ── */
 const plData = {
     fy: 'FY25',
@@ -2662,7 +2672,8 @@ function setSubTab(btn, key){
     scope.querySelectorAll('.subtab').forEach(b=>b.classList.remove('active'));
     scope.querySelectorAll('.subpane').forEach(p=>p.classList.remove('active'));
     btn.classList.add('active');
-    document.getElementById('sp-'+key).classList.add('active');
+    const pane = document.getElementById('sp-'+key);
+    if (pane) pane.classList.add('active');   // guard: a bad/renamed key must not blank the whole module
     // Re-render charts when their pane becomes visible (avoids 0-size canvas issue)
     resizeVisibleCharts();
 }
@@ -3227,7 +3238,7 @@ new Chart('c-fulfil-abs',{type:'bar',
         const credBadge = plCredBadge(cred);
         const slipColor = slip<=10?'var(--green)':slip<=25?'var(--yellow)':'var(--red)';
         const fuel = p.fuelPt===0 ? '<span style="color:var(--t2);font-size:11px">N/A (aggregator)</span>' : p.fuelPt+'%';
-        const trapped = slip*p.monthlyOrdersK*1000*p.aov/30/1e7;
+        const trapped = trappedCr(p);
         const trapColor = trapped>=2?'var(--red)':trapped>=1?'var(--yellow)':'var(--t1)';
         return `<tr>
             <td class="fw">${p.name}</td>
@@ -3497,7 +3508,7 @@ new Chart('c-src-spot',{type:'line',
     const tb = document.getElementById('ch-deliv-tbody');
     if (!tb) return;
     tb.innerHTML = plData.lastMile.map(p=>{
-        const spend = p.monthlyOrdersK*1000*p.costPerOrder/1e7;
+        const spend = carrierSpendCr(p);
         const bd = p.monthlyOrdersK>=60?['bg','High — push 8–12%']:p.monthlyOrdersK>=40?['by','Medium — push 4–6%']:['bb','Low volume'];
         const mColor = p.partnerNetMarginPct<0?'var(--red)':p.partnerNetMarginPct>=6?'var(--green)':'var(--t1)';
         return `<tr>
@@ -3519,7 +3530,7 @@ new Chart('c-src-spot',{type:'line',
     if (!tb) return;
     const rows = chData.marketplaces.slice().sort((a,b)=>b.gmv-a.gmv);
     tb.innerHTML = rows.map(m=>{
-        const comm = m.gmv*m.take/100;
+        const comm = commCr(m);
         const load = (comm+m.mktgSpend)/m.gmv*100;
         const takeColor = m.take>=25?'var(--red)':m.take>=18?'var(--yellow)':'var(--t1)';
         return `<tr>
@@ -3535,12 +3546,29 @@ new Chart('c-src-spot',{type:'line',
     }).join('');
 })();
 
+/* ── Channels KPI cards (data-driven so they never drift from the tables) ── */
+function renderChannelKpis(){
+    const set=(id,txt)=>{const el=document.getElementById(id); if(el) el.textContent=txt;};
+    const lm=plData.lastMile, totVol=lm.reduce((s,p)=>s+p.volSharePct,0)||1;
+    set('ch-kpi-carriers', lm.length);
+    set('ch-kpi-slip', Math.round(lm.reduce((s,p)=>s+carrierSlip(p)*p.volSharePct,0)/totVol)+'d');
+    set('ch-kpi-trapped', '₹'+lm.reduce((s,p)=>s+trappedCr(p),0).toFixed(1)+' Cr');
+    set('ch-kpi-bulk', lm.filter(p=>p.monthlyOrdersK>=60).length+' of '+lm.length);
+    const mk=chData.marketplaces;
+    const g=mk.reduce((s,m)=>s+m.gmv,0), c=mk.reduce((s,m)=>s+commCr(m),0), k=mk.reduce((s,m)=>s+m.mktgSpend,0);
+    set('ch-kpi-mgmv', '₹'+g.toFixed(1)+' Cr');
+    set('ch-kpi-comm', '₹'+c.toFixed(1)+' Cr');
+    set('ch-kpi-mktg', '₹'+k.toFixed(1)+' Cr');
+    set('ch-kpi-blended', '↑ '+(c/g*100).toFixed(1)+'%');
+}
+renderChannelKpis();
+
 /* ── Cap 2: Trapped cash from credit slippage ── */
 new Chart('c-ch-trapped',{type:'bar',
     data:{
         labels:plData.lastMile.map(p=>p.name),
-        datasets:[{label:'Trapped ₹Cr',data:plData.lastMile.map(p=>+((p.observed-p.contracted)*p.monthlyOrdersK*1000*p.aov/30/1e7).toFixed(2)),
-            backgroundColor:plData.lastMile.map(p=>{const s=p.observed-p.contracted;return s>25?'rgba(251,113,133,0.8)':s>10?'rgba(251,191,36,0.7)':'rgba(94,234,212,0.6)';}),borderRadius:4}]
+        datasets:[{label:'Trapped ₹Cr',data:plData.lastMile.map(p=>+trappedCr(p).toFixed(2)),
+            backgroundColor:plData.lastMile.map(p=>{const s=carrierSlip(p);return s>25?'rgba(251,113,133,0.8)':s>10?'rgba(251,191,36,0.7)':'rgba(94,234,212,0.6)';}),borderRadius:4}]
     },
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
         plugins:{legend:{display:false},
@@ -3558,7 +3586,7 @@ new Chart('c-ch-trapped',{type:'bar',
 new Chart('c-ch-dspend',{type:'bar',
     data:{
         labels:plData.lastMile.map(p=>p.name),
-        datasets:[{label:'₹Cr/month',data:plData.lastMile.map(p=>+(p.monthlyOrdersK*1000*p.costPerOrder/1e7).toFixed(2)),backgroundColor:[A,B,P,T,Y],borderRadius:4}]
+        datasets:[{label:'₹Cr/month',data:plData.lastMile.map(p=>+carrierSpendCr(p).toFixed(2)),backgroundColor:plData.lastMile.map((_,i)=>CH_PALETTE[i%CH_PALETTE.length]),borderRadius:4}]
     },
     options:{responsive:true,maintainAspectRatio:false,
         plugins:{legend:{display:false},
@@ -3584,7 +3612,7 @@ new Chart('c-ch-dspend',{type:'bar',
                 tooltip:{callbacks:{
                     title: items => items[0].label,
                     label: ctx => '  Take: ' + fPct(ctx.parsed.y),
-                    afterLabel: ctx => {const m=r[ctx.dataIndex];return `Commission ₹${(m.gmv*m.take/100).toFixed(2)} Cr on ₹${m.gmv} Cr GMV`;}
+                    afterLabel: ctx => {const m=r[ctx.dataIndex];return `Commission ₹${commCr(m).toFixed(2)} Cr on ₹${m.gmv} Cr GMV`;}
                 }}
             },
             scales:{x:{grid:NG,ticks:{font:{size:10}}},y:{grid:GR,ticks:{callback:v=>v+'%'}}}
@@ -3593,11 +3621,15 @@ new Chart('c-ch-dspend',{type:'bar',
 })();
 
 /* ── Cap 3: Blended take rate scaling trend ── */
+(function(){
+const _bt = chData.commissionTrend.blendedTake;
+// scale-efficient benchmark: take should fall ~1.1pp/yr as GMV scales — derived so it auto-extends with the data
+const _target = _bt.map((_,i)=>+(_bt[0]-1.1*i).toFixed(1));
 new Chart('c-ch-comm',{type:'line',
     data:{labels:chData.commissionTrend.fy,
         datasets:[
-            {label:'mcA blended take %',data:chData.commissionTrend.blendedTake,borderColor:R,backgroundColor:R,tension:.3,borderWidth:2,pointRadius:3,fill:false},
-            {label:'Scale-efficient target',data:[20.4,19.3,18.2],borderColor:G,backgroundColor:G,borderDash:[5,4],tension:.3,borderWidth:2,pointRadius:2,fill:false}
+            {label:'mcA blended take %',data:_bt,borderColor:R,backgroundColor:R,tension:.3,borderWidth:2,pointRadius:3,fill:false},
+            {label:'Scale-efficient target',data:_target,borderColor:G,backgroundColor:G,borderDash:[5,4],tension:.3,borderWidth:2,pointRadius:2,fill:false}
         ]},
     options:{responsive:true,maintainAspectRatio:false,
         plugins:{legend:{position:'top'},
@@ -3610,18 +3642,20 @@ new Chart('c-ch-comm',{type:'line',
         scales:{y:{grid:GR,min:16,ticks:{callback:v=>v+'%'}},x:{grid:NG}}
     }
 });
+})();
 
 /* ── Cap 4: vertical-filterable consolidated waterfall + top-SKU ── */
 const chState = { vertical:'all', yearIdx:2 };
 const chVLabel = {all:'All verticals',d2c:'D2C',horz:'Horizontal (Amazon/Flipkart)',nyk:'Vertical Beauty (Nykaa/Tira)',qc:'Quick Commerce'};
 function chWaterfallSteps(vKey, yi){
-    const chans = vKey==='all'?['d2c','horz','nyk','qc']:[vKey];
+    const chans = vKey==='all'?CH_VKEYS:[vKey];
     const S = m => chans.reduce((s,c)=>s+yearTotals[m][c][yi],0);
     const gmv=S('gmv'), netrev=S('netrev'), cogs=S('cogs');
     const disc=gmv-netrev;
     const rc=chans.reduce((s,c)=>s+yearTotals.netrev[c][yi]*(yearRatios.rcpct[c][yi]/100),0);
     const netSales=netrev-rc;
-    const cg=plData.cogs.fy25, rmRatio=(cg.rm+cg.pm)/(cg.rm+cg.pm+cg.conversion+cg.labour);
+    // material (RM+PM) share is year-specific; FY26 has no cogs split yet → project on the latest (FY25) mix
+    const cg=plData.cogs[(years[yi]||'').toLowerCase()]||plData.cogs.fy25, rmRatio=(cg.rm+cg.pm)/(cg.rm+cg.pm+cg.conversion+cg.labour);
     const rmpm=cogs*rmRatio;
     return [
         {label:'GMV',kind:'total',value:round1(gmv)},
@@ -3686,14 +3720,20 @@ function buildChWaterfall(){
     });
 }
 let chSkuChart=null;
+// SKU GMV has no native year axis — scale each vertical's FY25 split by that vertical's YoY GMV growth (idx 2 = FY25)
+const CH_FY25 = 2;
+function chSkuVal(s, v, yi){
+    if (v==='all') return CH_VKEYS.reduce((sum,k)=>sum + s.gmvByVertical[k]*(yearTotals.gmv[k][yi]/yearTotals.gmv[k][CH_FY25]), 0);
+    return s.gmvByVertical[v]*(yearTotals.gmv[v][yi]/yearTotals.gmv[v][CH_FY25]);
+}
 function buildChSku(){
-    const v=chState.vertical;
-    const val=s=> v==='all' ? (s.gmvByVertical.d2c+s.gmvByVertical.horz+s.gmvByVertical.nyk+s.gmvByVertical.qc) : s.gmvByVertical[v];
+    const v=chState.vertical, yi=chState.yearIdx;
+    const val=s=>chSkuVal(s,v,yi);
     const top=chData.skus.slice().sort((a,b)=>val(b)-val(a)).slice(0,8);
-    const sub=document.getElementById('ch-sku-sub'); if(sub) sub.textContent='Top sellers — '+chVLabel[v];
+    const sub=document.getElementById('ch-sku-sub'); if(sub) sub.textContent=`Top sellers — ${chVLabel[v]} · ${years[yi]}`;
     if(chSkuChart)chSkuChart.destroy();
     chSkuChart=new Chart('c-ch-sku',{type:'bar',
-        data:{labels:top.map(s=>s.name),datasets:[{label:'GMV ₹Cr',data:top.map(val),backgroundColor:A,borderRadius:4}]},
+        data:{labels:top.map(s=>s.name),datasets:[{label:'GMV ₹Cr',data:top.map(s=>+val(s).toFixed(2)),backgroundColor:A,borderRadius:4}]},
         options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
             plugins:{legend:{display:false},
                 tooltip:{callbacks:{
@@ -3707,7 +3747,7 @@ function buildChSku(){
     });
 }
 function chSetVertical(btn,v){ btn.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); btn.classList.add('active'); chState.vertical=v; buildChWaterfall(); buildChSku(); }
-function chSetYear(btn,yi){ btn.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); btn.classList.add('active'); chState.yearIdx=yi; buildChWaterfall(); }
+function chSetYear(btn,yi){ btn.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); btn.classList.add('active'); chState.yearIdx=yi; buildChWaterfall(); buildChSku(); }
 buildChWaterfall();
 buildChSku();
 
@@ -3715,7 +3755,7 @@ buildChSku();
 (function(){
     const mk=chData.marketplaces;
     const totGmv=mk.reduce((s,m)=>s+m.gmv,0);
-    const totComm=mk.reduce((s,m)=>s+m.gmv*m.take/100,0);
+    const totComm=mk.reduce((s,m)=>s+commCr(m),0);
     const wf=chWaterfallSteps('all',2), g=l=>wf.find(s=>s.label===l).value;
     const checks=[
         ['marketplace GMV ≈129.5',           Math.abs(totGmv-129.5)<=0.6],
