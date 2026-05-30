@@ -2877,12 +2877,46 @@ function getSeries(){
     return { labels: monthLabels, series: monthly };
 }
 
+/* Options builder — metric-dependent bits (stacked, y-ticks, tooltip text) are
+   rebuilt here so they can be reapplied on every in-place update. */
+function explorerOptions(meta){
+    return {
+        responsive:true, maintainAspectRatio:false,
+        animation:false,                       // deterministic, synchronous paint — no first-frame-empty window
+        interaction:{ mode:'index', intersect:false },
+        plugins:{
+            legend:{ display:false },
+            tooltip:{
+                callbacks:{
+                    title: items => items[0].label + ' · ' + meta.label + (xState.period!=='year' ? ' · '+xState.year : ''),
+                    label: ctx => `  ${ctx.dataset.label}: ${meta.fmt(ctx.parsed.y)}`,
+                    footer: items => {
+                        if (!meta.stacked) return null;
+                        const total = items.reduce((s,i)=>s+i.parsed.y, 0);
+                        return `Σ Total: ${meta.fmt(total)}`;
+                    }
+                }
+            }
+        },
+        scales:{
+            x:{ stacked:meta.stacked, grid:NG, ticks:{font:{weight:'500',size:11}} },
+            y:{ stacked:meta.stacked, grid:GR, ticks:{callback:meta.yticks, font:{size:10.5}}, beginAtZero:true }
+        }
+    };
+}
+
+/* Bulletproof Explorer chart. Created ONCE, then updated in place — never
+   destroyed/recreated. Recreating on every metric/period/scope/channel toggle
+   forced Chart.js to re-measure the container each time, which races layout and
+   intermittently produced a 0-width, unpainted canvas (empty chart with valid
+   data). Updating reuses the already-measured canvas; an explicit resize() before
+   each repaint, plus Chart.js's built-in responsive observer, keep it correctly
+   sized through tab switches, sidebar nav and window resizes — so it self-heals
+   and can never come up empty. */
 function buildExplorer(){
-    if (xChart) xChart.destroy();
     const meta = metricDefs[xState.metric];
     const { labels, series } = getSeries();
-    const visibleKeys = Object.keys(series);
-    const datasets = visibleKeys.map(k => ({
+    const datasets = Object.keys(series).map(k => ({
         label: channelMeta[k].name,
         data: series[k],
         backgroundColor: channelMeta[k].color,
@@ -2890,32 +2924,18 @@ function buildExplorer(){
         borderRadius: 5
     }));
 
-    xChart = new Chart('c-explorer', {
-        type: 'bar',
-        data: { labels, datasets },
-        options: {
-            responsive:true, maintainAspectRatio:false,
-            interaction:{ mode:'index', intersect:false },
-            plugins:{
-                legend:{ display:false },
-                tooltip:{
-                    callbacks:{
-                        title: items => items[0].label + ' · ' + meta.label + (xState.period!=='year' ? ' · '+xState.year : ''),
-                        label: ctx => `  ${ctx.dataset.label}: ${meta.fmt(ctx.parsed.y)}`,
-                        footer: items => {
-                            if (!meta.stacked) return null;
-                            const total = items.reduce((s,i)=>s+i.parsed.y, 0);
-                            return `Σ Total: ${meta.fmt(total)}`;
-                        }
-                    }
-                }
-            },
-            scales:{
-                x:{ stacked:meta.stacked, grid:NG, ticks:{font:{weight:'500',size:11}} },
-                y:{ stacked:meta.stacked, grid:GR, ticks:{callback:meta.yticks, font:{size:10.5}}, beginAtZero:true }
-            }
-        }
-    });
+    if (!xChart) {
+        // Created once. Chart.js (responsive:true) attaches its OWN ResizeObserver to
+        // the container and re-fits automatically on reveal / nav / window-resize, so
+        // no extra observer is added here (a second one that calls resize() can loop).
+        xChart = new Chart(document.getElementById('c-explorer'), { type:'bar', data:{ labels, datasets }, options: explorerOptions(meta) });
+    } else {
+        xChart.data.labels = labels;
+        xChart.data.datasets = datasets;
+        xChart.options = explorerOptions(meta);
+        xChart.resize();              // re-measure the container before repainting
+        xChart.update('none');
+    }
 
     updateXKpis();
     updateXInsight();
