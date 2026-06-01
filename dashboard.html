@@ -2381,6 +2381,10 @@ const carrierSlip    = p => p.observed - p.contracted;
 const trappedCr      = p => carrierSlip(p)*(p.monthlyOrdersK||0)*1000*(p.aov||0)/30/1e7;  // working capital trapped, ₹Cr
 const carrierSpendCr = p => (p.monthlyOrdersK||0)*1000*(p.costPerOrder||0)/1e7;           // mcA monthly carrier spend, ₹Cr
 const commCr         = m => m.gmv*m.take/100;                                             // marketplace commission, ₹Cr
+// Threshold→band classifiers (one source of truth; each call site maps the band to its own palette —
+// the tables use CSS vars, the charts use rgba with chart-specific alpha). 0=healthy 1=watch 2=alert.
+const slipBand = slip => slip<=10 ? 0 : slip<=25 ? 1 : 2;   // credit-slip days
+const takeBand = take => take>=25 ? 2 : take>=18 ? 1 : 0;   // marketplace take rate %
 
 /* ── P&L WATERFALL DATA — single source of truth ── */
 const plData = {
@@ -3236,7 +3240,7 @@ new Chart('c-fulfil-abs',{type:'bar',
         const slip = p.observed - p.contracted;
         const cred = plCredibility(p.contracted, p.observed);
         const credBadge = plCredBadge(cred);
-        const slipColor = slip<=10?'var(--green)':slip<=25?'var(--yellow)':'var(--red)';
+        const slipColor = ['var(--green)','var(--yellow)','var(--red)'][slipBand(slip)];
         const fuel = p.fuelPt===0 ? '<span style="color:var(--t2);font-size:11px">N/A (aggregator)</span>' : p.fuelPt+'%';
         const trapped = trappedCr(p);
         const trapColor = trapped>=2?'var(--red)':trapped>=1?'var(--yellow)':'var(--t1)';
@@ -3532,7 +3536,7 @@ new Chart('c-src-spot',{type:'line',
     tb.innerHTML = rows.map(m=>{
         const comm = commCr(m);
         const load = (comm+m.mktgSpend)/m.gmv*100;
-        const takeColor = m.take>=25?'var(--red)':m.take>=18?'var(--yellow)':'var(--t1)';
+        const takeColor = ['var(--t1)','var(--yellow)','var(--red)'][takeBand(m.take)];
         return `<tr>
             <td class="fw">${m.name}</td>
             <td style="color:var(--t1);font-size:12px">${m.channel}</td>
@@ -3568,7 +3572,7 @@ new Chart('c-ch-trapped',{type:'bar',
     data:{
         labels:plData.lastMile.map(p=>p.name),
         datasets:[{label:'Trapped ₹Cr',data:plData.lastMile.map(p=>+trappedCr(p).toFixed(2)),
-            backgroundColor:plData.lastMile.map(p=>{const s=carrierSlip(p);return s>25?'rgba(251,113,133,0.8)':s>10?'rgba(251,191,36,0.7)':'rgba(94,234,212,0.6)';}),borderRadius:4}]
+            backgroundColor:plData.lastMile.map(p=>['rgba(94,234,212,0.6)','rgba(251,191,36,0.7)','rgba(251,113,133,0.8)'][slipBand(carrierSlip(p))]),borderRadius:4}]
     },
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
         plugins:{legend:{display:false},
@@ -3606,7 +3610,7 @@ new Chart('c-ch-dspend',{type:'bar',
     new Chart('c-ch-take',{type:'bar',
         data:{labels:r.map(m=>m.name),
             datasets:[{label:'Take %',data:r.map(m=>m.take),
-                backgroundColor:r.map(m=>m.take>=25?'rgba(251,113,133,0.75)':m.take>=18?'rgba(251,191,36,0.7)':'rgba(122,162,247,0.6)'),borderRadius:4}]},
+                backgroundColor:r.map(m=>['rgba(122,162,247,0.6)','rgba(251,191,36,0.7)','rgba(251,113,133,0.75)'][takeBand(m.take)]),borderRadius:4}]},
         options:{responsive:true,maintainAspectRatio:false,
             plugins:{legend:{display:false},
                 tooltip:{callbacks:{
@@ -3693,12 +3697,17 @@ function buildChWaterfall(){
     });
     const sub=document.getElementById('ch-wf-sub');
     if(sub) sub.textContent=`${chVLabel[chState.vertical]} · ${years[chState.yearIdx]} · GMV → −Discounts → Net Rev → −R&C → Net Sales → −RM/PM`;
-    if(chWf)chWf.destroy();
+    const labels=steps.map(s=>s.label);
+    const datasets=[
+        {label:'floor',data:floor,backgroundColor:'transparent',stack:'w',borderWidth:0,datalabels:{display:false}},
+        {label:'value',data:bar,backgroundColor:col,stack:'w',borderRadius:5,borderSkipped:false}
+    ];
+    // Created once, then updated in place on each chip click (no destroy/recreate churn or
+    // re-played entry animation). The tooltip/datalabel/connector closures read the live
+    // module-level chWfSteps, which we reassigned above, so they stay correct after update.
+    if(chWf){ chWf.data.labels=labels; chWf.data.datasets=datasets; chWf.update('none'); return; }
     chWf=new Chart('c-ch-wf',{type:'bar',
-        data:{labels:steps.map(s=>s.label),datasets:[
-            {label:'floor',data:floor,backgroundColor:'transparent',stack:'w',borderWidth:0,datalabels:{display:false}},
-            {label:'value',data:bar,backgroundColor:col,stack:'w',borderRadius:5,borderSkipped:false}
-        ]},
+        data:{labels,datasets},
         options:{responsive:true,maintainAspectRatio:false,
             plugins:{legend:{display:false},
                 tooltip:{mode:'index',intersect:false,displayColors:false,callbacks:{
@@ -3720,6 +3729,7 @@ function buildChWaterfall(){
     });
 }
 let chSkuChart=null;
+let chSkuTop=[];   // current top-SKU rows, module-scoped so the tooltip closure survives in-place updates
 // SKU GMV has no native year axis — scale each vertical's FY25 split by that vertical's YoY GMV growth (idx 2 = FY25)
 const CH_FY25 = 2;
 function chSkuVal(s, v, yi){
@@ -3729,17 +3739,18 @@ function chSkuVal(s, v, yi){
 function buildChSku(){
     const v=chState.vertical, yi=chState.yearIdx;
     const val=s=>chSkuVal(s,v,yi);
-    const top=chData.skus.slice().sort((a,b)=>val(b)-val(a)).slice(0,8);
+    chSkuTop=chData.skus.slice().sort((a,b)=>val(b)-val(a)).slice(0,8);
     const sub=document.getElementById('ch-sku-sub'); if(sub) sub.textContent=`Top sellers — ${chVLabel[v]} · ${years[yi]}`;
-    if(chSkuChart)chSkuChart.destroy();
+    const labels=chSkuTop.map(s=>s.name), data=chSkuTop.map(s=>+val(s).toFixed(2));
+    if(chSkuChart){ chSkuChart.data.labels=labels; chSkuChart.data.datasets[0].data=data; chSkuChart.update('none'); return; }
     chSkuChart=new Chart('c-ch-sku',{type:'bar',
-        data:{labels:top.map(s=>s.name),datasets:[{label:'GMV ₹Cr',data:top.map(s=>+val(s).toFixed(2)),backgroundColor:A,borderRadius:4}]},
+        data:{labels,datasets:[{label:'GMV ₹Cr',data,backgroundColor:A,borderRadius:4}]},
         options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
             plugins:{legend:{display:false},
                 tooltip:{callbacks:{
                     title: items => items[0].label,
                     label: ctx => '  GMV: ' + fCr(ctx.parsed.x),
-                    afterLabel: ctx => {const s=top[ctx.dataIndex];return `${s.category} · MRP ₹${s.mrp}`;}
+                    afterLabel: ctx => {const s=chSkuTop[ctx.dataIndex];return `${s.category} · MRP ₹${s.mrp}`;}
                 }}
             },
             scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG,ticks:{font:{size:10}}}}
@@ -3863,80 +3874,63 @@ new Chart('c-facew',{type:'doughnut',
 
 const miColorFor = b => b.self ? A : B;
 
+/* ── Market-Intelligence table helpers — one place for the guard, the map/join,
+   and the self-row + accent + ★ highlight that the five MI tables all repeat. ── */
+const miFill = (id, rows, rowFn) => { const tb=document.getElementById(id); if(tb) tb.innerHTML=rows.map(rowFn).join(''); };
+const miTr   = (x, cells)        => `<tr${x.self?' class="self-row"':''}>${cells}</tr>`;          // self-row highlight
+const miName = (x, name)         => `<td class="fw"${x.self?' style="color:var(--accent)"':''}>${name}${x.self?' ★':''}</td>`;
+
 /* ── Cap 1: Review → sales prediction table ── */
-(function renderReviewSales(){
-    const tb=document.getElementById('mi-revsale-tbody'); if(!tb)return;
+(function(){
     const mcaVel=miData.reviewSales.find(b=>b.self).monthlyReviews;
-    tb.innerHTML=miData.reviewSales.map(b=>{
+    miFill('mi-revsale-tbody', miData.reviewSales, b=>{
         const units=b.reviews*b.ratio, rev=units*b.asp/1e7, vel=b.monthlyReviews/mcaVel;
         const velColor=b.self?'var(--t1)':vel>1?'var(--red)':'var(--green)';
         const velTxt=b.self?'— baseline':vel.toFixed(1)+'×';
-        return `<tr${b.self?' class="self-row"':''}>
-            <td class="fw"${b.self?' style="color:var(--accent)"':''}>${b.brand}${b.self?' ★':''}</td>
-            <td>${b.reviews.toLocaleString('en-IN')}</td>
-            <td>${b.ratio}×</td>
-            <td>${units.toLocaleString('en-IN')}</td>
-            <td class="fw">${fCr(rev)}</td>
-            <td>${b.monthlyReviews.toLocaleString('en-IN')}</td>
-            <td class="fw" style="color:${velColor}">${velTxt}</td>
-        </tr>`;
-    }).join('');
+        return miTr(b, miName(b,b.brand)
+            + `<td>${b.reviews.toLocaleString('en-IN')}</td>`
+            + `<td>${b.ratio}×</td>`
+            + `<td>${units.toLocaleString('en-IN')}</td>`
+            + `<td class="fw">${fCr(rev)}</td>`
+            + `<td>${b.monthlyReviews.toLocaleString('en-IN')}</td>`
+            + `<td class="fw" style="color:${velColor}">${velTxt}</td>`);
+    });
 })();
 
 /* ── Cap 2: Public-company proxies table ── */
-(function renderProxies(){
-    const tb=document.getElementById('mi-proxy-tbody'); if(!tb)return;
-    tb.innerHTML=miData.proxies.map(p=>`<tr${p.self?' class="self-row"':''}>
-        <td class="fw"${p.self?' style="color:var(--accent)"':''}>${p.company}${p.self?' ★':''}</td>
-        <td style="color:var(--t1)">${p.owner}</td>
-        <td class="fw" style="color:${p.grossMargin>=70?'var(--green)':p.grossMargin>=64?'var(--blue)':'var(--t1)'}">${fPct(p.grossMargin)}</td>
-        <td style="color:var(--t1);font-size:12px">${p.source}</td>
-        <td style="color:var(--t2);font-size:11.5px">${p.read}</td>
-    </tr>`).join('');
-})();
+miFill('mi-proxy-tbody', miData.proxies, p => miTr(p, miName(p,p.company)
+    + `<td style="color:var(--t1)">${p.owner}</td>`
+    + `<td class="fw" style="color:${p.grossMargin>=70?'var(--green)':p.grossMargin>=64?'var(--blue)':'var(--t1)'}">${fPct(p.grossMargin)}</td>`
+    + `<td style="color:var(--t1);font-size:12px">${p.source}</td>`
+    + `<td style="color:var(--t2);font-size:11.5px">${p.read}</td>`));
 
 /* ── Cap 4: Cap table / celebrity deals table ── */
-(function renderCapTable(){
-    const tb=document.getElementById('mi-cap-tbody'); if(!tb)return;
-    tb.innerHTML=miData.capTable.map(c=>`<tr>
-        <td class="fw">${c.brand}</td>
-        <td style="color:var(--accent-l)">${c.celeb}</td>
-        <td style="color:var(--t1);font-size:12px">${c.dealType}</td>
-        <td class="fw">${c.equityPct}%</td>
-        <td>${c.valuation}</td>
-        <td style="color:var(--t2);font-size:11.5px">${c.note}</td>
-    </tr>`).join('');
-})();
+miFill('mi-cap-tbody', miData.capTable, c => miTr(c, miName(c,c.brand)
+    + `<td style="color:var(--accent-l)">${c.celeb}</td>`
+    + `<td style="color:var(--t1);font-size:12px">${c.dealType}</td>`
+    + `<td class="fw">${c.equityPct}%</td>`
+    + `<td>${c.valuation}</td>`
+    + `<td style="color:var(--t2);font-size:11.5px">${c.note}</td>`));
 
 /* ── Cap 5: Competitor marketing table ── */
-(function renderCompMktg(){
-    const tb=document.getElementById('mi-mktg-tbody'); if(!tb)return;
-    tb.innerHTML=miData.competitorMktg.map(m=>{
-        const roiColor=m.roiX>=3?'var(--green)':m.roiX>=2.6?'var(--yellow)':'var(--red)';
-        return `<tr${m.self?' class="self-row"':''}>
-            <td class="fw"${m.self?' style="color:var(--accent)"':''}>${m.brand}${m.self?' ★':''}</td>
-            <td class="fw" style="color:${m.influencerPct>=12?'var(--red)':'var(--t1)'}">${m.influencerPct}%</td>
-            <td>${m.totalMktgPct}%</td>
-            <td class="fw" style="color:${roiColor}">${m.roiX.toFixed(1)}×</td>
-            <td style="color:var(--t1);font-size:12px">${m.shift}</td>
-        </tr>`;
-    }).join('');
-})();
+miFill('mi-mktg-tbody', miData.competitorMktg, m => {
+    const roiColor=m.roiX>=3?'var(--green)':m.roiX>=2.6?'var(--yellow)':'var(--red)';
+    return miTr(m, miName(m,m.brand)
+        + `<td class="fw" style="color:${m.influencerPct>=12?'var(--red)':'var(--t1)'}">${m.influencerPct}%</td>`
+        + `<td>${m.totalMktgPct}%</td>`
+        + `<td class="fw" style="color:${roiColor}">${m.roiX.toFixed(1)}×</td>`
+        + `<td style="color:var(--t1);font-size:12px">${m.shift}</td>`);
+});
 
 /* ── Cap 3: Reformulation → sales spike table ── */
-(function renderReform(){
-    const tb=document.getElementById('mi-reform-tbody'); if(!tb)return;
-    tb.innerHTML=miData.reformulations.map(r=>{
-        const sc=r.spike>=2?'var(--green)':r.spike>=1.6?'var(--accent-l)':'var(--yellow)';
-        return `<tr>
-            <td class="fw">${r.brand}</td>
-            <td style="color:var(--t1)">${r.product}</td>
-            <td><span class="badge by">${r.problem}</span></td>
-            <td class="fw" style="color:${sc}">${r.spike.toFixed(1)}×</td>
-            <td style="color:var(--t2);font-size:11.5px">${r.signal}</td>
-        </tr>`;
-    }).join('');
-})();
+miFill('mi-reform-tbody', miData.reformulations, r => {
+    const sc=r.spike>=2?'var(--green)':r.spike>=1.6?'var(--accent-l)':'var(--yellow)';
+    return miTr(r, miName(r,r.brand)
+        + `<td style="color:var(--t1)">${r.product}</td>`
+        + `<td><span class="badge by">${r.problem}</span></td>`
+        + `<td class="fw" style="color:${sc}">${r.spike.toFixed(1)}×</td>`
+        + `<td style="color:var(--t2);font-size:11.5px">${r.signal}</td>`);
+});
 
 /* ── Cap 1 charts: predicted revenue + review velocity ── */
 new Chart('c-mi-predrev',{type:'bar',
