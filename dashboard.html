@@ -2183,15 +2183,10 @@
         ══════════════════════════════════════ -->
         <div class="module" id="mod-datasources">
 
-            <div class="alert-b">
-                <svg class="icon"><use href="#i-bolt"/></svg> <strong>Paid-data ingestion (Phase 1 · front-end).</strong> Drag a Tracxn / PrivateCircle / MCA export (XLSX · CSV · PDF) below — it parses in-browser (PDF via Firecrawl), you map its columns to the dashboard's fields and confirm. Confirmed rows stage locally + download as JSON. <em>Next:</em> these writes go to Cloudflare D1 (append-only, time-stamped) for history &amp; trends.
-            </div>
-
-            <div class="mg">
+            <div class="mg" style="grid-template-columns:repeat(3,1fr)">
                 <div class="mc"><div class="mc-l">Staged Records</div><div class="mc-v" id="ds-stat-rows" style="color:var(--accent-l)">0</div><div class="mc-c neu">confirmed this session</div></div>
                 <div class="mc"><div class="mc-l">Entities Touched</div><div class="mc-v" id="ds-stat-ents" style="color:var(--blue)">0</div><div class="mc-c neu">unique names</div></div>
                 <div class="mc"><div class="mc-l">Last File</div><div class="mc-v" id="ds-stat-file" style="font-size:14px;color:var(--t1)">—</div><div class="mc-c neu" id="ds-stat-type">drop one to begin</div></div>
-                <div class="mc"><div class="mc-l">Store Target</div><div class="mc-v" id="ds-stat-store" style="font-size:15px;color:var(--accent-l)">checking…</div><div class="mc-c neu">D1 when deployed · localStorage offline</div></div>
             </div>
 
             <div class="cc" style="margin-bottom:14px">
@@ -2323,6 +2318,7 @@ document.querySelectorAll('.cw canvas[height]').forEach(cv => {
 const _hiddenAtLoad = [...document.querySelectorAll('.module:not(.active), .subpane:not(.active)')];
 _hiddenAtLoad.forEach(el => { el.style.display = 'block'; });
 function resizeVisibleCharts(){
+    hideAllChartTooltips();                          // a tooltip from the outgoing tab must never linger
     requestAnimationFrame(() => requestAnimationFrame(() => {
         document.querySelectorAll('canvas').forEach(cv => {
             if (cv.offsetParent === null) return;   // skip if hidden by a display:none ancestor
@@ -2331,54 +2327,48 @@ function resizeVisibleCharts(){
         });
     }));
 }
-/* Guarantee a tooltip clears when the pointer leaves a chart. With
-   mode:'index' + intersect:false, Chart.js can miss the final "hide" event
-   (e.g. a fast exit off a bar or off the canvas), leaving a stale tooltip
-   painted on the canvas — the "stuck" tooltip. On leave we drop the active
-   elements and repaint with 'none' (no re-animation), which erases it. The
-   chart is resolved per-event so this keeps working across rebuilds, e.g. the
-   Channel Explorer re-creates its chart on every toggle. */
-function clearChartTooltip(cv){
-    const ch = Chart.getChart(cv);
-    if (!ch) return;
+/* ── TOOLTIP LIFECYCLE GUARD — one bulletproof mechanism for every chart ──
+   Canvas tooltips (mode:'index' + intersect:false) stick whenever the pointer
+   leaves a chart WITHOUT a final mousemove/out: a fast exit off the canvas, the
+   window blurring, the tab hiding, or — the usual culprit — SCROLLING the chart
+   out from under a stationary cursor (the bug report). One guard covers them all:
+     • a Chart plugin wires pointerleave/cancel on each chart's canvas at afterInit
+       and tracks live charts in a Set, so dynamically (re)created charts are
+       covered too (the Channel Explorer rebuilds its chart on every toggle);
+     • global scroll / wheel / blur / visibility handlers clear every live chart.
+   "Is a tooltip showing?" is read from the stable getActiveElements() API — NOT
+   tooltip.opacity, which isn't reliably set while tooltip animation is disabled
+   (that is why the previous guard could silently never fire). Dismissal repaints
+   with update('none'), so the tooltip is erased instantly with no re-animation. */
+const _liveCharts = new Set();
+function hideChartTooltip(ch){
+    if (!ch || !ch.tooltip) return;
     try {
+        if (!ch.tooltip.getActiveElements().length && !ch.getActiveElements().length) return;
         ch.setActiveElements([]);
-        if (ch.tooltip) ch.tooltip.setActiveElements([], {x:0, y:0});
+        ch.tooltip.setActiveElements([], {x:0, y:0});
         ch.update('none');
     } catch(e){}
 }
-function hardenTooltips(){
-    const canvases = document.querySelectorAll('canvas');
-    canvases.forEach(cv => {
-        if (cv.dataset.ttHardened) return;          // attach once per canvas
-        cv.dataset.ttHardened = '1';
-        ['pointerleave','mouseleave','pointercancel'].forEach(
-            ev => cv.addEventListener(ev, () => clearChartTooltip(cv))
-        );
-    });
-    /* Bulletproof catch-all. The per-canvas leave events above can still be missed —
-       a fast exit, the pointer leaving the window, or a chart redraw mid-hover — which
-       strands a tooltip painted on the chart (the "stuck" tooltip). So also watch
-       pointer movement at the document level and clear any chart whose tooltip is still
-       showing the moment the pointer is no longer over that chart's canvas. Registered
-       once; the canvas set is fixed after load (the Explorer reuses its canvas). */
-    if (window.__ttGuardInstalled) return;
-    window.__ttGuardInstalled = true;
-    const clearStray = over => canvases.forEach(cv => {
-        if (cv === over) return;                    // pointer is on this chart — keep its tooltip
-        const ch = Chart.getChart(cv);
-        if (ch && ch.tooltip && ch.tooltip.opacity > 0) clearChartTooltip(cv);
-    });
-    document.addEventListener('pointermove', e => clearStray(e.target), true);
-    window.addEventListener('blur', () => clearStray(null));
-    /* Scrolling slides the chart out from under a stationary cursor WITHOUT firing
-       pointermove, so the guard above never sees the pointer leave and the tooltip
-       stays painted — this is the "stuck on scroll" case (hover a bar, then scroll
-       the page, as in the bug report). Clear every chart's tooltip on scroll/wheel. */
-    const clearAll = () => clearStray(null);
-    window.addEventListener('scroll', clearAll, true);
-    window.addEventListener('wheel', clearAll, { capture:true, passive:true });
-}
+function hideAllChartTooltips(){ _liveCharts.forEach(hideChartTooltip); }
+Chart.register({
+    id: 'ttGuard',
+    afterInit(ch){
+        _liveCharts.add(ch);
+        const cv = ch.canvas;
+        if (cv && !cv._ttWired){
+            cv._ttWired = true;                                 // wire each canvas once; survives chart rebuilds
+            const hide = () => hideChartTooltip(Chart.getChart(cv));   // resolve the current chart (canvas may be reused)
+            ['pointerleave','pointercancel','mouseleave'].forEach(ev => cv.addEventListener(ev, hide));
+        }
+    },
+    afterDestroy(ch){ _liveCharts.delete(ch); }
+});
+/* Exit vectors that fire no canvas mouse event — clear every live chart. */
+window.addEventListener('scroll', hideAllChartTooltips, true);                        // any scroll container (capture phase)
+window.addEventListener('wheel',  hideAllChartTooltips, { capture:true, passive:true });
+window.addEventListener('blur',   hideAllChartTooltips);
+document.addEventListener('visibilitychange', () => { if (document.hidden) hideAllChartTooltips(); });
 
 /* ── Tooltip formatters — exact-number helpers ── */
 const fCr  = v => '₹' + (+v).toLocaleString('en-IN', {maximumFractionDigits:2}) + ' Cr';
@@ -4430,8 +4420,8 @@ new Chart('c-peploss',{type:'bar',
     }
 });
 
-/* All charts are built — attach the leave-to-clear guard so no tooltip sticks. */
-hardenTooltips();
+/* Tooltip dismissal is handled centrally by the ttGuard plugin registered above —
+   it auto-wires every chart at afterInit, so no post-build sweep is needed here. */
 
 /* Restore the sections we revealed in (1b) for chart sizing. Each canvas keeps the
    dimensions it was built with, so switching tabs/modules now shows it fully drawn. */
