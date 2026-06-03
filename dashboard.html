@@ -904,6 +904,7 @@
         .ds-fld select, .ds-fld input { background:var(--bg-2); border:1px solid var(--border); border-radius:7px; padding:8px 10px; color:var(--t0); font-family:inherit; font-size:12.5px; }
         .ds-fld select:focus, .ds-fld input:focus { outline:none; border-color:rgba(212,160,94,0.4); }
         .ds-backend { background:var(--bg-2); border:1px solid var(--border); border-radius:7px; padding:8px 10px; font-size:12px; font-weight:600; color:var(--t2); }
+        .d1-badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; color:var(--blue); background:rgba(122,162,247,0.1); border:1px solid rgba(122,162,247,0.28); padding:5px 11px; border-radius:999px; white-space:nowrap; }
         .ds-drop { border:1.5px dashed var(--border-strong); border-radius:14px; padding:32px; text-align:center; cursor:pointer; transition:all var(--t-fast) var(--ease); background:rgba(255,255,255,0.012); }
         .ds-drop:hover, .ds-drop.over { border-color:rgba(212,160,94,0.5); background:var(--accent-dim); }
         .ds-drop .icon { width:30px; height:30px; color:var(--accent-l); }
@@ -997,6 +998,7 @@
             <span class="lt-off"><svg class="icon"><use href="#i-lock"/></svg>Locked</span>
             <span class="lt-on"><svg class="icon"><use href="#i-eye"/></svg>Preview</span>
         </button>
+        <span id="d1-overlay-badge" class="d1-badge" style="display:none" title="Uploaded data from Cloudflare D1 is overlaying the static views"></span>
         <div class="date-strip">
             <button class="db">FY23</button>
             <button class="db">FY24</button>
@@ -1338,6 +1340,8 @@
                 <div class="alert-a" style="margin-top:14px">
                     <svg class="icon"><use href="#i-bulb"/></svg> <strong>Competitor-parallel view (planned):</strong> which competitors — Mamaearth, Plum, Minimalist, The Derma Co — share these vendors and on what terms. That needs vendor–customer linkage data (not in public filings); flagged as the next layer for this module.
                 </div>
+
+                <div id="vmh-overlay"></div>
 
             </div><!-- /sp-srcMfr -->
 
@@ -1737,6 +1741,8 @@
             <div class="alert-a" style="margin-top:4px">
                 <svg class="icon"><use href="#i-bulb"/></svg> <strong>Competitor-parallel by design:</strong> this competitor lens is meant to overlay the rest of the dashboard — the same revenue / margin / cap-table read will sit beside Sourcing (shared vendors) and Channels as those wire up. Category-share &amp; top-SKU depth needs a retail-scan / Nielsen feed (flagged, not estimated).
             </div>
+
+                <div id="comp-overlay"></div>
 
             </div><!-- /sp-miLandscape -->
 
@@ -2232,6 +2238,8 @@
                 </div>
                 <div class="scroll-wrap"><table><thead id="ds-staged-head"></thead><tbody id="ds-staged-body"></tbody></table></div>
             </div>
+
+            <div id="ds-facts"></div>
 
         </div><!-- /mod-datasources -->
 
@@ -4512,7 +4520,7 @@ _hiddenAtLoad.forEach(el => { el.style.display = ''; });
                 const r=await resp.json();
                 $('ds-mapwrap').style.display='none';parsed=null;$('ds-file').value='';
                 setStatus('Saved to Cloudflare D1 ✓ — '+r.facts+' facts from '+r.records+' records (run #'+r.runId+')','ok');
-                renderStaged();return;
+                renderStaged();if(window.__d1refresh)window.__d1refresh();return;
             }catch(e){setStatus('D1 write failed ('+e.message+') — staged locally instead','err');}
         }
         const stamp=new Date().toISOString().slice(0,16).replace('T',' ');const staged=getStaged();
@@ -4583,6 +4591,56 @@ _hiddenAtLoad.forEach(el => { el.style.display = ''; });
    Runs last: every chart is built & revealed, so capped/locked modules keep correct
    geometry and a flip to Preview shows them fully drawn. */
 initLocks();
+
+/* ════ PHASE 3 — D1 OVERLAY (read ingested facts back into the dashboard) ════
+   Non-destructive: overlays uploaded D1 facts onto the existing static views — it never
+   touches or replaces the hardcoded real data. If /api/facts is unreachable, cached facts
+   (if any) are used and the static data stands alone. Uploaded values are user-controlled → escaped. */
+const D1 = (function(){
+    const CK='mcafeen.d1cache';
+    const st={ facts:[], entities:[], ok:false };
+    const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const fmtVal=(m,v)=>{ if(v==null)return '—'; if(/Cr$/.test(m))return '₹'+v; if(/Pct$/.test(m))return v+'%'; if(/USDm$/.test(m))return '$'+v+'M'; if(/Days$/.test(m))return v+'d'; return String(v); };
+    async function load(){
+        try{
+            const [f,e]=await Promise.all([
+                fetch('/api/facts',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)),
+                fetch('/api/entities',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status))
+            ]);
+            st.facts=f.facts||[]; st.entities=e.entities||[]; st.ok=true;
+            try{localStorage.setItem(CK,JSON.stringify({facts:st.facts,entities:st.entities,at:new Date().toISOString()}));}catch(_){}
+        }catch(err){
+            st.ok=false;
+            try{const c=JSON.parse(localStorage.getItem(CK)||'null'); if(c){ st.facts=c.facts||[]; st.entities=c.entities||[]; }}catch(_){}
+        }
+        return st;
+    }
+    const byDataset=ds=>st.facts.filter(f=>!ds||f.dataset===ds);
+    function table(facts){
+        if(!facts.length)return '<div style="color:var(--t2);font-size:12px;padding:10px 2px">No uploaded facts yet — drop a file in Data Sources.</div>';
+        return '<div class="scroll-wrap"><table><thead><tr><th>Entity</th><th>Metric</th><th>FY</th><th>Value</th><th>Run</th><th>Ingested</th></tr></thead><tbody>'+
+            facts.slice(0,200).map(f=>`<tr><td class="fw">${esc(f.entity)}</td><td style="color:var(--t1)">${esc(f.metric)}</td><td>${esc(f.fy||'—')}</td><td class="fw">${esc(fmtVal(f.metric,f.value))}</td><td style="color:var(--t2)">#${esc(f.run_id==null?'—':f.run_id)}</td><td style="color:var(--t2);font-size:11px">${esc((f.ingested_at||'').slice(0,16).replace('T',' '))}</td></tr>`).join('')+
+            '</tbody></table></div>';
+    }
+    const card=(title,sub,inner)=>`<div class="tbc" style="margin-top:14px"><div class="ch"><div><div class="ct">${title}</div><div class="cs">${sub}</div></div><span class="badge bb">D1 overlay</span></div>${inner}</div>`;
+    return { load, byDataset, table, card, all:()=>st.facts, ok:()=>st.ok };
+})();
+
+async function renderD1Overlays(){
+    await D1.load();
+    const all=D1.all();
+    const badge=document.getElementById('d1-overlay-badge');
+    if(badge){
+        if(all.length){ badge.style.display=''; badge.innerHTML='<span style="width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px rgba(122,162,247,.6)"></span>'+all.length+' uploaded fact'+(all.length>1?'s':'')+' · D1'; }
+        else badge.style.display='none';
+    }
+    const setOv=(id,facts,title,sub)=>{ const el=document.getElementById(id); if(!el)return; el.innerHTML=facts.length?D1.card(title,sub,D1.table(facts)):''; el.style.display=facts.length?'':'none'; };
+    setOv('ds-facts', all, 'Latest facts in Cloudflare D1', 'Read back from /api/facts · newest first · '+all.length+' total');
+    setOv('vmh-overlay', D1.byDataset('vendors'), 'Uploaded vendor facts', 'Overlaid from your D1 uploads — enriches the static register above, does not replace it');
+    setOv('comp-overlay', D1.byDataset('competitors'), 'Uploaded competitor facts', 'Overlaid from your D1 uploads — enriches the register above, does not replace it');
+}
+window.__d1refresh=renderD1Overlays;
+renderD1Overlays();
 </script>
 </body>
 </html>
