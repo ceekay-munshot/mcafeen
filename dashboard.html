@@ -1656,168 +1656,63 @@
 
             <div class="subpane active" id="sp-miLandscape">
 
-            <div class="mg">
-                <div class="mc">
-                    <div class="mc-l">mcAFFEINE Revenue (FY25)</div>
-                    <div class="mc-v" style="color:var(--accent-l)">₹239 Cr</div>
-                    <div class="mc-c pos">↑ 21% YoY · Valuation ₹1,000 Cr</div>
-                </div>
-                <div class="mc">
-                    <div class="mc-l">Segment Rank (D2C BPC)</div>
-                    <div class="mc-v" style="color:var(--blue)">#4 in Rev.</div>
-                    <div class="mc-c neu">Behind Derma Co, Plum, Minimalist</div>
-                </div>
-                <div class="mc">
-                    <div class="mc-l">Body Scrubs — Category</div>
-                    <div class="mc-v" style="color:var(--green)">#1</div>
-                    <div class="mc-c pos">Dominant in coffee-based scrubs</div>
-                </div>
-                <div class="mc">
-                    <div class="mc-l">Gross Margin vs Avg</div>
-                    <div class="mc-v">72.5%</div>
-                    <div class="mc-c pos">Above D2C BPC avg (~64%)</div>
-                </div>
-            </div>
+            <div class="mg" id="comp-kpis"><!-- filled by renderCompLandscape --></div>
 
             <div class="alert-b">
-                <svg class="icon"><use href="#i-tag"/></svg> <strong>Market Event — Minimalist acquired by HUL (Jan 2025):</strong> Hindustan Unilever acquired majority stake in Minimalist (₹350 Cr revenue) for ~$350M. This signals aggressive Big FMCG entry into D2C actives. Strategic implication: shelf space and talent competition intensifies; mcAFFEINE's differentiated "caffeine" positioning becomes more critical.
+                <svg class="icon"><use href="#i-tag"/></svg> <strong>Biggest market move — HUL acquires Minimalist (Jan 2025):</strong> Hindustan Unilever took 90.5% of Minimalist (₹515 Cr FY25 revenue) at a ₹2,955 Cr (~$350M) valuation — Big-FMCG buying into D2C actives. With Nykaa already owning Dot &amp; Key and Honasa public, the independent-brand window is narrowing — mcAFFEINE's caffeine positioning is the differentiator to defend.
             </div>
 
             <div class="cms">
                 <div class="cc">
-                    <div class="ct">Revenue Scale — D2C BPC Competitive Set</div>
-                    <div class="cs">FY24 / FY25 estimates — ₹ Crore (public filings + Entrackr)</div>
-                    <div class="cw"><canvas id="c-revc" height="220"></canvas></div>
+                    <div class="ct">Revenue Scale — D2C BPC Competitive Set (latest filed FY)</div>
+                    <div class="cs">Real MCA / exchange filings via Entrackr &amp; screener.in · mcAFFEINE highlighted · ₹ Cr</div>
+                    <div class="cw"><canvas id="c-comp-rev" height="300"></canvas></div>
                 </div>
                 <div class="cc">
-                    <div class="ct">Gross Margin Profile</div>
-                    <div class="cs">mcAFFEINE highlighted — % gross margin comparison</div>
-                    <div class="cw"><canvas id="c-mgm" height="220"></canvas></div>
-                </div>
-            </div>
-
-            <div class="tc">
-                <div class="cc">
-                    <div class="ct">Category Share — Body Scrubs (D2C)</div>
-                    <div class="cs">mcAFFEINE holds dominant position — est. Q1 FY26</div>
-                    <div class="cw"><canvas id="c-scrubs" height="190"></canvas></div>
-                </div>
-                <div class="cc">
-                    <div class="ct">Category Share — Face Wash (D2C)</div>
-                    <div class="cs">Competitive — Mamaearth/Biotique strong · room to grow</div>
-                    <div class="cw"><canvas id="c-facew" height="190"></canvas></div>
+                    <div class="ct">Profitability — latest-FY net P&amp;L (₹ Cr)</div>
+                    <div class="cs">Who earns vs. burns · green = profit, red = loss · mcAFFEINE highlighted</div>
+                    <div class="cw"><canvas id="c-comp-pat" height="300"></canvas></div>
                 </div>
             </div>
 
             <div class="tbc">
                 <div class="ch">
                     <div>
-                        <div class="ct">Competitor Intelligence Matrix</div>
-                        <div class="cs">Revenue · margin · positioning · strategic status</div>
+                        <div class="ct">Competitor Financial Register</div>
+                        <div class="cs">Real figures — MCA filings (private) &amp; exchange filings (listed) · mcAFFEINE ★ highlighted · hover a row for source</div>
                     </div>
-                    <span class="badge bb">Updated FY25</span>
+                    <span class="badge bg">Real data · filings-sourced</span>
                 </div>
-                <table>
-                    <thead>
-                        <tr><th>Brand</th><th>Revenue (TTM)</th><th>Gross Margin</th><th>Net P&amp;L</th><th>Key Channel</th><th>Key Category</th><th>Strategic Status</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr class="self-row">
-                            <td><span class="fw" style="color:var(--accent)">mcAFFEINE ★</span></td>
-                            <td class="fw">₹239 Cr (FY25)</td>
-                            <td class="pos fw">72.5%</td>
-                            <td class="neg">Loss ₹17.6 Cr</td>
-                            <td>Amazon / Nykaa</td>
-                            <td>Coffee BPC · Eye Care</td>
-                            <td><span class="badge bg">↑ Recovering</span></td>
-                        </tr>
-                        <tr>
-                            <td class="fw">Mamaearth (Honasa)</td>
-                            <td class="fw">₹1,970 Cr (FY24)</td>
-                            <td>~68%</td>
-                            <td class="pos">Profitable (Listed)</td>
-                            <td>Offline + D2C</td>
-                            <td>Natural Skincare</td>
-                            <td><span class="badge by">→ Plateau</span></td>
-                        </tr>
-                        <tr>
-                            <td class="fw">The Derma Co <span style="font-size:10px;color:var(--t2)">(Honasa)</span></td>
-                            <td class="fw">₹500 Cr+ (FY25)</td>
-                            <td>~65%</td>
-                            <td class="pos">Profitable</td>
-                            <td>D2C + Pharma</td>
-                            <td>Active Derma</td>
-                            <td><span class="badge bg">↑ Fast Growing</span></td>
-                        </tr>
-                        <tr>
-                            <td class="fw">Minimalist <span style="font-size:10px;color:var(--teal)">HUL acquired</span></td>
-                            <td class="fw">₹350 Cr (FY24)</td>
-                            <td>~70%</td>
-                            <td class="pos">Near Profitable</td>
-                            <td>D2C</td>
-                            <td>Actives / Serums</td>
-                            <td><span class="badge bt">FMCG backed</span></td>
-                        </tr>
-                        <tr>
-                            <td class="fw">Plum Goodness</td>
-                            <td class="fw">₹350 Cr (FY24)</td>
-                            <td>~60%</td>
-                            <td class="neg">Loss-making</td>
-                            <td>D2C + Nykaa</td>
-                            <td>Vegan Skincare</td>
-                            <td><span class="badge by">→ Stable</span></td>
-                        </tr>
-                        <tr>
-                            <td class="fw">WOW Skin Science</td>
-                            <td class="fw">₹233 Cr (FY24)</td>
-                            <td>~55%</td>
-                            <td class="neg">Loss-making</td>
-                            <td>Amazon</td>
-                            <td>Hair + Skin</td>
-                            <td><span class="badge br">↓ Declining</span></td>
-                        </tr>
-                        <tr>
-                            <td class="fw">Dot &amp; Key <span style="font-size:10px;color:var(--t2)">(Nykaa 90%)</span></td>
-                            <td class="fw">~₹200 Cr (est.)</td>
-                            <td>~62%</td>
-                            <td class="neg">Loss-making</td>
-                            <td>Nykaa</td>
-                            <td>Body Care · K-Beauty</td>
-                            <td><span class="badge bg">↑ Growing</span></td>
-                        </tr>
-                        <tr>
-                            <td class="fw">Hyphen <span style="font-size:10px;color:var(--accent)">(Pep / mcA sister)</span></td>
-                            <td class="fw">₹50 Cr (FY25)</td>
-                            <td>~68%</td>
-                            <td class="neg">Loss ₹12.9 Cr</td>
-                            <td>D2C (50%)</td>
-                            <td>Celeb Skincare</td>
-                            <td><span class="badge bg">↑ 6.6× YoY</span></td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="scroll-wrap">
+                    <table>
+                        <thead><tr><th>Brand</th><th>Legal entity</th><th>Status</th><th>FY</th><th>Revenue ₹Cr</th><th>Growth</th><th>EBITDA %</th><th>Net P&amp;L ₹Cr</th><th>Categories</th></tr></thead>
+                        <tbody id="comp-tbody"><!-- renderCompLandscape --></tbody>
+                    </table>
+                </div>
             </div>
 
-            <!-- Cap 1 — Sales prediction via review scraping -->
-            <div class="cms" style="margin-top:16px">
-                <div class="cc">
-                    <div class="ct">Predicted Revenue from Review Scraping</div>
-                    <div class="cs">Category reviews (Amazon/Flipkart) × sales-per-review ratio → predicted ₹Cr</div>
-                    <div class="cw"><canvas id="c-mi-predrev" height="210"></canvas></div>
+            <div class="tbc">
+                <div class="ch">
+                    <div>
+                        <div class="ct">Cap Table &amp; Material Events</div>
+                        <div class="cs">Funding raised · last known valuation · key investors · latest cap-table move</div>
+                    </div>
+                    <span class="badge bg">Real data · Entrackr / filings</span>
                 </div>
-                <div class="cc">
-                    <div class="ct">Review Velocity — Growth Speed</div>
-                    <div class="cs">New reviews/month · sales-momentum proxy vs mcAFFEINE</div>
-                    <div class="cw"><canvas id="c-mi-velocity" height="210"></canvas></div>
+                <div class="scroll-wrap">
+                    <table>
+                        <thead><tr><th>Brand</th><th>Total Funding</th><th>Last Valuation</th><th>Key Investors</th><th>Latest Material Event</th></tr></thead>
+                        <tbody id="comp-cap-tbody"><!-- renderCompLandscape --></tbody>
+                    </table>
                 </div>
             </div>
-            <div class="tbc">
-                <div class="ch"><div><div class="ct">Review → Sales Prediction Model</div><div class="cs">Benchmark ≈ 15 sales per review (Mamaearth, face category) · scrape-driven revenue estimate</div></div><span class="badge ba">Illustrative model</span></div>
-                <table>
-                    <thead><tr><th>Brand</th><th>Category Reviews</th><th>Sales / Review</th><th>Predicted Units</th><th>Predicted ₹Cr</th><th>Reviews / mo</th><th>vs mcA Velocity</th></tr></thead>
-                    <tbody id="mi-revsale-tbody"><!-- populated by JS --></tbody>
-                </table>
-                <div class="insight" style="margin-top:14px;margin-bottom:0"><svg class="icon"><use href="#i-bulb"/></svg> <strong>Mamaearth adds reviews ~2.2× faster than mcAFFEINE</strong> in the face category — at ≈15 sales/review that implies a widening revenue lead. Track velocity monthly as an early signal before filings publish.</div>
+
+            <div class="insight">
+                <svg class="icon"><use href="#i-bulb"/></svg> <strong>Where mcAFFEINE sits:</strong> at ₹237.5 Cr (FY25, incl. Hyphen) it's mid-pack by scale — inside the ₹400–515 Cr chasing pack (Plum, Pilgrim, Sugar, Dot &amp; Key, Bella Vita, Minimalist) and far below listed Honasa (₹2,067 Cr) &amp; Nykaa (₹7,950 Cr). Profitability is the real fault line: Plum, Bella Vita &amp; Dot &amp; Key turned profitable in FY25 while Sugar, WOW, Foxtale &amp; Pilgrim still burn — mcAFFEINE cut losses 81% to ₹18 Cr but its core brand is flat (Hyphen drove the growth). The contested ground is the profitable-growth quadrant.
+            </div>
+
+            <div class="alert-a" style="margin-top:4px">
+                <svg class="icon"><use href="#i-bulb"/></svg> <strong>Competitor-parallel by design:</strong> this competitor lens is meant to overlay the rest of the dashboard — the same revenue / margin / cap-table read will sit beside Sourcing (shared vendors) and Channels as those wire up. Category-share &amp; top-SKU depth needs a retail-scan / Nielsen feed (flagged, not estimated).
             </div>
 
             </div><!-- /sp-miLandscape -->
@@ -2739,7 +2634,7 @@ const LOCKS = {
     pl:       { locked:true,  subs:{ overview:true, cogs:true, fulfil:true, recon:true } },
     sourcing: { locked:false, subs:{ srcMfr:false, srcTerms:true, srcRate:true, srcSpot:true } },
     channels: { locked:true,  subs:{ chDeliv:true, chMkt:true, chSku:true } },
-    comp:     { locked:true,  subs:{ miLandscape:true, miProxies:true, miCapTable:true, miMktg:true } },
+    comp:     { locked:false, subs:{ miLandscape:false, miProxies:true, miCapTable:true, miMktg:true } },
     mktg:     { locked:true,  subs:{} },
     social:   { locked:true,  subs:{} },
 };
@@ -3938,7 +3833,7 @@ buildChSku();
 
 /* ════ MODULE 2 ════ */
 
-new Chart('c-revc',{type:'bar',
+document.getElementById('c-revc') && new Chart('c-revc',{type:'bar',
     data:{
         labels:['WOW Skin','mcAFFEINE ★','Dot & Key','Plum','Minimalist\n(HUL acqd)','The Derma Co','Mamaearth'],
         datasets:[{label:'Revenue ₹Cr',data:[233,239,200,350,350,500,1970],backgroundColor:[B,A,B,B,T,B,B],borderRadius:4}]
@@ -3964,7 +3859,7 @@ new Chart('c-revc',{type:'bar',
     }
 });
 
-new Chart('c-mgm',{type:'bar',
+document.getElementById('c-mgm') && new Chart('c-mgm',{type:'bar',
     data:{
         labels:['WOW','Plum','Dot & Key','Mamaearth','The Derma Co','mcAFFEINE ★','Minimalist'],
         datasets:[{label:'Gross Margin %',data:[55,60,62,68,65,72.5,70],backgroundColor:[B,B,B,B,B,A,T],borderRadius:4}]
@@ -3990,7 +3885,7 @@ new Chart('c-mgm',{type:'bar',
     }
 });
 
-new Chart('c-scrubs',{type:'doughnut',
+document.getElementById('c-scrubs') && new Chart('c-scrubs',{type:'doughnut',
     data:{
         labels:['mcAFFEINE','Bombay Shaving Co.','St. Botanica','Mamaearth','Others'],
         datasets:[{data:[31,18,13,12,26],backgroundColor:[A,B,P,Y,'#363650'],borderWidth:0}]
@@ -4009,7 +3904,7 @@ new Chart('c-scrubs',{type:'doughnut',
     }
 });
 
-new Chart('c-facew',{type:'doughnut',
+document.getElementById('c-facew') && new Chart('c-facew',{type:'doughnut',
     data:{
         labels:['Mamaearth','mcAFFEINE','Biotique','Plum','Others'],
         datasets:[{data:[28,20,16,14,22],backgroundColor:[Y,A,P,B,'#363650'],borderWidth:0}]
@@ -4038,20 +3933,76 @@ const miFill = (id, rows, rowFn) => { const tb=document.getElementById(id); if(t
 const miTr   = (x, cells)        => `<tr${x.self?' class="self-row"':''}>${cells}</tr>`;          // self-row highlight
 const miName = (x, name)         => `<td class="fw"${x.self?' style="color:var(--accent)"':''}>${name}${x.self?' ★':''}</td>`;
 
-/* ── Cap 1: Review → sales prediction table ── */
-(function(){
-    const mcaVel=miData.reviewSales.find(b=>b.self).monthlyReviews;
-    miFill('mi-revsale-tbody', miData.reviewSales, b=>{
-        const units=b.reviews*b.ratio, rev=units*b.asp/1e7, vel=b.monthlyReviews/mcaVel;
-        const velColor=b.self?'var(--t1)':vel>1?'var(--red)':'var(--green)';
-        const velTxt=b.self?'— baseline':vel.toFixed(1)+'×';
-        return miTr(b, miName(b,b.brand)
-            + `<td>${b.reviews.toLocaleString('en-IN')}</td>`
-            + `<td>${b.ratio}×</td>`
-            + `<td>${units.toLocaleString('en-IN')}</td>`
-            + `<td class="fw">${fCr(rev)}</td>`
-            + `<td>${b.monthlyReviews.toLocaleString('en-IN')}</td>`
-            + `<td class="fw" style="color:${velColor}">${velTxt}</td>`);
+/* ════ OBJ 4 — COMPETITOR FINANCIAL BENCHMARKING (real, filings-sourced) ════
+   Researched 2026-06-04 · Entrackr/Inc42 (ex-MCA) + screener.in (listed). Only
+   source-cited figures; null where not disclosed. Full set in
+   .claude/competitor_financials_research.json. self:true = mcAFFEINE (PEP Technologies). */
+const COMPET = [
+  {n:'Nykaa',e:'FSN E-Commerce Ventures Ltd',st:'Listed',fy:'FY25',rev:7950,gr:24,mgn:6,pat:72,cats:'BPC e-tail + owned brands · fashion',fund:null,val:null,inv:'TPG · Lighthouse · Steadview',ev:'Listed Nov-2021; Beauty GMV ₹11,775 Cr (+30%)',self:false},
+  {n:'Mamaearth (Honasa)',e:'Honasa Consumer Ltd',st:'Listed',fy:'FY25',rev:2066.9,gr:8,mgn:3,pat:72.6,cats:'Skin · hair · baby · colour',fund:102,val:1400,inv:'Peak XV · Sofina · Fireside',ev:'IPO Nov-2023 (~$1.4B); FY25 PAT −32% YoY',self:false},
+  {n:'Minimalist',e:'Sublime Beauty Naturals Pvt Ltd',st:'Acquired',fy:'FY25',rev:514.8,gr:48,mgn:3.45,pat:-31.5,cats:'Science-led skin & hair (serums)',fund:17,val:350,inv:'Peak XV · Unilever Ventures',ev:'HUL acquired 90.5% @ ₹2,955 Cr (~$350M), Jan-2025',self:false},
+  {n:'Bella Vita Organic',e:'IDAM Natural Wellness Pvt Ltd',st:'Private',fy:'FY25',rev:456,gr:148,mgn:4.61,pat:25,cats:'Fragrance · skin · personal care',fund:58,val:null,inv:'Ananta Capital',ev:'Turned profitable FY25; revenue 2.5×',self:false},
+  {n:'Dot & Key',e:'Dot & Key Wellness Pvt Ltd',st:'Acquired',fy:'FY25',rev:423.37,gr:113,mgn:14,pat:56.09,cats:'Problem-based skincare · sun',fund:null,val:null,inv:'Nykaa (parent)',ev:'Nykaa raised stake to 90% (₹265 Cr), FY25',self:false},
+  {n:'Sugar Cosmetics',e:'Vellvette Lifestyle Pvt Ltd',st:'Private',fy:'FY25',rev:412,gr:-20,mgn:-26,pat:-135,cats:'Colour cosmetics · skin',fund:90,val:350,inv:'L Catterton · A91 · Elevation',ev:'FY25 rev −20%, loss doubled to ₹135 Cr (warehouse fire)',self:false},
+  {n:'Pilgrim',e:'Heavenly Secrets Pvt Ltd',st:'Private',fy:'FY25',rev:408.3,gr:105.4,mgn:null,pat:-68.7,cats:'Skin · hair · makeup · fragrance',fund:50,val:350,inv:'Fireside · Vertex · Anicut',ev:'Raised ₹200 Cr @ ₹3,000 Cr (~$350M), Mar-2025',self:false},
+  {n:'Plum',e:'Pureplay Skin Sciences (India) Pvt Ltd',st:'Private',fy:'FY25',rev:402,gr:23.3,mgn:6.22,pat:25,cats:'Vegan skin · body · hair',fund:51.7,val:250,inv:'A91 · Faering · Unilever Ventures',ev:'Turned profitable FY25 (PAT ₹25 Cr vs −₹84 Cr)',self:false},
+  {n:'mCaffeine',e:'PEP Technologies Pvt Ltd',st:'Private',fy:'FY25',rev:237.5,gr:23,mgn:-7.54,pat:-18,cats:'Caffeine-led skin & hair (+ Hyphen)',fund:50.6,val:120,inv:'Amicus · Paragon · RPSG',ev:'FY25 losses cut 81% to ₹18 Cr; Hyphen drove growth, core brand flat',self:true},
+  {n:'WOW Skin Science',e:'Body Cupid Pvt Ltd',st:'Private',fy:'FY24',rev:233.49,gr:-9.6,mgn:-40.73,pat:-130.2,cats:'Hair · skin · body · wellness',fund:98,val:280,inv:'ChrysCapital · GIC',ev:'FY24 rev −10%, loss narrowed to ₹130 Cr',self:false},
+  {n:'Foxtale',e:'Foxtale Consumer Pvt Ltd',st:'Private',fy:'FY25',rev:199,gr:140,mgn:-39.2,pat:-73,cats:'Efficacy skincare',fund:52,val:180,inv:'Kosé · Z47 · Kae',ev:'Series C ₹250 Cr led by Kosé @ ~$180M, Apr-2025',self:false}
+];
+
+(function renderCompLandscape(){
+    const tb = document.getElementById('comp-tbody');
+    if (!tb) return;
+    const dash = '<span style="color:var(--t3)">—</span>';
+    const stColor = st => st==='Listed'?'var(--green)':st==='Acquired'?'var(--purple)':'var(--t1)';
+
+    const sorted = COMPET.slice().sort((a,b)=>b.rev-a.rev);
+    const rank = sorted.findIndex(c=>c.self)+1;
+    const prof = COMPET.filter(c=>c.pat>0).length;
+    const fastest = COMPET.slice().filter(c=>c.gr!=null).sort((a,b)=>b.gr-a.gr)[0];
+    const kp = document.getElementById('comp-kpis');
+    if (kp) kp.innerHTML =
+        `<div class="mc"><div class="mc-l">Competitors Benchmarked</div><div class="mc-v" style="color:var(--accent-l)">${COMPET.length}</div><div class="mc-c neu">listed + private D2C BPC</div></div>`+
+        `<div class="mc"><div class="mc-l">mcAFFEINE Revenue Rank</div><div class="mc-v" style="color:var(--blue)">#${rank} of ${COMPET.length}</div><div class="mc-c neu">₹237.5 Cr FY25 · incl. Hyphen</div></div>`+
+        `<div class="mc"><div class="mc-l">Profitable (latest FY)</div><div class="mc-v" style="color:var(--green)">${prof} of ${COMPET.length}</div><div class="mc-c pos">Plum · Bella Vita · Dot & Key turned +ve</div></div>`+
+        `<div class="mc"><div class="mc-l">Fastest Grower</div><div class="mc-v" style="color:var(--green)">+${fastest.gr}%</div><div class="mc-c pos">${fastest.n}</div></div>`;
+
+    miFill('comp-tbody', sorted, c => miTr(c, miName(c, c.n)
+        + `<td style="color:var(--t2);font-size:11px">${c.e}</td>`
+        + `<td style="color:${stColor(c.st)};font-size:11.5px">${c.st}</td>`
+        + `<td style="color:var(--t2)">${c.fy}</td>`
+        + `<td class="fw">₹${c.rev.toLocaleString('en-IN')}</td>`
+        + `<td class="${c.gr>=0?'pos':'neg'}">${c.gr>=0?'+':''}${c.gr}%</td>`
+        + `<td style="color:${c.mgn==null?'':c.mgn>=0?'var(--t1)':'var(--red)'}">${c.mgn!=null?c.mgn+'%':dash}</td>`
+        + `<td class="fw ${c.pat>=0?'pos':'neg'}">${c.pat>=0?'+₹':'−₹'}${Math.abs(c.pat).toLocaleString('en-IN')}</td>`
+        + `<td style="color:var(--t1);font-size:11.5px">${c.cats}</td>`));
+
+    miFill('comp-cap-tbody', COMPET.slice().sort((a,b)=>(b.val||0)-(a.val||0)), c => miTr(c, miName(c, c.n)
+        + `<td class="fw">${c.fund!=null?'$'+c.fund+'M':dash}</td>`
+        + `<td>${c.val!=null?'$'+c.val+'M':dash}</td>`
+        + `<td style="color:var(--t1);font-size:11.5px">${c.inv}</td>`
+        + `<td style="color:var(--t2);font-size:11.5px">${c.ev}</td>`));
+
+    const barCol = c => c.self?A:(c.pat>=0?'rgba(94,234,212,0.6)':'rgba(251,113,133,0.5)');
+    new Chart('c-comp-rev',{type:'bar',
+        data:{labels:sorted.map(c=>c.n),datasets:[{label:'Revenue ₹Cr',data:sorted.map(c=>c.rev),
+            backgroundColor:sorted.map(barCol),borderColor:sorted.map(c=>c.self?A:'transparent'),borderWidth:sorted.map(c=>c.self?2:0),borderRadius:4}]},
+        options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+            plugins:{legend:{display:false},tooltip:{callbacks:{title:items=>items[0].label,
+                label:ctx=>'  Revenue: '+fCr(ctx.parsed.x),
+                afterLabel:ctx=>{const c=sorted[ctx.dataIndex];return c.fy+' · '+(c.gr>=0?'+':'')+c.gr+'% YoY · '+(c.pat>=0?'profitable':'loss-making');}}}},
+            scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG,ticks:{font:{size:10},autoSkip:false}}}}
+    });
+    const byPat = COMPET.slice().sort((a,b)=>b.pat-a.pat);
+    new Chart('c-comp-pat',{type:'bar',
+        data:{labels:byPat.map(c=>c.n),datasets:[{label:'Net P&L ₹Cr',data:byPat.map(c=>c.pat),
+            backgroundColor:byPat.map(c=>c.self?A:(c.pat>=0?'rgba(94,234,212,0.7)':'rgba(251,113,133,0.6)')),borderColor:byPat.map(c=>c.self?A:'transparent'),borderWidth:byPat.map(c=>c.self?2:0),borderRadius:4}]},
+        options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+            plugins:{legend:{display:false},tooltip:{callbacks:{title:items=>items[0].label,
+                label:ctx=>'  Net P&L: '+(ctx.parsed.x>=0?'+₹':'−₹')+Math.abs(ctx.parsed.x)+' Cr',
+                afterLabel:ctx=>{const c=byPat[ctx.dataIndex];return c.fy+(c.mgn!=null?' · EBITDA '+c.mgn+'%':'');}}}},
+            scales:{x:{grid:GR,ticks:{callback:v=>'₹'+v}},y:{grid:NG,ticks:{font:{size:10},autoSkip:false}}}}
     });
 })();
 
@@ -4091,7 +4042,7 @@ miFill('mi-reform-tbody', miData.reformulations, r => {
 });
 
 /* ── Cap 1 charts: predicted revenue + review velocity ── */
-new Chart('c-mi-predrev',{type:'bar',
+document.getElementById('c-mi-predrev') && new Chart('c-mi-predrev',{type:'bar',
     data:{labels:miData.reviewSales.map(b=>b.brand),
         datasets:[{label:'Predicted ₹Cr',data:miData.reviewSales.map(b=>+(b.reviews*b.ratio*b.asp/1e7).toFixed(1)),backgroundColor:miData.reviewSales.map(miColorFor),borderRadius:4}]},
     options:{responsive:true,maintainAspectRatio:false,
@@ -4103,7 +4054,7 @@ new Chart('c-mi-predrev',{type:'bar',
         scales:{x:{grid:NG,ticks:{font:{size:10}}},y:{grid:GR,ticks:{callback:crore}}}
     }
 });
-new Chart('c-mi-velocity',{type:'bar',
+document.getElementById('c-mi-velocity') && new Chart('c-mi-velocity',{type:'bar',
     data:{labels:miData.reviewSales.map(b=>b.brand),
         datasets:[{label:'Reviews/mo',data:miData.reviewSales.map(b=>b.monthlyReviews),backgroundColor:miData.reviewSales.map(miColorFor),borderRadius:4}]},
     options:{responsive:true,maintainAspectRatio:false,
