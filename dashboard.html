@@ -6,6 +6,7 @@
     <title>mcAFFEINE — CCO Command Center</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -896,6 +897,30 @@
                 gap:8px; font-size:11px;
             }
         }
+        /* ── DATA SOURCES / INGESTION ── */
+        .ds-cfg { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+        .ds-fld { display:flex; flex-direction:column; gap:5px; font-size:11px; color:var(--t2); font-weight:600; }
+        .ds-fld span em { color:var(--t3); font-weight:400; font-style:normal; }
+        .ds-fld select, .ds-fld input { background:var(--bg-2); border:1px solid var(--border); border-radius:7px; padding:8px 10px; color:var(--t0); font-family:inherit; font-size:12.5px; }
+        .ds-fld select:focus, .ds-fld input:focus { outline:none; border-color:rgba(212,160,94,0.4); }
+        .ds-drop { border:1.5px dashed var(--border-strong); border-radius:14px; padding:32px; text-align:center; cursor:pointer; transition:all var(--t-fast) var(--ease); background:rgba(255,255,255,0.012); }
+        .ds-drop:hover, .ds-drop.over { border-color:rgba(212,160,94,0.5); background:var(--accent-dim); }
+        .ds-drop .icon { width:30px; height:30px; color:var(--accent-l); }
+        .ds-drop-t { font-size:15px; font-weight:600; color:var(--t0); margin-top:10px; }
+        .ds-drop-s { font-size:12px; color:var(--t2); margin-top:4px; }
+        .ds-browse { color:var(--accent-l); cursor:pointer; text-decoration:underline; }
+        .ds-status { font-size:12px; margin-top:10px; min-height:18px; }
+        .ds-status .ok { color:var(--green); } .ds-status .err { color:var(--red); } .ds-status .work { color:var(--yellow); }
+        .ds-map { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; padding:4px 2px; }
+        .ds-map-row { background:var(--bg-2); border:1px solid var(--border); border-radius:8px; padding:9px 11px; }
+        .ds-map-col { font-size:11.5px; color:var(--t1); font-weight:600; margin-bottom:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .ds-map-row select { width:100%; background:var(--bg-3); border:1px solid var(--border); border-radius:6px; padding:5px 7px; color:var(--t0); font-family:inherit; font-size:11.5px; }
+        .ds-actions { display:flex; gap:10px; margin-top:14px; }
+        .ds-btn { padding:9px 16px; border-radius:8px; border:1px solid var(--border-l); background:rgba(255,255,255,0.03); color:var(--t1); font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer; transition:all var(--t-fast); }
+        .ds-btn:hover { color:var(--t0); border-color:var(--border-strong); }
+        .ds-btn-go { background:linear-gradient(180deg,var(--accent),var(--accent-d)); color:#fff; border-color:transparent; }
+        .ds-btn-go:hover { color:#fff; filter:brightness(1.06); }
+        .ds-btn-warn:hover { color:var(--red); border-color:rgba(251,113,133,0.4); }
     </style>
 </head>
 <body>
@@ -956,7 +981,7 @@
     </div>
     <div class="nav-g" style="border-top:1px solid var(--border);margin-top:4px">
         <div class="nav-gl">Config</div>
-        <div class="ni"><span class="nico"><svg class="icon"><use href="#i-settings"/></svg></span> Data Sources</div>
+        <div class="ni" onclick="nav(this,'datasources','Data Sources')"><span class="nico"><svg class="icon"><use href="#i-settings"/></svg></span> Data Sources</div>
         <div class="ni"><span class="nico"><svg class="icon"><use href="#i-user"/></svg></span> Team Access</div>
     </div>
     <div class="sb-foot">
@@ -2155,6 +2180,68 @@
 
         </div>
 
+        <!-- ══════════════════════════════════════
+             DATA SOURCES · PAID-DATA INGESTION (Phase 1 — front-end)
+        ══════════════════════════════════════ -->
+        <div class="module" id="mod-datasources">
+
+            <div class="alert-b">
+                <svg class="icon"><use href="#i-bolt"/></svg> <strong>Paid-data ingestion (Phase 1 · front-end).</strong> Drag a Tracxn / PrivateCircle / MCA export (XLSX · CSV · PDF) below — it parses in-browser (PDF via Firecrawl), you map its columns to the dashboard's fields and confirm. Confirmed rows stage locally + download as JSON. <em>Next:</em> these writes go to Cloudflare D1 (append-only, time-stamped) for history &amp; trends.
+            </div>
+
+            <div class="mg">
+                <div class="mc"><div class="mc-l">Staged Records</div><div class="mc-v" id="ds-stat-rows" style="color:var(--accent-l)">0</div><div class="mc-c neu">confirmed this session</div></div>
+                <div class="mc"><div class="mc-l">Entities Touched</div><div class="mc-v" id="ds-stat-ents" style="color:var(--blue)">0</div><div class="mc-c neu">unique names</div></div>
+                <div class="mc"><div class="mc-l">Last File</div><div class="mc-v" id="ds-stat-file" style="font-size:14px;color:var(--t1)">—</div><div class="mc-c neu" id="ds-stat-type">drop one to begin</div></div>
+                <div class="mc"><div class="mc-l">Store Target</div><div class="mc-v" style="font-size:15px;color:var(--green)">localStorage</div><div class="mc-c neu">→ Cloudflare D1 (next)</div></div>
+            </div>
+
+            <div class="cc" style="margin-bottom:14px">
+                <div class="ds-cfg">
+                    <label class="ds-fld"><span>Dataset</span>
+                        <select id="ds-dataset"><option value="vendors">Vendors &amp; Manufacturers (Sourcing)</option><option value="competitors">Competitors (Market Intel)</option><option value="other">Other</option></select>
+                    </label>
+                    <label class="ds-fld"><span>Source label</span>
+                        <input id="ds-source" type="text" placeholder="e.g. Tracxn export · Jun-2026" />
+                    </label>
+                    <label class="ds-fld"><span>Firecrawl API key <em>(PDF only · stored in this browser)</em></span>
+                        <input id="ds-fckey" type="password" placeholder="fc-…" autocomplete="off" />
+                    </label>
+                </div>
+            </div>
+
+            <div class="ds-drop" id="ds-drop">
+                <svg class="icon"><use href="#i-sparkle"/></svg>
+                <div class="ds-drop-t">Drag &amp; drop a file here</div>
+                <div class="ds-drop-s">XLSX · CSV · PDF — or <span class="ds-browse" id="ds-browse">browse</span></div>
+                <input type="file" id="ds-file" accept=".xlsx,.xls,.csv,.pdf" style="display:none" />
+            </div>
+            <div id="ds-status" class="ds-status"></div>
+
+            <div id="ds-mapwrap" style="display:none">
+                <div class="tbc">
+                    <div class="ch"><div><div class="ct">Map columns → dashboard fields</div><div class="cs">Auto-guessed from headers · set each, then confirm · only mapped columns are stored</div></div><span class="badge ba" id="ds-rowcount">0 rows</span></div>
+                    <div id="ds-map" class="ds-map"></div>
+                </div>
+                <div class="tbc">
+                    <div class="ch"><div><div class="ct">Preview — normalized records</div><div class="cs">First 8 rows as they'll be stored · source + ingest time attach automatically</div></div></div>
+                    <div class="scroll-wrap"><table><thead id="ds-prev-head"></thead><tbody id="ds-prev-body"></tbody></table></div>
+                </div>
+                <div class="ds-actions">
+                    <button class="ds-btn ds-btn-go" id="ds-confirm">Confirm &amp; stage records</button>
+                    <button class="ds-btn" id="ds-cancel">Cancel</button>
+                </div>
+            </div>
+
+            <div class="tbc" id="ds-stagedwrap" style="display:none">
+                <div class="ch"><div><div class="ct">Staged data (this browser)</div><div class="cs">Held in localStorage until the Cloudflare D1 backend is wired · download as JSON anytime</div></div>
+                    <span><button class="ds-btn" id="ds-download">Download JSON</button> <button class="ds-btn ds-btn-warn" id="ds-clear">Clear</button></span>
+                </div>
+                <div class="scroll-wrap"><table><thead><tr><th>Dataset</th><th>Entity</th><th>FY</th><th>Revenue ₹Cr</th><th>EBITDA %</th><th>Source</th><th>Ingested</th></tr></thead><tbody id="ds-staged-body"></tbody></table></div>
+            </div>
+
+        </div><!-- /mod-datasources -->
+
     </div><!-- /content -->
 </main>
 
@@ -2167,6 +2254,7 @@ const mods = {
     comp:   ['mod-comp',   'Market Intelligence'],
     mktg:   ['mod-mktg',   'Marketing Spend & Channel Leverage'],
     social: ['mod-social', 'Social Sentiment & NPD'],
+    datasources: ['mod-datasources', 'Data Sources'],
 };
 function nav(el, k, label) {
     document.querySelectorAll('.ni').forEach(n => n.classList.remove('active'));
@@ -4350,6 +4438,108 @@ hardenTooltips();
 /* Restore the sections we revealed in (1b) for chart sizing. Each canvas keeps the
    dimensions it was built with, so switching tabs/modules now shows it fully drawn. */
 _hiddenAtLoad.forEach(el => { el.style.display = ''; });
+
+/* ════ DATA-SOURCES INGESTION (Phase 1 — front-end; XLSX/CSV in-browser, PDF via Firecrawl) ════
+   Map a dropped file's columns onto the canonical fields below; confirmed rows stage to
+   localStorage('mcafeen.staged'). The Cloudflare D1 backend (append-only, time-stamped) wires next. */
+(function(){
+    const drop=document.getElementById('ds-drop'); if(!drop) return;
+    const $=id=>document.getElementById(id);
+    const FIELDS=[['ignore','— ignore —'],['entity','Entity (name)'],['fy','Fiscal year'],
+        ['revenueCr','Revenue ₹Cr'],['ebitdaMarginPct','EBITDA margin %'],['rocePct','RoCE %'],
+        ['patCr','Net P&L ₹Cr'],['debtorDays','Debtor days'],['fundingUSDm','Funding $M'],
+        ['valuationUSDm','Valuation $M'],['note','Note / source']];
+    const GUESS={entity:['name','entity','company','vendor','supplier','brand','manufacturer'],
+        fy:['fy','year','fiscal','period'],revenueCr:['revenue','turnover','operating revenue','sales','income'],
+        ebitdaMarginPct:['ebitda','margin','opm'],rocePct:['roce','roc','return on capital'],
+        patCr:['pat','profit','net profit','loss','net p'],debtorDays:['debtor','receivable','dso'],
+        fundingUSDm:['funding','raised','capital raised'],valuationUSDm:['valuation','valued'],
+        note:['note','source','remarks','comment']};
+    const guessField=h=>{const k=(h||'').toLowerCase();for(const f in GUESS)if(GUESS[f].some(w=>k.includes(w)))return f;return 'ignore';};
+    const num=v=>{if(v==null||v==='')return null;const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(n)?null:n;};
+    const setStatus=(m,c='')=>{ $('ds-status').innerHTML=`<span class="${c}">${m}</span>`; };
+    let parsed=null;
+
+    async function handleFile(file){
+        if(!file)return;
+        $('ds-stat-file').textContent=file.name.length>22?file.name.slice(0,20)+'…':file.name;
+        const ext=file.name.split('.').pop().toLowerCase();
+        $('ds-stat-type').textContent=ext.toUpperCase()+' · '+Math.round(file.size/1024)+' KB';
+        try{
+            if(ext==='xlsx'||ext==='xls'||ext==='csv'){setStatus('Parsing '+ext.toUpperCase()+'…','work');await parseSheet(file);}
+            else if(ext==='pdf'){setStatus('Sending to Firecrawl /parse…','work');await parsePdf(file);}
+            else{setStatus('Unsupported file type: .'+ext,'err');return;}
+            if(parsed&&parsed.rows.length){renderMapping();setStatus('Parsed '+parsed.rows.length+' rows · '+parsed.columns.length+' columns from '+file.name,'ok');}
+            else setStatus('No tabular rows found in '+file.name,'err');
+        }catch(e){setStatus('Parse failed: '+(e.message||e),'err');}
+    }
+    function parseSheet(file){return new Promise((res,rej)=>{const r=new FileReader();
+        r.onload=e=>{try{const wb=XLSX.read(e.target.result,{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];
+            const rows=XLSX.utils.sheet_to_json(ws,{defval:null});parsed={columns:rows.length?Object.keys(rows[0]):[],rows,file:file.name};res();
+        }catch(err){rej(err);}};r.onerror=()=>rej(new Error('read error'));r.readAsArrayBuffer(file);});}
+    async function parsePdf(file){
+        const key=($('ds-fckey').value||'').trim(); if(!key)throw new Error('paste your Firecrawl API key (PDF only)');
+        const fd=new FormData();fd.append('file',file);
+        // Firecrawl /parse — confirm exact contract vs your account; this call routes via the Worker proxy once the backend is wired (browser CORS will likely require it).
+        let resp; try{resp=await fetch('https://api.firecrawl.dev/v1/parse',{method:'POST',headers:{'Authorization':'Bearer '+key},body:fd});}
+        catch(e){throw new Error('network/CORS blocked — PDF will route via the Cloudflare Worker next ('+e.message+')');}
+        if(!resp.ok)throw new Error('Firecrawl '+resp.status+' — verify key/endpoint (browser CORS may require the Worker proxy)');
+        const data=await resp.json();const md=data.markdown||(data.data&&data.data.markdown)||'';
+        const rows=mdTablesToRows(md); if(!rows.length)throw new Error('Firecrawl returned markdown but no clean table — refine extraction in the backend step');
+        parsed={columns:Object.keys(rows[0]),rows,file:file.name};
+    }
+    function mdTablesToRows(md){const lines=md.split('\n').filter(l=>l.trim().startsWith('|'));if(lines.length<3)return [];
+        const cells=l=>l.split('|').slice(1,-1).map(c=>c.trim());const head=cells(lines[0]);const out=[];
+        for(let i=2;i<lines.length;i++){const c=cells(lines[i]);if(c.length!==head.length)continue;const o={};head.forEach((h,j)=>o[h]=c[j]);out.push(o);}return out;}
+
+    function renderMapping(){
+        $('ds-map').innerHTML=parsed.columns.map((col,i)=>{const g=guessField(col);
+            return `<div class="ds-map-row"><div class="ds-map-col" title="${col}">${col}</div><select data-col="${i}">`+
+                FIELDS.map(f=>`<option value="${f[0]}"${f[0]===g?' selected':''}>${f[1]}</option>`).join('')+`</select></div>`;}).join('');
+        $('ds-map').querySelectorAll('select').forEach(s=>s.addEventListener('change',renderPreview));
+        $('ds-mapwrap').style.display='';renderPreview();
+    }
+    function currentMapping(){const m={};$('ds-map').querySelectorAll('select').forEach(s=>{if(s.value!=='ignore')m[s.value]=parsed.columns[+s.dataset.col];});return m;}
+    function normalizeRows(){const m=currentMapping(),src=($('ds-source').value||parsed.file),ds=$('ds-dataset').value;
+        return parsed.rows.map(r=>{const o={dataset:ds,source:src};
+            if(m.entity)o.entity=r[m.entity];if(m.fy)o.fy=r[m.fy]!=null?String(r[m.fy]):null;
+            ['revenueCr','ebitdaMarginPct','rocePct','patCr','debtorDays','fundingUSDm','valuationUSDm'].forEach(f=>{if(m[f])o[f]=num(r[m[f]]);});
+            if(m.note)o.note=r[m.note];return o;
+        }).filter(o=>o.entity!=null&&String(o.entity).trim()!=='');}
+    function renderPreview(){const rows=normalizeRows();const cols=['entity','fy','revenueCr','ebitdaMarginPct','rocePct','patCr','fundingUSDm','valuationUSDm'];
+        $('ds-prev-head').innerHTML='<tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>';
+        $('ds-prev-body').innerHTML=rows.slice(0,8).map(r=>'<tr>'+cols.map(c=>`<td>${r[c]==null?'<span style="color:var(--t3)">—</span>':r[c]}</td>`).join('')+'</tr>').join('');
+        $('ds-rowcount').textContent=rows.length+' valid rows';}
+
+    const STKEY='mcafeen.staged';
+    const getStaged=()=>{try{return JSON.parse(localStorage.getItem(STKEY)||'[]');}catch(e){return [];}};
+    const setStaged=a=>{try{localStorage.setItem(STKEY,JSON.stringify(a));}catch(e){}};
+    function confirmStage(){const rows=normalizeRows();if(!rows.length){setStatus('Nothing to stage — map an Entity column first','err');return;}
+        const stamp=new Date().toISOString().slice(0,16).replace('T',' ');const staged=getStaged();
+        rows.forEach(r=>{r.ingestedAt=stamp;staged.push(r);});setStaged(staged);
+        $('ds-mapwrap').style.display='none';parsed=null;$('ds-file').value='';setStatus('Staged '+rows.length+' records ✓','ok');renderStaged();}
+    function renderStaged(){const s=getStaged();$('ds-stagedwrap').style.display=s.length?'':'none';
+        $('ds-stat-rows').textContent=s.length;$('ds-stat-ents').textContent=new Set(s.map(r=>r.entity)).size;
+        $('ds-staged-body').innerHTML=s.slice(-40).reverse().map(r=>`<tr><td><span class="badge ${r.dataset==='competitors'?'bp':'bb'}">${r.dataset}</span></td>`+
+            `<td class="fw">${r.entity}</td><td>${r.fy||'—'}</td><td>${r.revenueCr!=null?'₹'+r.revenueCr:'—'}</td>`+
+            `<td>${r.ebitdaMarginPct!=null?r.ebitdaMarginPct+'%':'—'}</td><td style="color:var(--t2);font-size:11px">${r.source||'—'}</td>`+
+            `<td style="color:var(--t2);font-size:11px">${r.ingestedAt||''}</td></tr>`).join('');}
+
+    drop.addEventListener('click',()=>$('ds-file').click());
+    $('ds-browse').addEventListener('click',e=>{e.stopPropagation();$('ds-file').click();});
+    $('ds-file').addEventListener('change',e=>handleFile(e.target.files[0]));
+    ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+    ['dragleave'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+    drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');handleFile(e.dataTransfer.files[0]);});
+    $('ds-confirm').addEventListener('click',confirmStage);
+    $('ds-cancel').addEventListener('click',()=>{$('ds-mapwrap').style.display='none';parsed=null;$('ds-file').value='';setStatus('');});
+    $('ds-fckey').addEventListener('change',e=>{try{localStorage.setItem('mcafeen.fckey',e.target.value);}catch(_){}});
+    try{$('ds-fckey').value=localStorage.getItem('mcafeen.fckey')||'';}catch(_){}
+    $('ds-download').addEventListener('click',()=>{const b=new Blob([JSON.stringify(getStaged(),null,2)],{type:'application/json'});
+        const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mcafeen-staged-data.json';a.click();});
+    $('ds-clear').addEventListener('click',()=>{if(confirm('Clear all staged records?')){setStaged([]);renderStaged();}});
+    renderStaged();
+})();
 
 /* Gate the not-yet-live tabs behind Coming-Soon overlays + wire the Preview toggle.
    Runs last: every chart is built & revealed, so capped/locked modules keep correct
