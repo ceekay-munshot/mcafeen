@@ -11,7 +11,7 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "mcafeen-data"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "62f2c93a-453c-47fd-9f74-255c5a22d83d"
 migrations_dir = "migrations"
 
 # R2 — raw dropped-file archive (audit trail). Create with `wrangler r2 bucket create mcafeen-raw-files`.
