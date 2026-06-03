@@ -1,0 +1,20 @@
+# Cloudflare Pages config for the mcAFFEINE dashboard + ingestion Functions.
+# Production bindings can also be set in the Pages dashboard (Settings → Functions / Variables).
+# The Firecrawl key is a SECRET set in the dashboard (Settings → Variables and Secrets) as
+# FIRECRAWL_PARSE — it is intentionally NOT declared here and must never be committed.
+
+name = "mcafeen"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "dist"
+
+# D1 — structured, append-only fact store. Fill database_id after `wrangler d1 create mcafeen-data`.
+[[d1_databases]]
+binding = "DB"
+database_name = "mcafeen-data"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# R2 — raw dropped-file archive (audit trail). Create with `wrangler r2 bucket create mcafeen-raw-files`.
+[[r2_buckets]]
+binding = "RAW_FILES"
+bucket_name = "mcafeen-raw-files"

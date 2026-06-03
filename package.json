@@ -4,6 +4,11 @@
   "private": true,
   "description": "mcAFFEINE CCO Command Center — static dashboard",
   "scripts": {
-    "build": "mkdir -p dist && sed \"s/__BUILD_SHA__/${CF_PAGES_COMMIT_SHA:-local}/g\" dashboard.html > dist/index.html && cp dist/index.html dist/dashboard.html && cp _headers dist/ 2>/dev/null || true"
+    "build": "mkdir -p dist && sed \"s/__BUILD_SHA__/${CF_PAGES_COMMIT_SHA:-local}/g\" dashboard.html > dist/index.html && cp dist/index.html dist/dashboard.html && cp _headers dist/ 2>/dev/null || true",
+    "pages:dev": "npm run build && wrangler pages dev dist",
+    "db:create": "wrangler d1 create mcafeen-data",
+    "db:migrate": "wrangler d1 migrations apply mcafeen-data --remote",
+    "db:migrate:local": "wrangler d1 migrations apply mcafeen-data --local",
+    "r2:create": "wrangler r2 bucket create mcafeen-raw-files"
   }
 }

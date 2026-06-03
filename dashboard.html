@@ -903,6 +903,7 @@
         .ds-fld span em { color:var(--t3); font-weight:400; font-style:normal; }
         .ds-fld select, .ds-fld input { background:var(--bg-2); border:1px solid var(--border); border-radius:7px; padding:8px 10px; color:var(--t0); font-family:inherit; font-size:12.5px; }
         .ds-fld select:focus, .ds-fld input:focus { outline:none; border-color:rgba(212,160,94,0.4); }
+        .ds-backend { background:var(--bg-2); border:1px solid var(--border); border-radius:7px; padding:8px 10px; font-size:12px; font-weight:600; color:var(--t2); }
         .ds-drop { border:1.5px dashed var(--border-strong); border-radius:14px; padding:32px; text-align:center; cursor:pointer; transition:all var(--t-fast) var(--ease); background:rgba(255,255,255,0.012); }
         .ds-drop:hover, .ds-drop.over { border-color:rgba(212,160,94,0.5); background:var(--accent-dim); }
         .ds-drop .icon { width:30px; height:30px; color:var(--accent-l); }
@@ -984,7 +985,6 @@
     </div>
     <div class="sb-foot">
         <div><span class="dot-live"></span>Sources: Public filings · Entrackr · Site</div>
-        <div style="margin-top:3px">As of May 28, 2026 · build <span id="build-stamp">__BUILD_SHA__</span></div>
     </div>
 </aside>
 
@@ -2191,7 +2191,7 @@
                 <div class="mc"><div class="mc-l">Staged Records</div><div class="mc-v" id="ds-stat-rows" style="color:var(--accent-l)">0</div><div class="mc-c neu">confirmed this session</div></div>
                 <div class="mc"><div class="mc-l">Entities Touched</div><div class="mc-v" id="ds-stat-ents" style="color:var(--blue)">0</div><div class="mc-c neu">unique names</div></div>
                 <div class="mc"><div class="mc-l">Last File</div><div class="mc-v" id="ds-stat-file" style="font-size:14px;color:var(--t1)">—</div><div class="mc-c neu" id="ds-stat-type">drop one to begin</div></div>
-                <div class="mc"><div class="mc-l">Store Target</div><div class="mc-v" style="font-size:15px;color:var(--green)">localStorage</div><div class="mc-c neu">→ Cloudflare D1 (next)</div></div>
+                <div class="mc"><div class="mc-l">Store Target</div><div class="mc-v" id="ds-stat-store" style="font-size:15px;color:var(--accent-l)">checking…</div><div class="mc-c neu">D1 when deployed · localStorage offline</div></div>
             </div>
 
             <div class="cc" style="margin-bottom:14px">
@@ -2202,8 +2202,8 @@
                     <label class="ds-fld"><span>Source label</span>
                         <input id="ds-source" type="text" placeholder="e.g. Tracxn export · Jun-2026" />
                     </label>
-                    <label class="ds-fld"><span>Firecrawl API key <em>(PDF only · stored in this browser)</em></span>
-                        <input id="ds-fckey" type="password" placeholder="fc-…" autocomplete="off" />
+                    <label class="ds-fld"><span>Backend <em>(PDF + persistence run server-side)</em></span>
+                        <div id="ds-backend" class="ds-backend">checking…</div>
                     </label>
                 </div>
             </div>
@@ -2232,10 +2232,10 @@
             </div>
 
             <div class="tbc" id="ds-stagedwrap" style="display:none">
-                <div class="ch"><div><div class="ct">Staged data (this browser)</div><div class="cs">Held in localStorage until the Cloudflare D1 backend is wired · download as JSON anytime</div></div>
-                    <span><button class="ds-btn" id="ds-download">Download JSON</button> <button class="ds-btn ds-btn-warn" id="ds-clear">Clear</button></span>
+                <div class="ch"><div><div class="ct" id="ds-staged-title">Staged data (this browser)</div><div class="cs" id="ds-staged-sub">Held in localStorage until written to D1 · download as JSON anytime</div></div>
+                    <span id="ds-local-btns"><button class="ds-btn" id="ds-download">Download JSON</button> <button class="ds-btn ds-btn-warn" id="ds-clear">Clear</button></span>
                 </div>
-                <div class="scroll-wrap"><table><thead><tr><th>Dataset</th><th>Entity</th><th>FY</th><th>Revenue ₹Cr</th><th>EBITDA %</th><th>Source</th><th>Ingested</th></tr></thead><tbody id="ds-staged-body"></tbody></table></div>
+                <div class="scroll-wrap"><table><thead id="ds-staged-head"></thead><tbody id="ds-staged-body"></tbody></table></div>
             </div>
 
         </div><!-- /mod-datasources -->
@@ -4456,7 +4456,7 @@ _hiddenAtLoad.forEach(el => { el.style.display = ''; });
     const guessField=h=>{const k=(h||'').toLowerCase();for(const f in GUESS)if(GUESS[f].some(w=>k.includes(w)))return f;return 'ignore';};
     const num=v=>{if(v==null||v==='')return null;const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(n)?null:n;};
     const setStatus=(m,c='')=>{ $('ds-status').innerHTML=`<span class="${c}">${m}</span>`; };
-    let parsed=null;
+    let parsed=null, backend=false;
 
     async function handleFile(file){
         if(!file)return;
@@ -4476,15 +4476,16 @@ _hiddenAtLoad.forEach(el => { el.style.display = ''; });
             const rows=XLSX.utils.sheet_to_json(ws,{defval:null});parsed={columns:rows.length?Object.keys(rows[0]):[],rows,file:file.name};res();
         }catch(err){rej(err);}};r.onerror=()=>rej(new Error('read error'));r.readAsArrayBuffer(file);});}
     async function parsePdf(file){
-        const key=($('ds-fckey').value||'').trim(); if(!key)throw new Error('paste your Firecrawl API key (PDF only)');
+        // PDF parsing runs server-side (/api/parse/pdf → Firecrawl with env.FIRECRAWL_PARSE). The key never reaches the browser.
+        if(!backend)throw new Error('PDF needs the backend — deploy the Pages Functions (XLSX/CSV parse offline)');
         const fd=new FormData();fd.append('file',file);
-        // Firecrawl /parse — confirm exact contract vs your account; this call routes via the Worker proxy once the backend is wired (browser CORS will likely require it).
-        let resp; try{resp=await fetch('https://api.firecrawl.dev/v1/parse',{method:'POST',headers:{'Authorization':'Bearer '+key},body:fd});}
-        catch(e){throw new Error('network/CORS blocked — PDF will route via the Cloudflare Worker next ('+e.message+')');}
-        if(!resp.ok)throw new Error('Firecrawl '+resp.status+' — verify key/endpoint (browser CORS may require the Worker proxy)');
-        const data=await resp.json();const md=data.markdown||(data.data&&data.data.markdown)||'';
-        const rows=mdTablesToRows(md); if(!rows.length)throw new Error('Firecrawl returned markdown but no clean table — refine extraction in the backend step');
-        parsed={columns:Object.keys(rows[0]),rows,file:file.name};
+        let resp; try{resp=await fetch('/api/parse/pdf',{method:'POST',body:fd});}
+        catch(e){throw new Error('backend unreachable: '+e.message);}
+        if(!resp.ok){const t=await resp.text().catch(()=> '');throw new Error('PDF parse failed ('+resp.status+') '+t.slice(0,160));}
+        const data=await resp.json();
+        const rows=(data.rows&&data.rows.length)?data.rows:mdTablesToRows(data.markdown||'');
+        if(!rows.length)throw new Error('No table found in the PDF — check the file or refine extraction');
+        parsed={columns:Object.keys(rows[0]),rows,file:file.name,rawFile:data.r2Key?{fileName:data.fileName,contentType:data.contentType,r2Key:data.r2Key}:null};
     }
     function mdTablesToRows(md){const lines=md.split('\n').filter(l=>l.trim().startsWith('|'));if(lines.length<3)return [];
         const cells=l=>l.split('|').slice(1,-1).map(c=>c.trim());const head=cells(lines[0]);const out=[];
@@ -4512,16 +4513,66 @@ _hiddenAtLoad.forEach(el => { el.style.display = ''; });
     const STKEY='mcafeen.staged';
     const getStaged=()=>{try{return JSON.parse(localStorage.getItem(STKEY)||'[]');}catch(e){return [];}};
     const setStaged=a=>{try{localStorage.setItem(STKEY,JSON.stringify(a));}catch(e){}};
-    function confirmStage(){const rows=normalizeRows();if(!rows.length){setStatus('Nothing to stage — map an Entity column first','err');return;}
+    async function confirmStage(){const rows=normalizeRows();if(!rows.length){setStatus('Nothing to stage — map an Entity column first','err');return;}
+        if(backend){
+            try{
+                const payload={records:rows,fileName:(parsed&&parsed.file)||null,rawFile:(parsed&&parsed.rawFile)||null};
+                const resp=await fetch('/api/ingest/records',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+                if(!resp.ok)throw new Error('HTTP '+resp.status);
+                const r=await resp.json();
+                $('ds-mapwrap').style.display='none';parsed=null;$('ds-file').value='';
+                setStatus('Saved to Cloudflare D1 ✓ — '+r.facts+' facts from '+r.records+' records (run #'+r.runId+')','ok');
+                renderStaged();return;
+            }catch(e){setStatus('D1 write failed ('+e.message+') — staged locally instead','err');}
+        }
         const stamp=new Date().toISOString().slice(0,16).replace('T',' ');const staged=getStaged();
         rows.forEach(r=>{r.ingestedAt=stamp;staged.push(r);});setStaged(staged);
-        $('ds-mapwrap').style.display='none';parsed=null;$('ds-file').value='';setStatus('Staged '+rows.length+' records ✓','ok');renderStaged();}
-    function renderStaged(){const s=getStaged();$('ds-stagedwrap').style.display=s.length?'':'none';
+        $('ds-mapwrap').style.display='none';parsed=null;$('ds-file').value='';setStatus('Staged '+rows.length+' records locally ✓','ok');renderStaged();}
+    async function renderStaged(){
+        if(backend){
+            try{
+                const [er,rr]=await Promise.all([fetch('/api/entities').then(r=>r.json()),fetch('/api/ingestion-runs').then(r=>r.json())]);
+                const runs=rr.runs||[];
+                $('ds-stat-ents').textContent=(er.entities||[]).length;
+                $('ds-stat-rows').textContent=runs.reduce((s,x)=>s+(x.fact_count||0),0);
+                $('ds-staged-title').textContent='Ingested to Cloudflare D1';
+                $('ds-staged-sub').textContent='Append-only ingestion runs · newest first';
+                $('ds-local-btns').style.display='none';
+                $('ds-staged-head').innerHTML='<tr><th>Dataset</th><th>Source</th><th>File</th><th>Records</th><th>Facts</th><th>Raw</th><th>When</th></tr>';
+                $('ds-staged-body').innerHTML=runs.slice(0,40).map(x=>`<tr><td><span class="badge ${x.dataset==='competitors'?'bp':'bb'}">${x.dataset||'—'}</span></td>`+
+                    `<td class="fw">${x.source||'—'}</td><td style="color:var(--t2)">${x.file_name||'—'}</td><td>${x.record_count}</td>`+
+                    `<td class="fw">${x.fact_count}</td><td>${x.raw_files||0}</td>`+
+                    `<td style="color:var(--t2);font-size:11px">${(x.created_at||'').slice(0,16).replace('T',' ')}</td></tr>`).join('');
+                $('ds-stagedwrap').style.display=runs.length?'':'none';return;
+            }catch(e){/* fall through to local view */}
+        }
+        const s=getStaged();$('ds-stagedwrap').style.display=s.length?'':'none';
         $('ds-stat-rows').textContent=s.length;$('ds-stat-ents').textContent=new Set(s.map(r=>r.entity)).size;
+        $('ds-staged-title').textContent='Staged data (this browser)';
+        $('ds-staged-sub').textContent='Held in localStorage until written to D1 · download as JSON anytime';
+        $('ds-local-btns').style.display='';
+        $('ds-staged-head').innerHTML='<tr><th>Dataset</th><th>Entity</th><th>FY</th><th>Revenue ₹Cr</th><th>EBITDA %</th><th>Source</th><th>Ingested</th></tr>';
         $('ds-staged-body').innerHTML=s.slice(-40).reverse().map(r=>`<tr><td><span class="badge ${r.dataset==='competitors'?'bp':'bb'}">${r.dataset}</span></td>`+
             `<td class="fw">${r.entity}</td><td>${r.fy||'—'}</td><td>${r.revenueCr!=null?'₹'+r.revenueCr:'—'}</td>`+
             `<td>${r.ebitdaMarginPct!=null?r.ebitdaMarginPct+'%':'—'}</td><td style="color:var(--t2);font-size:11px">${r.source||'—'}</td>`+
             `<td style="color:var(--t2);font-size:11px">${r.ingestedAt||''}</td></tr>`).join('');}
+    async function checkBackend(){
+        try{const h=await fetch('/api/health',{cache:'no-store'}).then(r=>r.ok?r.json():null);
+            backend=!!(h&&h.bindings&&h.bindings.d1);updateBackendStatus(h);}
+        catch(e){backend=false;updateBackendStatus(null);}
+        renderStaged();
+    }
+    function updateBackendStatus(h){
+        const el=$('ds-backend'),tgt=$('ds-stat-store');
+        if(backend){
+            const noKey=h&&h.bindings&&!h.bindings.firecrawl;
+            el.innerHTML='<span style="color:var(--green)">● Connected · Cloudflare D1</span>'+(noKey?' <span style="color:var(--yellow)">· PDF key missing</span>':'');
+            if(tgt){tgt.textContent='Cloudflare D1';tgt.style.color='var(--green)';}
+        }else{
+            el.innerHTML='<span style="color:var(--yellow)">○ Local fallback (localStorage)</span>';
+            if(tgt){tgt.textContent='localStorage';tgt.style.color='var(--accent-l)';}
+        }
+    }
 
     drop.addEventListener('click',()=>$('ds-file').click());
     $('ds-browse').addEventListener('click',e=>{e.stopPropagation();$('ds-file').click();});
@@ -4531,12 +4582,11 @@ _hiddenAtLoad.forEach(el => { el.style.display = ''; });
     drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');handleFile(e.dataTransfer.files[0]);});
     $('ds-confirm').addEventListener('click',confirmStage);
     $('ds-cancel').addEventListener('click',()=>{$('ds-mapwrap').style.display='none';parsed=null;$('ds-file').value='';setStatus('');});
-    $('ds-fckey').addEventListener('change',e=>{try{localStorage.setItem('mcafeen.fckey',e.target.value);}catch(_){}});
-    try{$('ds-fckey').value=localStorage.getItem('mcafeen.fckey')||'';}catch(_){}
+    try{localStorage.removeItem('mcafeen.fckey');}catch(_){}  // Firecrawl key is server-side now (env.FIRECRAWL_PARSE) — never in the browser
     $('ds-download').addEventListener('click',()=>{const b=new Blob([JSON.stringify(getStaged(),null,2)],{type:'application/json'});
         const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mcafeen-staged-data.json';a.click();});
     $('ds-clear').addEventListener('click',()=>{if(confirm('Clear all staged records?')){setStaged([]);renderStaged();}});
-    renderStaged();
+    checkBackend();
 })();
 
 /* Gate the not-yet-live tabs behind Coming-Soon overlays + wire the Preview toggle.
