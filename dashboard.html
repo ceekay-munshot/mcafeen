@@ -304,6 +304,7 @@
         .bp { background:var(--pd); color:var(--purple); border-color:rgba(181,164,245,0.22); }
         .ba { background:var(--accent-dim); color:var(--accent-l); border-color:rgba(212,160,94,0.30); }
         .bt { background:var(--td2); color:var(--teal); border-color:rgba(77,212,190,0.22); }
+        .bn { background:rgba(122,122,150,0.14); color:var(--t2); border-color:rgba(122,122,150,0.26); }
 
         /* ── ALERTS ── */
         .alert-r, .alert-a, .alert-g, .alert-b {
@@ -359,6 +360,77 @@
         /* ── MODULE VISIBILITY ── */
         .module { display:none; }
         .module.active { display:block; }
+
+        /* ── COMING-SOON LOCKS & PREVIEW ──────────────────────────────
+           A locked module / sub-tab is height-capped and covered by a
+           frosted "Coming Soon" overlay; its dummy data stays in the DOM,
+           just hidden. The 🔓 toggle in the top bar adds body.preview to
+           reveal everything so the build team can see each layout. */
+        .is-locked { position:relative; min-height:440px; max-height:560px; overflow:hidden; }
+        .is-locked > .lock-overlay { display:flex; }
+        body.preview .is-locked { max-height:none; overflow:visible; }
+        body.preview .is-locked > .lock-overlay { display:none; }
+
+        .lock-overlay {
+            position:absolute; inset:0; z-index:7; display:none;
+            align-items:center; justify-content:center; padding:30px;
+            background:
+                radial-gradient(130% 90% at 50% -10%, rgba(212,160,94,0.08), transparent 55%),
+                rgba(9,9,15,0.66);
+            backdrop-filter:blur(11px) saturate(118%);
+            -webkit-backdrop-filter:blur(11px) saturate(118%);
+            border-radius:12px;
+            animation:fadeIn 320ms var(--ease-out);
+        }
+        .lock-card { text-align:center; max-width:430px; }
+        .lock-badge {
+            width:62px; height:62px; border-radius:50%; margin:0 auto 18px;
+            display:flex; align-items:center; justify-content:center;
+            color:var(--accent-l);
+            background:linear-gradient(135deg, rgba(212,160,94,0.24), rgba(212,160,94,0.05));
+            border:1px solid rgba(212,160,94,0.36);
+            box-shadow:var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+        .lock-badge .icon { width:26px; height:26px; stroke-width:1.6; }
+        .lock-title { font-size:17px; font-weight:700; color:var(--t0); letter-spacing:-0.01em; }
+        .lock-sub { font-size:12.5px; color:var(--t2); margin-top:9px; line-height:1.6; }
+        .lock-sub b { color:var(--t1); font-weight:600; }
+        .lock-pill {
+            display:inline-flex; align-items:center; gap:6px; margin-top:18px;
+            font-size:9.5px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase;
+            color:var(--accent-l); background:var(--accent-dim);
+            border:1px solid rgba(212,160,94,0.28); padding:6px 13px; border-radius:999px;
+        }
+        .lock-pill .icon { width:12px; height:12px; }
+
+        /* lock glyph on locked nav items + sub-tabs */
+        .ni-lock { margin-left:auto; display:inline-flex; color:var(--t3); transition:color var(--t-fast); }
+        .ni-lock .icon { width:13px; height:13px; }
+        .ni.locked { color:var(--t2); }
+        body.preview .ni.locked .ni-lock, body.preview .subtab.locked .st-lock { color:var(--accent); }
+        .subtab.locked { opacity:0.72; }
+        .st-lock { display:inline-flex; margin-left:5px; color:var(--t3); }
+        .st-lock .icon { width:11px; height:11px; }
+
+        /* top-bar preview toggle */
+        .lock-toggle {
+            display:inline-flex; align-items:center; gap:8px;
+            padding:6px 12px 6px 10px; border-radius:8px; cursor:pointer;
+            font-size:11px; font-weight:600; font-family:inherit; letter-spacing:0.2px;
+            color:var(--t1); background:rgba(255,255,255,0.02);
+            border:1px solid var(--border); user-select:none;
+            transition:all var(--t-fast) var(--ease);
+        }
+        .lock-toggle:hover { color:var(--t0); border-color:var(--border-l); background:rgba(255,255,255,0.04); }
+        .lock-toggle .icon { width:14px; height:14px; }
+        .lt-dot { width:7px; height:7px; border-radius:50%; background:var(--t3); transition:all var(--t-fast); }
+        .lock-toggle .lt-off, .lock-toggle .lt-on { align-items:center; gap:6px; }
+        .lock-toggle .lt-off { display:inline-flex; }
+        .lock-toggle .lt-on  { display:none; }
+        body.preview .lock-toggle { color:var(--accent-l); border-color:rgba(212,160,94,0.4); background:var(--accent-dim); }
+        body.preview .lock-toggle .lt-dot { background:var(--green); box-shadow:0 0 8px rgba(94,234,212,0.7); }
+        body.preview .lock-toggle .lt-off { display:none; }
+        body.preview .lock-toggle .lt-on  { display:inline-flex; }
 
         /* ── SECTION ── */
         .sh { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
@@ -897,6 +969,11 @@
 <main class="main">
     <header class="topbar">
         <div class="tb-title" id="tb-title">P&amp;L &amp; Cash Flow</div>
+        <button class="lock-toggle" id="lockToggle" onclick="togglePreview()" title="Reveal the dummy data behind locked tabs — for build preview only">
+            <span class="lt-dot"></span>
+            <span class="lt-off"><svg class="icon"><use href="#i-lock"/></svg>Locked</span>
+            <span class="lt-on"><svg class="icon"><use href="#i-eye"/></svg>Preview</span>
+        </button>
         <div class="date-strip">
             <button class="db">FY23</button>
             <button class="db">FY24</button>
@@ -1191,7 +1268,7 @@
 
             <!-- SUB-TAB NAV -->
             <div class="subtab-nav">
-                <button class="subtab active" onclick="setSubTab(this,'srcMfr')"><svg class="icon"><use href="#i-coin"/></svg>Manufacturer Health</button>
+                <button class="subtab active" onclick="setSubTab(this,'srcMfr')"><svg class="icon"><use href="#i-coin"/></svg>Financial Health</button>
                 <button class="subtab" onclick="setSubTab(this,'srcTerms')"><svg class="icon"><use href="#i-target"/></svg>Payment Terms Arbitrage</button>
                 <button class="subtab" onclick="setSubTab(this,'srcRate')"><svg class="icon"><use href="#i-beaker"/></svg>Rate Cards → FG</button>
                 <button class="subtab" onclick="setSubTab(this,'srcSpot')"><svg class="icon"><use href="#i-tag"/></svg>Global Spot Prices</button>
@@ -1200,76 +1277,43 @@
             <!-- ═══ SUB-PANE: MANUFACTURER HEALTH ═══ -->
             <div class="subpane active" id="sp-srcMfr">
 
-                <div class="mg">
-                    <div class="mc">
-                        <div class="mc-l">Manufacturers Tracked</div>
-                        <div class="mc-v" style="color:var(--accent-l)">5</div>
-                        <div class="mc-c neu">RM · PM · contract manufacturers</div>
-                    </div>
-                    <div class="mc">
-                        <div class="mc-l">Net-Cash-Rich Partners</div>
-                        <div class="mc-v" style="color:var(--green)">2 of 5</div>
-                        <div class="mc-c pos">Net cash &gt; ₹100 Cr · push +5–7 days</div>
-                    </div>
-                    <div class="mc">
-                        <div class="mc-l">Avg Inventory Days Held</div>
-                        <div class="mc-v" style="color:var(--yellow)">67d</div>
-                        <div class="mc-c neu">WC-advance pushback basis</div>
-                    </div>
-                    <div class="mc">
-                        <div class="mc-l">Avg Negotiation Headroom</div>
-                        <div class="mc-v" style="color:var(--green)">+14d</div>
-                        <div class="mc-c pos">Receivable − payable across partners</div>
-                    </div>
-                </div>
+                <div class="mg" id="vmh-kpis"><!-- KPIs filled by renderVMH --></div>
 
                 <div class="tc">
                     <div class="cc">
-                        <div class="ct">Manufacturer Financial Health — FY25 Revenue vs EBITDA</div>
-                        <div class="cs">5-yr financials (FY21–FY25) · illustrative · PrivateCircle / Tracxn proxy</div>
-                        <div class="cw"><canvas id="c-src-health" height="210"></canvas></div>
+                        <div class="ct">Disclosed Revenue by Supplier — latest filed FY</div>
+                        <div class="cs">Real MCA / exchange filings · Givaudan excluded as global outlier · ₹ Cr &nbsp; <span style="color:rgb(181,164,245)">■</span> Mfr <span style="color:rgb(122,162,247)">■</span> RM <span style="color:rgb(77,212,190)">■</span> PM</div>
+                        <div class="cw"><canvas id="c-vmh-rev" height="420"></canvas></div>
                     </div>
                     <div class="cc">
-                        <div class="ct">Net Cash → Payable-Days Headroom</div>
-                        <div class="cs">"Meaty bank" balance = room to push terms without hard negotiation</div>
-                        <div class="cw"><canvas id="c-src-headroom" height="210"></canvas></div>
+                        <div class="ct">Financial Disclosure Coverage</div>
+                        <div class="cs">How transparent the 44-supplier base actually is</div>
+                        <div class="cw"><canvas id="c-vmh-cov" height="420"></canvas></div>
                     </div>
                 </div>
 
-                <div class="alert-a">
-                    <svg class="icon"><use href="#i-coin"/></svg> <strong>Inventory-days pushback:</strong> most partners hold 60+ days of inventory yet may demand working-capital advances for "non-moving" RM. Their own standard inventory cover is the counter-argument — reject 30/60-day prepay requests.
-                </div>
-
-                <div class="tbc">
-                    <div class="ch">
-                        <div>
-                            <div class="ct">Manufacturer Financial Health &amp; Inventory</div>
-                            <div class="cs">ROCE + net cash → negotiation headroom · inventory days → WC-advance pushback</div>
-                        </div>
-                        <span class="badge ba">Illustrative · 5-yr filings proxy</span>
-                    </div>
-                    <div class="scroll-wrap">
-                        <table>
-                            <thead><tr><th>Manufacturer</th><th>FG / Materials</th><th>mcA Spend ₹Cr</th><th>ROCE %</th><th>Net Cash ₹Cr</th><th>Inventory Days</th><th>Headroom</th><th>WC-Advance Pushback</th></tr></thead>
-                            <tbody id="src-mfr-tbody"><!-- populated by JS --></tbody>
-                        </table>
-                    </div>
+                <div class="insight">
+                    <svg class="icon"><use href="#i-bulb"/></svg> <strong>Where the leverage is:</strong> only <strong>EPL</strong> (listed · 18% RoCE · 67 debtor days) and <strong>Manjushree</strong> (12% RoCE · 15.5% EBITDA margin) file full financials — both robust, cash-generative balance sheets, i.e. real room to push for extended terms or better rates. But <strong>~50% of the base</strong> (small private CMs, traders, proprietorships) files nothing public; for the strategic ones — Printotech, Radcom, Valuetree — a Tracxn / PrivateCircle / MCA pull or a direct financial ask is the next step. Gaps are flagged, never estimated.
                 </div>
 
                 <div class="tbc">
                     <div class="ch">
                         <div>
-                            <div class="ct">Vendor Benchmarking — 20 Suppliers Sorted by ROC</div>
-                            <div class="cs">Real Indian RM, PM &amp; contract vendors · illustrative financials · "Negotiation Room: High" auto-flagged when ROC &gt; 30%</div>
+                            <div class="ct">Vendor &amp; Manufacturer Financial Health — full register</div>
+                            <div class="cs">44 suppliers · real figures where publicly filed · "—" = not disclosed · hover a row for the source</div>
                         </div>
-                        <span class="badge ba">Illustrative financials</span>
+                        <span class="badge bg">Real data · filings-sourced</span>
                     </div>
                     <div class="scroll-wrap">
                         <table>
-                            <thead><tr><th>Vendor</th><th>Category Supplied</th><th>mcA Spend ₹Cr</th><th>Reported Rev ₹Cr</th><th>Working Capital ₹Cr</th><th>ROC %</th><th>Negotiation Room</th></tr></thead>
-                            <tbody id="mfr-tbody"><!-- populated by JS --></tbody>
+                            <thead><tr><th>Supplier</th><th>Type</th><th>Supplies</th><th>Status</th><th>FY</th><th>Revenue ₹Cr</th><th>EBITDA %</th><th>RoCE %</th><th>Debtor Days</th><th>Coverage</th></tr></thead>
+                            <tbody id="vmh-tbody"><!-- populated by renderVMH --></tbody>
                         </table>
                     </div>
+                </div>
+
+                <div class="alert-a" style="margin-top:14px">
+                    <svg class="icon"><use href="#i-bulb"/></svg> <strong>Competitor-parallel view (planned):</strong> which competitors — Mamaearth, Plum, Minimalist, The Derma Co — share these vendors and on what terms. That needs vendor–customer linkage data (not in public filings); flagged as the next layer for this module.
                 </div>
 
             </div><!-- /sp-srcMfr -->
@@ -2682,6 +2726,78 @@ function setSubTab(btn, key){
     resizeVisibleCharts();
 }
 
+/* ══════════════════════════════════════════════════════════════════
+   🔒 COMING-SOON LOCKS
+   Flip a flag to `false` the moment a tab is wired to live data.
+     • a module `locked:true` → the whole left-nav module is gated.
+     • a sub-key `:true`      → that sub-tab is gated inside an OPEN module.
+   The 🔓 Preview toggle (top bar) reveals ALL dummy data without touching
+   this config — purely so you can see how each tab is laid out.
+   Live now: Sourcing & COGS (key RMs, PMs, manufacturers, vendors).
+   ══════════════════════════════════════════════════════════════════ */
+const LOCKS = {
+    pl:       { locked:true,  subs:{ overview:true, cogs:true, fulfil:true, recon:true } },
+    sourcing: { locked:false, subs:{ srcMfr:false, srcTerms:true, srcRate:true, srcSpot:true } },
+    channels: { locked:true,  subs:{ chDeliv:true, chMkt:true, chSku:true } },
+    comp:     { locked:true,  subs:{ miLandscape:true, miProxies:true, miCapTable:true, miMktg:true } },
+    mktg:     { locked:true,  subs:{} },
+    social:   { locked:true,  subs:{} },
+};
+
+function lockOverlayEl(name){
+    const d = document.createElement('div');
+    d.className = 'lock-overlay';
+    d.innerHTML =
+        '<div class="lock-card">' +
+            '<div class="lock-badge"><svg class="icon"><use href="#i-lock"/></svg></div>' +
+            '<div class="lock-title">Coming Soon</div>' +
+            '<div class="lock-sub"><b>' + name + '</b> is being wired to live data.<br>Opening step by step.</div>' +
+            '<div class="lock-pill"><svg class="icon"><use href="#i-eye"/></svg>Hit Preview to see the layout</div>' +
+        '</div>';
+    return d;
+}
+function _byKey(sel, key){ return document.querySelector(sel + "[onclick*=\"'" + key + "'\"]"); }
+function _subLabel(key){ const b = _byKey('.subtab', key); return b ? b.textContent.trim() : key; }
+function _lockGlyph(cls){ const s = document.createElement('span'); s.className = cls; s.innerHTML = '<svg class="icon"><use href="#i-lock"/></svg>'; return s; }
+
+function initLocks(){
+    Object.keys(LOCKS).forEach(k => {
+        const cfg = LOCKS[k];
+        const mod = mods[k] && document.getElementById(mods[k][0]);
+        if (!mod) return;
+        if (cfg.locked){
+            // whole-module gate
+            mod.classList.add('is-locked');
+            mod.appendChild(lockOverlayEl((mods[k] && mods[k][1]) || k));
+            const ni = _byKey('.ni', k);
+            if (ni && !ni.querySelector('.ni-lock')){ ni.classList.add('locked'); ni.appendChild(_lockGlyph('ni-lock')); }
+        } else {
+            // module open → gate any individually-locked sub-tabs inside it
+            Object.keys(cfg.subs || {}).forEach(sk => {
+                if (!cfg.subs[sk]) return;
+                const pane = document.getElementById('sp-' + sk);
+                if (pane && !pane.querySelector('.lock-overlay')){ pane.classList.add('is-locked'); pane.appendChild(lockOverlayEl(_subLabel(sk))); }
+                const sb = _byKey('.subtab', sk);
+                if (sb && !sb.querySelector('.st-lock')){ sb.classList.add('locked'); sb.appendChild(_lockGlyph('st-lock')); }
+            });
+        }
+    });
+
+    // restore persisted preview state
+    if (localStorage.getItem('mcafeen.preview') === '1') document.body.classList.add('preview');
+
+    // land on the first OPEN module so we never open onto a locked screen
+    const firstOpen = Object.keys(LOCKS).find(k => !LOCKS[k].locked);
+    const openNi = firstOpen && _byKey('.ni', firstOpen);
+    if (openNi) nav(openNi, firstOpen);
+}
+
+function togglePreview(){
+    const on = document.body.classList.toggle('preview');
+    try { localStorage.setItem('mcafeen.preview', on ? '1' : '0'); } catch(e) {}
+    resizeVisibleCharts();   // releasing capped heights reveals charts that need a resize
+}
+
 /* ── S2: MASTER WATERFALL ── */
 const wfSteps = [
     {label:'GMV',         kind:'total',    value:plData.totals.gmv},
@@ -3261,29 +3377,123 @@ new Chart('c-fulfil-abs',{type:'bar',
 /* ════ MODULE 1B — SOURCING & COGS ════ */
 
 /* ── Cap 4+5: Manufacturer health & inventory table ── */
-(function renderSrcMfr(){
-    const tb = document.getElementById('src-mfr-tbody');
+/* ════ OBJ 2 — VENDOR & MANUFACTURER FINANCIAL HEALTH (real, filings-sourced) ════
+   Researched 2026-06-03 · ONLY source-cited figures; null = not publicly filed (never estimated).
+   Full provenance in .claude/vendor_financials_research.json. c = Mfr|RM|PM ·
+   cov = full (rev+margin+RoCE) | rev (revenue only) | none (not public). */
+const VMH = [
+  {n:'Givaudan SA',c:'RM',s:'Fragrances & cosmetic actives · global',st:'Listed',fy:'FY24',rev:69881,mgn:23.8,roce:11.6,dd:null,cov:'full',src:'Givaudan FY24 results · CHF→INR @94.28'},
+  {n:'EPL Limited',c:'PM',s:'Laminated & extruded tubes · global',st:'Listed',fy:'FY26',rev:4763,mgn:20,roce:18,dd:67,cov:'full',src:'screener.in (consolidated)'},
+  {n:'Manjushree Technopack',c:'PM',s:'Rigid plastic · PET bottles · jars · closures',st:'Private',fy:'FY25',rev:2569.8,mgn:15.5,roce:12,dd:null,cov:'full',src:'Tofler / Manjushree AR FY24-25'},
+  {n:'Valuetree Ingredients',c:'RM',s:'BPC specialty-ingredient distributor · IMCD',st:'Subsidiary',fy:'FY23',rev:440,mgn:null,roce:null,dd:null,cov:'rev',src:'IMCD press release / Tofler'},
+  {n:'Northern Aromatics',c:'RM',s:'Fragrances · flavours · essential oils',st:'Private',fy:'FY25',rev:361,mgn:null,roce:null,dd:null,cov:'rev',src:'Tofler / TheCompanyCheck'},
+  {n:'N.G. Electro Products',c:'Mfr',s:'ODM skin · hair · colour · perfumes',st:'Private',fy:'FY25',rev:314,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler (MCA)'},
+  {n:'Cheryl Laboratories',c:'Mfr',s:"Cosmeceutical skin/hair · L'Oréal grp",st:'Subsidiary',fy:'FY25',rev:207,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / L’Oréal Finance'},
+  {n:'AG Poly Packs',c:'PM',s:'PET bottles · jars · PBL tubes · pumps',st:'Private',fy:'FY23',rev:201,mgn:null,roce:null,dd:null,cov:'rev',src:'WhatPackaging / Tofler'},
+  {n:'Kapco International',c:'Mfr',s:'Contract hair · skin · colour · ayurvedic',st:'Private',fy:'FY25',rev:178,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler'},
+  {n:'Radcom Packaging',c:'PM',s:'Rigid plastic packaging · closures',st:'Private',fy:'FY24',rev:148,mgn:null,roce:null,dd:null,cov:'rev',src:'Tofler / Tracxn'},
+  {n:'Anuspa Heritage',c:'Mfr',s:'Private-label soaps & bathing bars',st:'Private',fy:'FY25',rev:87.4,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler'},
+  {n:'Jainam Invamed (ALLMASK)',c:'Mfr',s:'Sheet masks · patches · wipes (OEM)',st:'Private',fy:'FY24',rev:62.4,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / allmask.in'},
+  {n:'Samrvir Biotech',c:'Mfr',s:'Cosmetics · dermaceuticals · personal care',st:'Private',fy:'FY24',rev:53.4,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler'},
+  {n:'Vedic Cosmeceuticals',c:'Mfr',s:'Contract skin · oral · hair · baby',st:'Private',fy:'FY25',rev:38.2,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / vedicskincare.com'},
+  {n:'Ananya Herbal',c:'Mfr',s:'Private-label face · hair · body care',st:'Private',fy:'FY24',rev:31.6,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler'},
+  {n:'Sicon Packs',c:'PM',s:'Self-adhesive labels & packaging',st:'Private',fy:'FY24',rev:30.7,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Zauba'},
+  {n:'Continuity Printers',c:'PM',s:'Industrial packaging / printing',st:'Private',fy:'FY22',rev:23.3,mgn:null,roce:null,dd:null,cov:'rev',src:'TheCompanyCheck / Tofler'},
+  {n:'Takemoto Yohki India',c:'PM',s:'Plastic cosmetic packaging · pumps',st:'Subsidiary',fy:'FY22',rev:15.9,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler'},
+  {n:'Ultra Beauty Care',c:'Mfr',s:'Cosmetic · ayurvedic · baby · oral',st:'Private',fy:'FY25',rev:13.6,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler'},
+  {n:'Kain Cosmeceuticals',c:'Mfr',s:'Skin · colour · sun · hair · baby',st:'Private',fy:'FY25',rev:12.7,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler'},
+  {n:'Purity Polytubes',c:'PM',s:'Laminated / extruded tubes',st:'Private',fy:'FY22',rev:10.8,mgn:null,roce:null,dd:null,cov:'rev',src:'Tofler / Tracxn'},
+  {n:'Prisha Tubes',c:'PM',s:'Laminated / extruded tubes',st:'Private',fy:'FY22',rev:10.4,mgn:null,roce:null,dd:null,cov:'rev',src:'Tofler / Tracxn'},
+  {n:'Printotech Global',c:'PM',s:'Laminated squeeze tubes (ABL/PBL)',st:'Private',fy:'FY25',rev:null,mgn:29.1,roce:null,dd:null,cov:'none',src:'ICRA / TheCompanyCheck · rev range ₹100–150 Cr'},
+  {n:'Pragati Glass & Industries',c:'PM',s:'Glass bottles & jars (cosmetics)',st:'Private',fy:'FY24',rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Tofler — range ₹300–400 Cr (paywalled)'},
+  {n:'Yasham Speciality Ingredients',c:'RM',s:'Specialty-chem distributor (BPC, pharma)',st:'Private',fy:'FY23',rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Tofler — range ₹100–500 Cr (paywalled)'},
+  {n:'Connell Bros (India)',c:'RM',s:'Specialty-chem distributor · Caldic grp',st:'Subsidiary',fy:'FY24',rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Tofler — range >₹500 Cr (paywalled)'},
+  {n:'ARK Chemicals',c:'RM',s:'Specialty-chem distributor (silicones, glycerine)',st:'Private',fy:'FY23',rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Tofler — range ₹100–500 Cr (paywalled)'},
+  {n:'Aelius Pharma',c:'Mfr',s:'Health & cosmetic products (contract)',st:'Private',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Tofler — paywalled, directional only'},
+  {n:'Reve Pharma',c:'Mfr',s:'Ayurvedic + cosmetics contract mfg',st:'Private',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Partnership firm — no public accounts'},
+  {n:'Arovea Formulations',c:'Mfr',s:'Custom cosmetic & derma care · masks',st:'Private',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Tofler — FY23 BS paywalled'},
+  {n:'Zymo Enterprises',c:'Mfr',s:'Private-label cosmetics · toiletries',st:'Private',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Tracxn — registered entity appears dormant'},
+  {n:'Samkin Treasure Molders',c:'PM',s:'PET bottles · jars · closures',st:'Private',fy:'FY22',rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Zauba — sub-₹1 Cr revenue'},
+  {n:'SG Green Tech',c:'RM',s:'PC raw materials · butters · actives',st:'Private',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Incorporated Jul-2025 — no filings yet'},
+  {n:'Nirmaan Cosmetic Hub',c:'RM',s:'Cosmetic chemicals',st:'Private',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Incorporated Mar-2025 — no filings yet'},
+  {n:'P.S. Tea Industries',c:'RM',s:'Tea / coffee extracts (caffeine source)',st:'—',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Proprietorship — no MCA accounts'},
+  {n:'Beeman Pharmaceuticals',c:'RM',s:'API · vitamin · chemical powders (trader)',st:'—',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Proprietorship — unresolved to a CIN'},
+  {n:'United Enterprises',c:'RM',s:'Specialty-chem wholesale trader',st:'—',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Proprietorship — no CIN/financials'},
+  {n:'Kaycee Enterprise',c:'RM',s:'Industrial / specialty chemicals',st:'—',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Multiple Kaycee firms — unresolved'},
+  {n:'Ahmedabad Agency',c:'RM',s:'Cosmetic / chemical RM trading agency',st:'—',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Too generic to resolve to one entity'},
+  {n:'Green Farms',c:'RM',s:'Unresolved (agri traders, not clearly BPC)',st:'—',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'No confident BPC-vendor match'},
+  {n:'Wellnex Ingredients',c:'RM',s:'Cosmetic ingredients (unconfirmed)',st:'—',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'No registered match found'},
+  {n:'Khosla Printers',c:'PM',s:'Rigid / gift boxes · cosmetic cartons',st:'—',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Proprietorship — no CIN'},
+  {n:'Alfa Exports',c:'PM',s:'Packaging / trading (unconfirmed)',st:'—',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Common trade name — unresolved'},
+  {n:'ADF',c:'Mfr',s:'Unresolved',st:'—',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Could not resolve to a BPC manufacturer'}
+];
+
+(function renderVMH(){
+    const tb = document.getElementById('vmh-tbody');
     if (!tb) return;
-    tb.innerHTML = srcData.manufacturers.map(m=>{
-        const lvl = srcHeadroom(m);
-        const hb = {high:'bg',medium:'by',low:'br'}[lvl];
-        const hl = {high:'High · +5–7d',medium:'Medium · +3–5d',low:'Low'}[lvl];
-        const ncColor = m.netCash>120?'var(--green)':m.netCash>50?'var(--yellow)':'var(--t1)';
-        const roceColor = m.roce>=30?'var(--accent-l)':m.roce>=18?'var(--yellow)':'var(--t1)';
-        const wc = m.inventoryDays>=60
-            ? `<span class="badge bg">Holds ${m.inventoryDays}d — reject prepay</span>`
-            : `<span class="badge by">Thin (${m.inventoryDays}d)</span>`;
-        return `<tr>
-            <td class="fw">${m.name}</td>
-            <td style="color:var(--t1);font-size:12px">${m.fgCategories.join(' · ')}</td>
-            <td>₹${m.mcaSpend}</td>
-            <td class="fw" style="color:${roceColor}">${m.roce}%</td>
-            <td class="fw" style="color:${ncColor}">₹${m.netCash.toLocaleString('en-IN')}</td>
-            <td>${m.inventoryDays}d</td>
-            <td><span class="badge ${hb}">${hl}</span></td>
-            <td>${wc}</td>
+    const dash = '<span style="color:var(--t3)">—</span>';
+    const catBadge = {Mfr:'bp', RM:'bb', PM:'bt'};
+    const catName  = {Mfr:'Manufacturer', RM:'RM vendor', PM:'PM vendor'};
+    const cov = {full:['bg','● Full'], rev:['by','◐ Revenue'], none:['bn','○ Private']};
+
+    // KPI strip — every figure derived live from the real array
+    const total=VMH.length, withRev=VMH.filter(v=>v.rev!=null).length, full=VMH.filter(v=>v.cov==='full').length;
+    const combo=VMH.filter(v=>v.rev!=null && v.n!=='Givaudan SA').reduce((s,v)=>s+v.rev,0);
+    const kp=document.getElementById('vmh-kpis');
+    if (kp) kp.innerHTML =
+        `<div class="mc"><div class="mc-l">Suppliers Tracked</div><div class="mc-v" style="color:var(--accent-l)">${total}</div><div class="mc-c neu">RM · PM vendors + manufacturers</div></div>`+
+        `<div class="mc"><div class="mc-l">Public Financials Found</div><div class="mc-v" style="color:var(--yellow)">${withRev}</div><div class="mc-c neu">${Math.round(withRev/total*100)}% — rest private / proprietorship</div></div>`+
+        `<div class="mc"><div class="mc-l">Full P&amp;L Disclosure</div><div class="mc-v" style="color:var(--green)">${full}</div><div class="mc-c pos">EPL · Manjushree · Givaudan</div></div>`+
+        `<div class="mc"><div class="mc-l">Combined Disclosed Revenue</div><div class="mc-v" style="color:var(--accent-l)">₹${(combo/1000).toFixed(1)}k Cr</div><div class="mc-c neu">tracked Indian suppliers · ex-Givaudan</div></div>`;
+
+    // Full register — revenue-disclosed first (desc), then undisclosed (alpha)
+    const stColor = st => st==='Listed'?'var(--green)':st==='Subsidiary'?'var(--blue)':st==='—'?'var(--t3)':'var(--t1)';
+    const sorted = VMH.slice().sort((a,b)=>{
+        const ar=a.rev!=null, br=b.rev!=null;
+        if (ar!==br) return ar?-1:1;
+        if (ar) return b.rev-a.rev;
+        return a.n.localeCompare(b.n);
+    });
+    tb.innerHTML = sorted.map(v=>{
+        const c=cov[v.cov];
+        const star = v.n==='Givaudan SA' ? '<span style="color:var(--t3)" title="third-party ROIC proxy, not company-disclosed">*</span>' : '';
+        return `<tr title="Source: ${v.src.replace(/"/g,'')}">
+            <td class="fw">${v.n}</td>
+            <td><span class="badge ${catBadge[v.c]}">${v.c}</span></td>
+            <td style="color:var(--t1);font-size:11.5px">${v.s}</td>
+            <td style="color:${stColor(v.st)};font-size:11.5px">${v.st}</td>
+            <td style="color:var(--t2)">${v.fy||dash}</td>
+            <td class="fw">${v.rev!=null?'₹'+v.rev.toLocaleString('en-IN'):dash}</td>
+            <td>${v.mgn!=null?v.mgn+'%':dash}</td>
+            <td>${v.roce!=null?v.roce+'%'+star:dash}</td>
+            <td>${v.dd!=null?v.dd+'d':dash}</td>
+            <td><span class="badge ${c[0]}">${c[1]}</span></td>
         </tr>`;
     }).join('');
+
+    // Coverage doughnut — the disclosure reality of the supplier base
+    const revOnly=withRev-full, notPub=total-withRev;
+    new Chart('c-vmh-cov',{type:'doughnut',
+        data:{labels:[`Full P&L (${full})`,`Revenue only (${revOnly})`,`Not public (${notPub})`],
+            datasets:[{data:[full,revOnly,notPub],backgroundColor:['rgba(94,234,212,0.82)','rgba(251,191,36,0.78)','rgba(122,122,150,0.42)'],borderColor:'rgba(8,8,13,0.65)',borderWidth:2}]},
+        options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+            plugins:{legend:{position:'bottom',labels:{padding:10,font:{size:10.5}}},
+                tooltip:{callbacks:{label:ctx=>'  '+ctx.parsed+' of '+total+' suppliers'}},
+                datalabels:{display:true,color:ctx=>ctx.dataIndex===2?'#d8d8e6':'#0b0b10',font:{weight:800,size:14},formatter:v=>v}}}
+    });
+
+    // Revenue bar — all revenue-disclosed Indian suppliers (ex-Givaudan outlier), desc
+    const bars=VMH.filter(v=>v.rev!=null && v.n!=='Givaudan SA').sort((a,b)=>b.rev-a.rev);
+    const catCol={Mfr:'rgba(181,164,245,0.72)',RM:'rgba(122,162,247,0.68)',PM:'rgba(77,212,190,0.66)'};
+    new Chart('c-vmh-rev',{type:'bar',
+        data:{labels:bars.map(v=>v.n.split(' (')[0]),
+            datasets:[{label:'Revenue ₹Cr',data:bars.map(v=>v.rev),backgroundColor:bars.map(v=>catCol[v.c]),borderRadius:4}]},
+        options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+            plugins:{legend:{display:false},
+                tooltip:{callbacks:{title:items=>items[0].label,label:ctx=>'  Revenue: '+fCrk(ctx.parsed.x),
+                    afterLabel:ctx=>{const v=bars[ctx.dataIndex];return v.fy+' · '+catName[v.c]+(v.st==='Listed'?' · listed':'');}}}},
+            scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG,ticks:{font:{size:9.5},autoSkip:false}}}}
+    });
 })();
 
 /* ── Cap 2: Payable-vs-receivable arbitrage leverage bars ── */
@@ -3396,60 +3606,8 @@ new Chart('c-fulfil-abs',{type:'bar',
     }).join('');
 })();
 
-/* ── Cap 4: Manufacturer financial health — FY25 revenue vs EBITDA ── */
-new Chart('c-src-health',{type:'bar',
-    data:{
-        labels:srcData.manufacturers.map(m=>m.name.split(' (')[0]),
-        datasets:[
-            {label:'FY25 Revenue ₹Cr', data:srcData.manufacturers.map(m=>m.rev[m.rev.length-1]),     backgroundColor:'rgba(96,165,250,0.6)', borderRadius:4},
-            {label:'FY25 EBITDA ₹Cr',  data:srcData.manufacturers.map(m=>m.ebitda[m.ebitda.length-1]),backgroundColor:'rgba(45,212,191,0.6)', borderRadius:4}
-        ]
-    },
-    options:{responsive:true,maintainAspectRatio:false,
-        plugins:{
-            legend:{position:'top'},
-            tooltip:{mode:'index',intersect:false,
-                callbacks:{
-                    title: items => items[0].label,
-                    label: ctx => `  ${ctx.dataset.label}: ${fCrk(ctx.parsed.y)}`,
-                    afterBody: items => {
-                        const m = srcData.manufacturers[items[0].dataIndex];
-                        return 'EBITDA margin ' + fPct(m.ebitda[m.ebitda.length-1]/m.rev[m.rev.length-1]*100) + ' · ROCE ' + m.roce + '%';
-                    }
-                }
-            }
-        },
-        scales:{x:{grid:NG},y:{grid:GR,ticks:{callback:crore}}}
-    }
-});
-
-/* ── Cap 4: Net cash → payable-day headroom ── */
-new Chart('c-src-headroom',{type:'bar',
-    data:{
-        labels:srcData.manufacturers.map(m=>m.name.split(' (')[0]),
-        datasets:[{label:'Net Cash ₹Cr', data:srcData.manufacturers.map(m=>m.netCash),
-            backgroundColor:srcData.manufacturers.map(m=>{const l=srcHeadroom(m);return l==='high'?'rgba(94,234,212,0.7)':l==='medium'?'rgba(251,191,36,0.7)':'rgba(122,162,247,0.5)';}), borderRadius:4}]
-    },
-    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-        plugins:{
-            legend:{display:false},
-            tooltip:{
-                callbacks:{
-                    title: items => items[0].label,
-                    label: ctx => '  Net Cash: ' + fCrk(ctx.parsed.x),
-                    afterLabel: ctx => {
-                        const m = srcData.manufacturers[ctx.dataIndex];
-                        const l = srcHeadroom(m);
-                        return l==='high' ? `Strong bank · ROCE ${m.roce}% → push +5–7 payable days`
-                             : l==='medium' ? `Moderate cash → push +3–5 days`
-                             : `Thin cash → limited room`;
-                    }
-                }
-            }
-        },
-        scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG}}
-    }
-});
+/* ── Cap 4 (Manufacturer Health) charts replaced by renderVMH() above —
+   the c-src-health / c-src-headroom canvases were retired with the dummy data. ── */
 
 /* ── Cap 1: FG price build-up (stacked) ── */
 new Chart('c-src-fg',{type:'bar',
@@ -4241,6 +4399,11 @@ hardenTooltips();
 /* Restore the sections we revealed in (1b) for chart sizing. Each canvas keeps the
    dimensions it was built with, so switching tabs/modules now shows it fully drawn. */
 _hiddenAtLoad.forEach(el => { el.style.display = ''; });
+
+/* Gate the not-yet-live tabs behind Coming-Soon overlays + wire the Preview toggle.
+   Runs last: every chart is built & revealed, so capped/locked modules keep correct
+   geometry and a flip to Preview shows them fully drawn. */
+initLocks();
 </script>
 </body>
 </html>
