@@ -923,6 +923,8 @@
         .ds-btn-go { background:linear-gradient(180deg,var(--accent),var(--accent-d)); color:#fff; border-color:transparent; }
         .ds-btn-go:hover { color:#fff; filter:brightness(1.06); }
         .ds-btn-warn:hover { color:var(--red); border-color:rgba(251,113,133,0.4); }
+        .ds-del { padding:3px 9px; border-radius:6px; border:1px solid var(--border-l); background:transparent; color:var(--t2); font-family:inherit; font-size:11px; font-weight:600; cursor:pointer; transition:all var(--t-fast); }
+        .ds-del:hover { color:var(--red); border-color:rgba(251,113,133,0.4); background:rgba(251,113,133,0.06); }
     </style>
 </head>
 <body>
@@ -2235,6 +2237,7 @@
             <div class="tbc" id="ds-stagedwrap" style="display:none">
                 <div class="ch"><div><div class="ct" id="ds-staged-title">Staged data (this browser)</div><div class="cs" id="ds-staged-sub">Held in localStorage until written to D1 · download as JSON anytime</div></div>
                     <span id="ds-local-btns"><button class="ds-btn" id="ds-download">Download JSON</button> <button class="ds-btn ds-btn-warn" id="ds-clear">Clear</button></span>
+                    <button class="ds-btn ds-btn-warn" id="ds-d1clear" style="display:none">Clear all D1 data</button>
                 </div>
                 <div class="scroll-wrap"><table><thead id="ds-staged-head"></thead><tbody id="ds-staged-body"></tbody></table></div>
             </div>
@@ -4536,11 +4539,14 @@ _hiddenAtLoad.forEach(el => { el.style.display = ''; });
                 $('ds-staged-title').textContent='Ingested to Cloudflare D1';
                 $('ds-staged-sub').textContent='Append-only ingestion runs · newest first';
                 $('ds-local-btns').style.display='none';
-                $('ds-staged-head').innerHTML='<tr><th>Dataset</th><th>Source</th><th>File</th><th>Records</th><th>Facts</th><th>Raw</th><th>When</th></tr>';
+                $('ds-d1clear').style.display=runs.length?'':'none';
+                $('ds-staged-head').innerHTML='<tr><th>Dataset</th><th>Source</th><th>File</th><th>Records</th><th>Facts</th><th>Raw</th><th>When</th><th></th></tr>';
                 $('ds-staged-body').innerHTML=runs.slice(0,40).map(x=>`<tr><td><span class="badge ${x.dataset==='competitors'?'bp':'bb'}">${x.dataset||'—'}</span></td>`+
                     `<td class="fw">${x.source||'—'}</td><td style="color:var(--t2)">${x.file_name||'—'}</td><td>${x.record_count}</td>`+
                     `<td class="fw">${x.fact_count}</td><td>${x.raw_files||0}</td>`+
-                    `<td style="color:var(--t2);font-size:11px">${(x.created_at||'').slice(0,16).replace('T',' ')}</td></tr>`).join('');
+                    `<td style="color:var(--t2);font-size:11px">${(x.created_at||'').slice(0,16).replace('T',' ')}</td>`+
+                    `<td><button class="ds-del" data-run="${x.id}" title="Delete this upload from D1">Delete</button></td></tr>`).join('');
+                $('ds-staged-body').querySelectorAll('.ds-del').forEach(b=>b.addEventListener('click',()=>deleteRun(b.dataset.run)));
                 $('ds-stagedwrap').style.display=runs.length?'':'none';return;
             }catch(e){/* fall through to local view */}
         }
@@ -4549,6 +4555,7 @@ _hiddenAtLoad.forEach(el => { el.style.display = ''; });
         $('ds-staged-title').textContent='Staged data (this browser)';
         $('ds-staged-sub').textContent='Held in localStorage until written to D1 · download as JSON anytime';
         $('ds-local-btns').style.display='';
+        $('ds-d1clear').style.display='none';
         $('ds-staged-head').innerHTML='<tr><th>Dataset</th><th>Entity</th><th>FY</th><th>Revenue ₹Cr</th><th>EBITDA %</th><th>Source</th><th>Ingested</th></tr>';
         $('ds-staged-body').innerHTML=s.slice(-40).reverse().map(r=>`<tr><td><span class="badge ${r.dataset==='competitors'?'bp':'bb'}">${r.dataset}</span></td>`+
             `<td class="fw">${r.entity}</td><td>${r.fy||'—'}</td><td>${r.revenueCr!=null?'₹'+r.revenueCr:'—'}</td>`+
@@ -4572,6 +4579,25 @@ _hiddenAtLoad.forEach(el => { el.style.display = ''; });
         }
     }
 
+    async function deleteRun(id){
+        if(!confirm('Delete upload run #'+id+' from Cloudflare D1? This permanently removes its facts.'))return;
+        try{
+            const resp=await fetch('/api/ingestion-runs?run='+encodeURIComponent(id),{method:'DELETE'});
+            if(!resp.ok)throw new Error('HTTP '+resp.status);
+            setStatus('Deleted upload run #'+id+' from D1 ✓','ok');
+            renderStaged();if(window.__d1refresh)window.__d1refresh();
+        }catch(e){setStatus('Delete failed: '+e.message,'err');}
+    }
+    async function clearAllD1(){
+        if(!confirm('Clear ALL uploaded data from Cloudflare D1 — every run, fact, and entity? This cannot be undone.'))return;
+        try{
+            const resp=await fetch('/api/ingestion-runs?all=1',{method:'DELETE'});
+            if(!resp.ok)throw new Error('HTTP '+resp.status);
+            setStatus('Cleared all D1 uploads ✓','ok');
+            renderStaged();if(window.__d1refresh)window.__d1refresh();
+        }catch(e){setStatus('Clear failed: '+e.message,'err');}
+    }
+
     drop.addEventListener('click',()=>$('ds-file').click());
     $('ds-browse').addEventListener('click',e=>{e.stopPropagation();$('ds-file').click();});
     $('ds-file').addEventListener('change',e=>handleFile(e.target.files[0]));
@@ -4584,6 +4610,7 @@ _hiddenAtLoad.forEach(el => { el.style.display = ''; });
     $('ds-download').addEventListener('click',()=>{const b=new Blob([JSON.stringify(getStaged(),null,2)],{type:'application/json'});
         const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mcafeen-staged-data.json';a.click();});
     $('ds-clear').addEventListener('click',()=>{if(confirm('Clear all staged records?')){setStaged([]);renderStaged();}});
+    $('ds-d1clear').addEventListener('click',clearAllD1);
     checkBackend();
 })();
 
