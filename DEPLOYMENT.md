@@ -1,4 +1,4 @@
-# Deployment — mcAFFEINE dashboard + ingestion backend
+# Deployment — mCaffeine dashboard + ingestion backend
 
 The dashboard is a static file (`dashboard.html` → built to `dist/index.html`) served by **Cloudflare Pages**. The paid-data ingestion API runs as **Cloudflare Pages Functions** under `functions/api/**`, backed by **D1** (facts) and **R2** (raw-file archive). The Firecrawl key lives only as a Pages **secret**.
 

@@ -1,4 +1,4 @@
-// Shared helpers for the mcAFFEINE ingestion API (Cloudflare Pages Functions).
+// Shared helpers for the mCaffeine ingestion API (Cloudflare Pages Functions).
 // Files prefixed with "_" are NOT routed by Pages — safe to import from routes.
 
 export const json = (data, status = 200) =>

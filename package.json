@@ -2,7 +2,7 @@
   "name": "mcafeen-dashboard",
   "version": "1.0.0",
   "private": true,
-  "description": "mcAFFEINE CCO Command Center — static dashboard",
+  "description": "mCaffeine CCO Command Center — static dashboard",
   "scripts": {
     "build": "mkdir -p dist && sed \"s/__BUILD_SHA__/${CF_PAGES_COMMIT_SHA:-local}/g\" dashboard.html > dist/index.html && cp dist/index.html dist/dashboard.html && cp _headers dist/ 2>/dev/null || true",
     "pages:dev": "npm run build && wrangler pages dev dist",
