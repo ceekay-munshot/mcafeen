@@ -2388,17 +2388,47 @@ function hideAllChartTooltips(){ _liveCharts.forEach(hideChartTooltip); }
    reflects scroll — force-clear it; else if Chart.js emptied active state but pixels may
    linger, repaint once. We do NOT rely on getActiveElements() as the only "is-showing"
    signal — that blind spot is exactly what let ghosts survive. */
+/* Is the cursor (canvas-local x,y) within `tol` px of an element's RENDERED geometry?
+   Powers both the tolerant hover mode (forgiving trigger, no empty-space stickiness) and
+   the watcher (detects a scroll-away even while the cursor is still inside the canvas).
+   Doughnut arc → the ring band (excludes the hole); bar → its rect, expanded by tol. */
+function _cursorOnElement(el, x, y, tol){
+    const p = el.getProps(['x','y','base','width','height','horizontal','innerRadius','outerRadius'], true);
+    if (p.outerRadius != null){
+        const d = Math.hypot(x - p.x, y - p.y);
+        return d >= p.innerRadius - tol && d <= p.outerRadius + tol;
+    }
+    let x0, x1, y0, y1;
+    if (p.horizontal){ x0 = Math.min(p.x, p.base); x1 = Math.max(p.x, p.base); y0 = p.y - p.height/2; y1 = p.y + p.height/2; }
+    else             { y0 = Math.min(p.y, p.base); y1 = Math.max(p.y, p.base); x0 = p.x - p.width/2;  x1 = p.x + p.width/2; }
+    return x >= x0 - tol && x <= x1 + tol && y >= y0 - tol && y <= y1 + tol;
+}
 function _ttWatchTick(){
     for (const ch of [..._dirty]){
         if (!ch.canvas){ _dirty.delete(ch); continue; }
         const r = ch.canvas.getBoundingClientRect();
-        const inside = _curX >= r.left && _curX <= r.right && _curY >= r.top && _curY <= r.bottom;
-        if (!inside) hideChartTooltip(ch);                                                       // left / scrolled away → clear
-        else if (!(ch.tooltip && ch.tooltip.getActiveElements().length)){ try { ch.update('none'); } catch(e){} _dirty.delete(ch); }  // ghost → repaint once
+        const insideRect = _curX >= r.left && _curX <= r.right && _curY >= r.top && _curY <= r.bottom;
+        const act = ch.tooltip && ch.tooltip.getActiveElements();
+        let valid;
+        if (!insideRect) valid = false;                                                          // off the canvas / scrolled fully away
+        else if (!(act && act.length)) valid = false;                                            // no active tooltip → repaint away any ghost
+        else if (ch.options.interaction && ch.options.interaction.mode === 'nearTol')
+            valid = _cursorOnElement(act[0].element, _curX - r.left, _curY - r.top, 12);         // precise zone → catches scroll-away within the canvas
+        else valid = true;                                                                        // index/other charts: rect membership is enough
+        if (!valid) hideChartTooltip(ch);                                                         // force-clear repaints, so ghosts die too
     }
     _ttRAF = _dirty.size ? requestAnimationFrame(_ttWatchTick) : 0;
 }
 function _startTtWatch(){ if (!_ttRAF) _ttRAF = requestAnimationFrame(_ttWatchTick); }
+/* Tolerant hover mode: Chart.js's nearest element, kept only if the cursor is within
+   tolerance of its real geometry — forgiving for thin/short bars, yet it does NOT fire in
+   empty plot area or the doughnut hole. No flicker (it simply isn't shown there). */
+Chart.Interaction.modes.nearTol = function(chart, e, options, useFinalPosition){
+    const items = Chart.Interaction.modes.nearest(chart, e, options, useFinalPosition);
+    if (!items.length) return items;
+    const pos = Chart.helpers.getRelativePosition(e, chart);
+    return items.filter(it => _cursorOnElement(it.element, pos.x, pos.y, 10));
+};
 
 Chart.register({
     id: 'ttGuard',
@@ -3419,7 +3449,7 @@ const VMH = [
   {n:'Givaudan SA',c:'RM',s:'Fragrances & cosmetic actives · global',st:'Listed',fy:'FY24',rev:69881,mgn:23.8,roce:11.6,dd:null,cov:'full',src:'Givaudan FY24 results · CHF→INR @94.28'},
   {n:'EPL Limited',c:'PM',s:'Laminated & extruded tubes · global',st:'Listed',fy:'FY26',rev:4763,mgn:20,roce:18,dd:67,cov:'full',src:'screener.in (consolidated)'},
   {n:'Manjushree Technopack',c:'PM',s:'Rigid plastic · PET bottles · jars · closures',st:'Private',fy:'FY25',rev:2569.8,mgn:15.5,roce:12,dd:null,cov:'full',src:'Tofler / Manjushree AR FY24-25'},
-  {n:'Valuetree Ingredients',c:'RM',s:'BPC specialty-ingredient distributor · IMCD',st:'Subsidiary',parent:'IMCD',parentPub:'listed',fy:'FY25',rev:583,mgn:null,roce:3.84,dd:null,cov:'rev',src:'Tracxn (rev ₹583 Cr) / Tofler (RoCE 3.84%) — MCA FY25 filings'},
+  {n:'Valuetree Ingredients',c:'RM',s:'BPC specialty-ingredient distributor · IMCD',st:'Subsidiary',parent:'IMCD',parentPub:'listed',fy:'FY25',rev:583,mgn:null,roce:3.84,dd:null,cov:'rev',src:'MCA FY25 — Tracxn ₹583 Cr · Tofler RoCE 3.84%; base yr confirmed by IMCD acquisition release (FY23 ₹440 Cr / €48M). Parent consolidates into Asia-Pac segment — no standalone EBITDA/RoCE disclosed.'},
   {n:'Northern Aromatics',c:'RM',s:'Fragrances · flavours · essential oils',st:'Private',fy:'FY25',rev:361,mgn:null,roce:null,dd:null,cov:'rev',src:'Tofler / TheCompanyCheck'},
   {n:'N.G. Electro Products',c:'Mfr',s:'ODM skin · hair · colour · perfumes',st:'Private',fy:'FY25',rev:314,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler (MCA)'},
   {n:'Cheryl Laboratories',c:'Mfr',s:"Cosmeceutical skin/hair · L'Oréal-linked",st:'Subsidiary',parent:"L'Oréal vs Gopaldas Visram",parentPub:'unverified',fy:'FY25',rev:207,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn — verify entity: two CINs under this name (rated parent = Gopaldas Visram & Co)'},
@@ -3521,9 +3551,9 @@ const VMH = [
         data:{labels:[`Full P&L (${full})`,`Revenue only (${revOnly})`,`Not public (${notPub})`],
             datasets:[{data:[full,revOnly,notPub],backgroundColor:['rgba(94,234,212,0.82)','rgba(251,191,36,0.78)','rgba(122,122,150,0.42)'],borderColor:'rgba(8,8,13,0.65)',borderWidth:2}]},
         options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
-            interaction:{mode:'nearest',intersect:true},   // tooltip only when directly over a slice — not the centre hole / empty area
+            interaction:{mode:'nearTol',intersect:false},   // tolerant: tooltip on/near a slice (the ring) — not the centre hole or empty area
             plugins:{legend:{position:'bottom',labels:{padding:10,font:{size:10.5}}},
-                tooltip:{mode:'nearest',intersect:true,callbacks:{label:ctx=>'  '+ctx.parsed+' of '+total+' suppliers'}},
+                tooltip:{mode:'nearTol',intersect:false,callbacks:{label:ctx=>'  '+ctx.parsed+' of '+total+' suppliers'}},
                 datalabels:{display:true,color:ctx=>ctx.dataIndex===2?'#d8d8e6':'#0b0b10',font:{weight:800,size:14},formatter:v=>v}}}
     });
 
@@ -3534,9 +3564,9 @@ const VMH = [
         data:{labels:bars.map(v=>v.n.split(' (')[0]),
             datasets:[{label:'Revenue ₹Cr',data:bars.map(v=>v.rev),backgroundColor:bars.map(v=>catCol[v.c]),borderRadius:4}]},
         options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-            interaction:{mode:'nearest',intersect:true},   // tooltip only when directly over a bar — clears in empty plot area
+            interaction:{mode:'nearTol',intersect:false},   // tolerant: tooltip on/near a bar, clears in empty plot area
             plugins:{legend:{display:false},
-                tooltip:{mode:'nearest',intersect:true,callbacks:{title:items=>items[0].label,label:ctx=>'  Revenue: '+fCrk(ctx.parsed.x),
+                tooltip:{mode:'nearTol',intersect:false,callbacks:{title:items=>items[0].label,label:ctx=>'  Revenue: '+fCrk(ctx.parsed.x),
                     afterLabel:ctx=>{const v=bars[ctx.dataIndex];return v.fy+' · '+catName[v.c]+(v.st==='Listed'?' · listed':'');}}}},
             scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG,ticks:{font:{size:9.5},autoSkip:false}}}}
     });
@@ -4140,8 +4170,8 @@ const COMPET = [
         data:{labels:sorted.map(c=>c.n),datasets:[{label:'Revenue ₹Cr',data:sorted.map(c=>c.rev),
             backgroundColor:sorted.map(barCol),borderColor:sorted.map(c=>c.self?A:'transparent'),borderWidth:sorted.map(c=>c.self?2:0),borderRadius:4}]},
         options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-            interaction:{mode:'nearest',intersect:true},   // tooltip only when directly over a bar — clears in empty plot area
-            plugins:{legend:{display:false},tooltip:{mode:'nearest',intersect:true,callbacks:{title:items=>items[0].label,
+            interaction:{mode:'nearTol',intersect:false},   // tolerant: tooltip on/near a bar, clears in empty plot area
+            plugins:{legend:{display:false},tooltip:{mode:'nearTol',intersect:false,callbacks:{title:items=>items[0].label,
                 label:ctx=>'  Revenue: '+fCr(ctx.parsed.x),
                 afterLabel:ctx=>{const c=sorted[ctx.dataIndex];return c.fy+' · '+(c.gr>=0?'+':'')+c.gr+'% YoY · '+(c.pat>=0?'profitable':'loss-making');}}}},
             scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG,ticks:{font:{size:10},autoSkip:false}}}}
@@ -4151,8 +4181,8 @@ const COMPET = [
         data:{labels:byPat.map(c=>c.n),datasets:[{label:'Net P&L ₹Cr',data:byPat.map(c=>c.pat),
             backgroundColor:byPat.map(c=>c.self?A:(c.pat>=0?'rgba(94,234,212,0.7)':'rgba(251,113,133,0.6)')),borderColor:byPat.map(c=>c.self?A:'transparent'),borderWidth:byPat.map(c=>c.self?2:0),borderRadius:4}]},
         options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-            interaction:{mode:'nearest',intersect:true},   // tooltip only when directly over a bar — clears in empty plot area
-            plugins:{legend:{display:false},tooltip:{mode:'nearest',intersect:true,callbacks:{title:items=>items[0].label,
+            interaction:{mode:'nearTol',intersect:false},   // tolerant: tooltip on/near a bar, clears in empty plot area
+            plugins:{legend:{display:false},tooltip:{mode:'nearTol',intersect:false,callbacks:{title:items=>items[0].label,
                 label:ctx=>'  Net P&L: '+(ctx.parsed.x>=0?'+₹':'−₹')+Math.abs(ctx.parsed.x)+' Cr',
                 afterLabel:ctx=>{const c=byPat[ctx.dataIndex];return c.fy+(c.mgn!=null?' · EBITDA '+c.mgn+'%':'');}}}},
             scales:{x:{grid:GR,ticks:{callback:v=>'₹'+v}},y:{grid:NG,ticks:{font:{size:10},autoSkip:false}}}}
