@@ -915,6 +915,7 @@
         .ds-fld select:focus, .ds-fld input:focus { outline:none; border-color:rgba(212,160,94,0.4); }
         .ds-backend { background:var(--bg-2); border:1px solid var(--border); border-radius:7px; padding:8px 10px; font-size:12px; font-weight:600; color:var(--t2); }
         .d1-badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; color:var(--blue); background:rgba(122,162,247,0.1); border:1px solid rgba(122,162,247,0.28); padding:5px 11px; border-radius:999px; white-space:nowrap; }
+        .mf-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--blue); box-shadow:0 0 6px rgba(122,162,247,.75); vertical-align:middle; margin-left:5px; }
         .ds-drop { border:1.5px dashed var(--border-strong); border-radius:14px; padding:32px; text-align:center; cursor:pointer; transition:all var(--t-fast) var(--ease); background:rgba(255,255,255,0.012); }
         .ds-drop:hover, .ds-drop.over { border-color:rgba(212,160,94,0.5); background:var(--accent-dim); }
         .ds-drop .icon { width:30px; height:30px; color:var(--accent-l); }
@@ -4704,6 +4705,36 @@ const D1 = (function(){
     return { load, byDataset, byRun, table, detail, card, all:()=>st.facts, ok:()=>st.ok };
 })();
 
+/* ════ "MAGIC FILL" — merge uploaded values into the live tables, matched by entity name ════
+   Surgical DOM patch: overrides the matching cell in the existing register, marks it with a blue
+   dot, and saves each cell's baseline so deleting the upload reverts it. Only fills entities that
+   already exist in a table (e.g. "Test Co" won't appear — it isn't a tracked entity). */
+function applyMagicFill(facts){
+    const norm = s => String(s||'').toLowerCase().replace(/[★*]/g,'').replace(/[.,]/g,'').replace(/\s+/g,' ').trim().replace(/\s+(pvt\s+)?(ltd|limited|private limited|llp|inc|sa|ag)$/,'').trim();
+    const inr=v=>'₹'+Number(v).toLocaleString('en-IN'), patv=v=>(v>=0?'+₹':'−₹')+Math.abs(Number(v)).toLocaleString('en-IN'),
+          pct=v=>v+'%', days=v=>v+'d', usd=v=>'$'+v+'M', dot=' <span class="mf-dot" title="From your upload"></span>';
+    const TABLES={
+        'vmh-tbody':      { ds:'vendors',     map:{ revenueCr:[5,inr], ebitdaMarginPct:[6,pct], rocePct:[7,pct], debtorDays:[8,days] } },
+        'comp-tbody':     { ds:'competitors', map:{ revenueCr:[4,inr], ebitdaMarginPct:[6,pct], patCr:[7,patv] } },
+        'comp-cap-tbody': { ds:'competitors', map:{ fundingUSDm:[1,usd], valuationUSDm:[2,usd] } }
+    };
+    Object.keys(TABLES).forEach(tbodyId=>{
+        const tb=document.getElementById(tbodyId); if(!tb) return;
+        const {ds,map}=TABLES[tbodyId], byEnt={};
+        facts.filter(f=>f.dataset===ds).forEach(f=>{ const k=norm(f.entity); (byEnt[k]=byEnt[k]||{}); if(!(f.metric in byEnt[k])) byEnt[k][f.metric]=f.value; });
+        Array.from(tb.querySelectorAll('tr')).forEach(tr=>{
+            const nameCell=tr.children[0]; if(!nameCell) return;
+            const ov=byEnt[norm(nameCell.textContent)]||{};
+            Object.keys(map).forEach(metric=>{
+                const [col,fmt]=map[metric], cell=tr.children[col]; if(!cell) return;
+                if(cell.dataset.mfBase===undefined) cell.dataset.mfBase=cell.innerHTML;
+                if(metric in ov) cell.innerHTML=fmt(ov[metric])+dot;
+                else if(cell.innerHTML!==cell.dataset.mfBase) cell.innerHTML=cell.dataset.mfBase;
+            });
+        });
+    });
+}
+
 async function renderD1Overlays(){
     await D1.load();
     const all=D1.all();
@@ -4712,8 +4743,7 @@ async function renderD1Overlays(){
         if(all.length){ badge.style.display=''; badge.innerHTML='<span style="width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px rgba(122,162,247,.6)"></span>'+all.length+' data point'+(all.length>1?'s':'')+' uploaded'; }
         else badge.style.display='none';
     }
-    // Uploaded data is managed in Data Sources; the badge flags that uploads exist.
-    // (The next step — "magic fill" — will merge these values into the real tables by entity name.)
+    applyMagicFill(all);   // merge uploaded values into the live Sourcing + Market-Intel tables (by entity name)
 }
 window.__d1refresh=renderD1Overlays;
 renderD1Overlays();
