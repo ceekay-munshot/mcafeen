@@ -1359,8 +1359,6 @@
                     <svg class="icon"><use href="#i-bulb"/></svg> <strong>Competitor-parallel view (planned):</strong> which competitors — Mamaearth, Plum, Minimalist, The Derma Co — share these vendors and on what terms. That needs vendor–customer linkage data (not in public filings); flagged as the next layer for this module.
                 </div>
 
-                <div id="vmh-overlay"></div>
-
             </div><!-- /sp-srcMfr -->
 
             <!-- ═══ SUB-PANE: PAYMENT TERMS ARBITRAGE ═══ -->
@@ -1759,8 +1757,6 @@
             <div class="alert-a" style="margin-top:4px">
                 <svg class="icon"><use href="#i-bulb"/></svg> <strong>Competitor-parallel by design:</strong> this competitor lens is meant to overlay the rest of the dashboard — the same revenue / margin / cap-table read will sit beside Sourcing (shared vendors) and Channels as those wire up. Category-share &amp; top-SKU depth needs a retail-scan / Nielsen feed (flagged, not estimated).
             </div>
-
-                <div id="comp-overlay"></div>
 
             </div><!-- /sp-miLandscape -->
 
@@ -4716,9 +4712,8 @@ async function renderD1Overlays(){
         if(all.length){ badge.style.display=''; badge.innerHTML='<span style="width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px rgba(122,162,247,.6)"></span>'+all.length+' data point'+(all.length>1?'s':'')+' uploaded'; }
         else badge.style.display='none';
     }
-    const setOv=(id,facts,title,sub)=>{ const el=document.getElementById(id); if(!el)return; el.innerHTML=facts.length?D1.card(title,sub,D1.table(facts)):''; el.style.display=facts.length?'':'none'; };
-    setOv('vmh-overlay', D1.byDataset('vendors'), 'Uploaded vendor data', 'From your uploads — adds to the data above, doesn\'t replace it');
-    setOv('comp-overlay', D1.byDataset('competitors'), 'Uploaded competitor data', 'From your uploads — adds to the data above, doesn\'t replace it');
+    // Uploaded data is managed in Data Sources; the badge flags that uploads exist.
+    // (The next step — "magic fill" — will merge these values into the real tables by entity name.)
 }
 window.__d1refresh=renderD1Overlays;
 renderD1Overlays();
