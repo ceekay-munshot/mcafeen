@@ -1344,7 +1344,7 @@
                     <div class="ch">
                         <div>
                             <div class="ct">Vendor &amp; Manufacturer Financial Health — full register</div>
-                            <div class="cs">44 suppliers · real figures where publicly filed · "—" = not disclosed · hover a row for the source</div>
+                            <div class="cs">44 suppliers · real figures where publicly filed · "—" = not disclosed · subsidiaries show whether the parent is listed or private · hover a row for the source</div>
                         </div>
                         <span class="badge bg">Real data · filings-sourced</span>
                     </div>
@@ -3400,10 +3400,10 @@ const VMH = [
   {n:'Givaudan SA',c:'RM',s:'Fragrances & cosmetic actives · global',st:'Listed',fy:'FY24',rev:69881,mgn:23.8,roce:11.6,dd:null,cov:'full',src:'Givaudan FY24 results · CHF→INR @94.28'},
   {n:'EPL Limited',c:'PM',s:'Laminated & extruded tubes · global',st:'Listed',fy:'FY26',rev:4763,mgn:20,roce:18,dd:67,cov:'full',src:'screener.in (consolidated)'},
   {n:'Manjushree Technopack',c:'PM',s:'Rigid plastic · PET bottles · jars · closures',st:'Private',fy:'FY25',rev:2569.8,mgn:15.5,roce:12,dd:null,cov:'full',src:'Tofler / Manjushree AR FY24-25'},
-  {n:'Valuetree Ingredients',c:'RM',s:'BPC specialty-ingredient distributor · IMCD',st:'Subsidiary',fy:'FY23',rev:440,mgn:null,roce:null,dd:null,cov:'rev',src:'IMCD press release / Tofler'},
+  {n:'Valuetree Ingredients',c:'RM',s:'BPC specialty-ingredient distributor · IMCD',st:'Subsidiary',parent:'IMCD',parentPub:'listed',fy:'FY23',rev:440,mgn:null,roce:null,dd:null,cov:'rev',src:'IMCD press release / Tofler'},
   {n:'Northern Aromatics',c:'RM',s:'Fragrances · flavours · essential oils',st:'Private',fy:'FY25',rev:361,mgn:null,roce:null,dd:null,cov:'rev',src:'Tofler / TheCompanyCheck'},
   {n:'N.G. Electro Products',c:'Mfr',s:'ODM skin · hair · colour · perfumes',st:'Private',fy:'FY25',rev:314,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler (MCA)'},
-  {n:'Cheryl Laboratories',c:'Mfr',s:"Cosmeceutical skin/hair · L'Oréal-linked",st:'Subsidiary',fy:'FY25',rev:207,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn — verify entity: two CINs under this name (rated parent = Gopaldas Visram & Co)'},
+  {n:'Cheryl Laboratories',c:'Mfr',s:"Cosmeceutical skin/hair · L'Oréal-linked",st:'Subsidiary',parent:"L'Oréal vs Gopaldas Visram",parentPub:'unverified',fy:'FY25',rev:207,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn — verify entity: two CINs under this name (rated parent = Gopaldas Visram & Co)'},
   {n:'AG Poly Packs',c:'PM',s:'PET bottles · jars · PBL tubes · pumps',st:'Private',fy:'FY23',rev:201,mgn:null,roce:null,dd:null,cov:'rev',src:'WhatPackaging / Tofler'},
   {n:'Kapco International',c:'Mfr',s:'Contract hair · skin · colour · ayurvedic',st:'Private',fy:'FY25',rev:178,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler'},
   {n:'Radcom Packaging',c:'PM',s:'Rigid plastic packaging · closures',st:'Private',fy:'FY24',rev:148,mgn:null,roce:null,dd:null,cov:'rev',src:'Tofler / Tracxn'},
@@ -3414,7 +3414,7 @@ const VMH = [
   {n:'Ananya Herbal',c:'Mfr',s:'Private-label face · hair · body care',st:'Private',fy:'FY24',rev:31.6,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler'},
   {n:'Sicon Packs',c:'PM',s:'Self-adhesive labels & packaging',st:'Private',fy:'FY24',rev:30.7,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Zauba'},
   {n:'Continuity Printers',c:'PM',s:'Industrial packaging / printing',st:'Private',fy:'FY22',rev:23.3,mgn:null,roce:null,dd:null,cov:'rev',src:'TheCompanyCheck / Tofler'},
-  {n:'Takemoto Yohki India',c:'PM',s:'Plastic cosmetic packaging · pumps',st:'Subsidiary',fy:'FY22',rev:15.9,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler'},
+  {n:'Takemoto Yohki India',c:'PM',s:'Plastic cosmetic packaging · pumps',st:'Subsidiary',parent:'Takemoto Yohki',parentPub:'listed',fy:'FY22',rev:15.9,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler'},
   {n:'Ultra Beauty Care',c:'Mfr',s:'Cosmetic · ayurvedic · baby · oral',st:'Private',fy:'FY25',rev:13.6,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler'},
   {n:'Kain Cosmeceuticals',c:'Mfr',s:'Skin · colour · sun · hair · baby',st:'Private',fy:'FY25',rev:12.7,mgn:null,roce:null,dd:null,cov:'rev',src:'Tracxn / Tofler'},
   {n:'Purity Polytubes',c:'PM',s:'Laminated / extruded tubes',st:'Private',fy:'FY22',rev:10.8,mgn:null,roce:null,dd:null,cov:'rev',src:'Tofler / Tracxn'},
@@ -3422,7 +3422,7 @@ const VMH = [
   {n:'Printotech Global',c:'PM',s:'Laminated squeeze tubes (ABL/PBL)',st:'Private',fy:'FY25',rev:null,mgn:29.1,roce:null,dd:null,cov:'none',src:'ICRA / TheCompanyCheck · rev range ₹100–150 Cr'},
   {n:'Pragati Glass & Industries',c:'PM',s:'Glass bottles & jars (cosmetics)',st:'Private',fy:'FY24',rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Tofler — range ₹300–400 Cr (paywalled)'},
   {n:'Yasham Speciality Ingredients',c:'RM',s:'Specialty-chem distributor (BPC, pharma)',st:'Private',fy:'FY23',rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Tofler — range ₹100–500 Cr (paywalled)'},
-  {n:'Connell Bros (India)',c:'RM',s:'Specialty-chem distributor · Caldic grp',st:'Subsidiary',fy:'FY24',rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Tofler — range >₹500 Cr (paywalled)'},
+  {n:'Connell Bros (India)',c:'RM',s:'Specialty-chem distributor · Caldic grp',st:'Subsidiary',parent:'Caldic grp',parentPub:'private',fy:'FY24',rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Tofler — range >₹500 Cr (paywalled)'},
   {n:'ARK Chemicals',c:'RM',s:'Specialty-chem distributor (silicones, glycerine)',st:'Private',fy:'FY23',rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Tofler — range ₹100–500 Cr (paywalled)'},
   {n:'Aelius Pharma',c:'Mfr',s:'Health & cosmetic products (contract)',st:'Private',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Tofler — paywalled, directional only'},
   {n:'Reve Pharma',c:'Mfr',s:'Ayurvedic + cosmetics contract mfg',st:'Private',fy:null,rev:null,mgn:null,roce:null,dd:null,cov:'none',src:'Partnership firm — no public accounts'},
@@ -3463,6 +3463,16 @@ const VMH = [
 
     // Full register — revenue-disclosed first (desc), then undisclosed (alpha)
     const stColor = st => st==='Listed'?'var(--green)':st==='Subsidiary'?'var(--blue)':st==='—'?'var(--t3)':'var(--t1)';
+    // A "Subsidiary" is only useful if you know whose: spell out whether the
+    // parent is a LISTED or a PRIVATE company. 'unverified' = entity not yet
+    // resolved to one CIN — flagged, never guessed.
+    const parPub = { listed:['listed parent','var(--green)'], private:['private parent','var(--t2)'], unverified:['parent unverified','var(--yellow)'] };
+    const subParent = v => {
+        const head = `<span style="color:${stColor(v.st)}">${v.st}</span>`;
+        if (v.st!=='Subsidiary' || !v.parentPub) return head;
+        const p = parPub[v.parentPub] || parPub.unverified;
+        return head + `<div style="font-size:9px;color:var(--t3);margin-top:3px;line-height:1.2">↳ <span style="color:${p[1]}">${p[0]}</span>${v.parent?' · '+v.parent:''}</div>`;
+    };
     const sorted = VMH.slice().sort((a,b)=>{
         const ar=a.rev!=null, br=b.rev!=null;
         if (ar!==br) return ar?-1:1;
@@ -3476,7 +3486,7 @@ const VMH = [
             <td class="fw">${v.n}</td>
             <td><span class="badge ${catBadge[v.c]}">${v.c}</span></td>
             <td style="color:var(--t1);font-size:11.5px">${v.s}</td>
-            <td style="color:${stColor(v.st)};font-size:11.5px">${v.st}</td>
+            <td style="font-size:11.5px">${subParent(v)}</td>
             <td style="color:var(--t2)">${v.fy||dash}</td>
             <td class="fw">${v.rev!=null?'₹'+v.rev.toLocaleString('en-IN'):dash}</td>
             <td>${v.mgn!=null?v.mgn+'%':dash}</td>
