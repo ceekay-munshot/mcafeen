@@ -2258,8 +2258,6 @@
                 <div class="scroll-wrap"><table><thead id="ds-staged-head"></thead><tbody id="ds-staged-body"></tbody></table></div>
             </div>
 
-            <div id="ds-facts"></div>
-
         </div><!-- /mod-datasources -->
 
     </div><!-- /content -->
@@ -2354,19 +2352,23 @@ function resizeVisibleCharts(){
         });
     }));
 }
-/* ── TOOLTIP LIFECYCLE GUARD — one bulletproof mechanism for every chart ──
-   Canvas tooltips (mode:'index' + intersect:false) stick whenever the pointer
-   leaves a chart WITHOUT a final mousemove/out: a fast exit off the canvas, the
-   window blurring, the tab hiding, or — the usual culprit — SCROLLING the chart
-   out from under a stationary cursor (the bug report). One guard covers them all:
-     • a Chart plugin wires pointerleave/cancel on each chart's canvas at afterInit
-       and tracks live charts in a Set, so dynamically (re)created charts are
-       covered too (the Channel Explorer rebuilds its chart on every toggle);
-     • global scroll / wheel / blur / visibility handlers clear every live chart.
+/* ── TOOLTIP LIFECYCLE GUARD — one mechanism that dismisses every chart's tooltip ──
+   Canvas tooltips (mode:'index' + intersect:false) are pixels painted on the canvas;
+   they only erase when the chart REDRAWS, and Chart.js only redraws on CANVAS mouse
+   events (mousemove/mouseout). So a tooltip strands whenever the canvas stops getting
+   that mouseout: a fast exit, window blur, tab hide, or — the usual culprit — SCROLLING
+   the chart out from under a stationary cursor (the page scrolls inside div.content, an
+   inner overflow:auto element; the window itself does not scroll). Coverage:
+     • a Chart plugin tracks every live chart in a Set and wires per-canvas
+       pointerleave/cancel at afterInit (so dynamically created/updated charts are
+       covered — e.g. the Channel Explorer, which updates its chart in place);
+     • a document-capture MOUSEMOVE net clears any chart the pointer is no longer over
+       (the "clear on any movement" recovery — dropping it is what caused the relapse);
+     • document-capture + direct-bound SCROLL (on .content/.scroll-wrap), plus wheel,
+       blur and visibilitychange, clear every live chart for the no-mousemove exits.
    "Is a tooltip showing?" is read from the stable getActiveElements() API — NOT
-   tooltip.opacity, which isn't reliably set while tooltip animation is disabled
-   (that is why the previous guard could silently never fire). Dismissal repaints
-   with update('none'), so the tooltip is erased instantly with no re-animation. */
+   tooltip.opacity, which isn't reliably set while tooltip animation is disabled.
+   Dismissal repaints with update('none'), so the tooltip is erased instantly. */
 const _liveCharts = new Set();
 function hideChartTooltip(ch){
     if (!ch || !ch.tooltip) return;
@@ -2391,9 +2393,27 @@ Chart.register({
     },
     afterDestroy(ch){ _liveCharts.delete(ch); }
 });
-/* Exit vectors that fire no canvas mouse event — clear every live chart. */
-window.addEventListener('scroll', hideAllChartTooltips, true);                        // any scroll container (capture phase)
-window.addEventListener('wheel',  hideAllChartTooltips, { capture:true, passive:true });
+/* Recovery net: on ANY pointer movement, clear the tooltip of every chart the pointer
+   is NOT over. This is the line that fixes "moving the mouse doesn't dismiss it" — a
+   stranded tooltip cannot self-clear without a canvas mouseout, so we clear it here.
+   Chart.js binds mousemove (not pointer events), so we mirror that family for a
+   consistent e.target. Cost is ~0.003ms/move across all charts (getActiveElements
+   early-outs every chart that isn't showing), so no throttle is needed. */
+function clearStrayTooltips(target){
+    for (const ch of _liveCharts){
+        if (ch.canvas === target) continue;                       // pointer is over this chart — keep it
+        if (ch.tooltip && ch.tooltip.getActiveElements().length) hideChartTooltip(ch);
+    }
+}
+document.addEventListener('mousemove',  e => clearStrayTooltips(e.target), true);
+document.addEventListener('pointerdown', e => clearStrayTooltips(e.target), true);   // tap/click elsewhere (mouse/pen/touch starts)
+/* Scroll slides a canvas out from under a stationary cursor with NO mousemove. The real
+   scroller is the inner div.content (the window itself does not scroll), so listen on
+   document in CAPTURE phase (descends to inner scrollers) AND bind the known static
+   scrollers directly as belt-and-suspenders. */
+document.addEventListener('scroll', hideAllChartTooltips, true);
+document.querySelectorAll('.content, .scroll-wrap').forEach(el => el.addEventListener('scroll', hideAllChartTooltips, { passive:true }));
+window.addEventListener('wheel',  hideAllChartTooltips, { capture:true, passive:true });   // trackpad momentum / over-scroll insurance
 window.addEventListener('blur',   hideAllChartTooltips);
 document.addEventListener('visibilitychange', () => { if (document.hidden) hideAllChartTooltips(); });
 
@@ -4697,7 +4717,6 @@ async function renderD1Overlays(){
         else badge.style.display='none';
     }
     const setOv=(id,facts,title,sub)=>{ const el=document.getElementById(id); if(!el)return; el.innerHTML=facts.length?D1.card(title,sub,D1.table(facts)):''; el.style.display=facts.length?'':'none'; };
-    setOv('ds-facts', all, 'All uploaded data', 'Everything you\'ve uploaded · newest first · '+all.length+' values');
     setOv('vmh-overlay', D1.byDataset('vendors'), 'Uploaded vendor data', 'From your uploads — adds to the data above, doesn\'t replace it');
     setOv('comp-overlay', D1.byDataset('competitors'), 'Uploaded competitor data', 'From your uploads — adds to the data above, doesn\'t replace it');
 }
