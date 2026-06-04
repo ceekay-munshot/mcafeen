@@ -2261,6 +2261,7 @@
 </main>
 
 <script>
+window.__MC_BUILD_SHA__ = '__BUILD_SHA__';   // replaced at build with CF_PAGES_COMMIT_SHA — lets us confirm exactly which code the live site is serving
 /* ── NAVIGATION ── */
 const mods = {
     pl:       ['mod-pl',       'P&L & Cash Flow'],
@@ -2367,16 +2368,38 @@ function resizeVisibleCharts(){
    tooltip.opacity, which isn't reliably set while tooltip animation is disabled.
    Dismissal repaints with update('none'), so the tooltip is erased instantly. */
 const _liveCharts = new Set();
+const _dirty = new Set();                 // charts that recently SHOWED a tooltip → may hold stale state or painted "ghost" pixels
+let _curX = -1, _curY = -1, _ttRAF = 0;   // last real cursor position (viewport coords) + watcher handle
+
+/* FORCE-clear: ALWAYS repaints (no getActiveElements early-return), so it also erases a
+   painted "ghost" tooltip left behind after Chart.js has already emptied its active state —
+   the early-return was why a stuck tooltip could survive every previous dismissal attempt. */
 function hideChartTooltip(ch){
-    if (!ch || !ch.tooltip) return;
-    try {
-        if (!ch.tooltip.getActiveElements().length && !ch.getActiveElements().length) return;
-        ch.setActiveElements([]);
-        ch.tooltip.setActiveElements([], {x:0, y:0});
-        ch.update('none');
-    } catch(e){}
+    if (!ch || !ch.canvas){ _dirty.delete(ch); return; }
+    try { ch.setActiveElements([]); if (ch.tooltip) ch.tooltip.setActiveElements([], {x:0, y:0}); ch.update('none'); } catch(e){}
+    _dirty.delete(ch);
 }
 function hideAllChartTooltips(){ _liveCharts.forEach(hideChartTooltip); }
+
+/* Active watcher — the reliable half for "cursor left" / "scrolled away". Runs ONLY while
+   some chart is dirty (it stops itself otherwise → zero idle cost). Each frame, per dirty
+   chart: if the real cursor is OUTSIDE the chart's CURRENT rect — which covers both the
+   cursor leaving AND the chart scrolling out from under a stationary cursor, since the rect
+   reflects scroll — force-clear it; else if Chart.js emptied active state but pixels may
+   linger, repaint once. We do NOT rely on getActiveElements() as the only "is-showing"
+   signal — that blind spot is exactly what let ghosts survive. */
+function _ttWatchTick(){
+    for (const ch of [..._dirty]){
+        if (!ch.canvas){ _dirty.delete(ch); continue; }
+        const r = ch.canvas.getBoundingClientRect();
+        const inside = _curX >= r.left && _curX <= r.right && _curY >= r.top && _curY <= r.bottom;
+        if (!inside) hideChartTooltip(ch);                                                       // left / scrolled away → clear
+        else if (!(ch.tooltip && ch.tooltip.getActiveElements().length)){ try { ch.update('none'); } catch(e){} _dirty.delete(ch); }  // ghost → repaint once
+    }
+    _ttRAF = _dirty.size ? requestAnimationFrame(_ttWatchTick) : 0;
+}
+function _startTtWatch(){ if (!_ttRAF) _ttRAF = requestAnimationFrame(_ttWatchTick); }
+
 Chart.register({
     id: 'ttGuard',
     afterInit(ch){
@@ -2388,26 +2411,22 @@ Chart.register({
             ['pointerleave','pointercancel','mouseleave'].forEach(ev => cv.addEventListener(ev, hide));
         }
     },
-    afterDestroy(ch){ _liveCharts.delete(ch); }
+    afterEvent(ch){ if (ch.tooltip && ch.tooltip.getActiveElements().length){ _dirty.add(ch); _startTtWatch(); } },  // a tooltip showed → track it + run the watcher
+    afterDestroy(ch){ _liveCharts.delete(ch); _dirty.delete(ch); }
 });
-/* Recovery net: on ANY pointer movement, clear the tooltip of every chart the pointer
-   is NOT over. This is the line that fixes "moving the mouse doesn't dismiss it" — a
-   stranded tooltip cannot self-clear without a canvas mouseout, so we clear it here.
-   Chart.js binds mousemove (not pointer events), so we mirror that family for a
-   consistent e.target. Cost is ~0.003ms/move across all charts (getActiveElements
-   early-outs every chart that isn't showing), so no throttle is needed. */
+
+/* Move/tap net: force-clear every DIRTY chart the pointer is not over. Gated on _dirty (the
+   "might have a ghost" set), NOT on getActiveElements — so it erases ghosts too — while
+   staying cheap (only dirty charts, never all ~36 on every move). */
 function clearStrayTooltips(target){
-    for (const ch of _liveCharts){
-        if (ch.canvas === target) continue;                       // pointer is over this chart — keep it
-        if (ch.tooltip && ch.tooltip.getActiveElements().length) hideChartTooltip(ch);
-    }
+    for (const ch of [..._dirty]) if (ch.canvas !== target) hideChartTooltip(ch);
 }
-document.addEventListener('mousemove',  e => clearStrayTooltips(e.target), true);
-document.addEventListener('pointerdown', e => clearStrayTooltips(e.target), true);   // tap/click elsewhere (mouse/pen/touch starts)
+document.addEventListener('pointermove', e => { _curX = e.clientX; _curY = e.clientY; }, true);                        // keep cursor fresh for the watcher (mouse/pen/touch)
+document.addEventListener('mousemove',   e => { _curX = e.clientX; _curY = e.clientY; clearStrayTooltips(e.target); }, true);
+document.addEventListener('pointerdown', e => { _curX = e.clientX; _curY = e.clientY; clearStrayTooltips(e.target); }, true);
 /* Scroll slides a canvas out from under a stationary cursor with NO mousemove. The real
    scroller is the inner div.content (the window itself does not scroll), so listen on
-   document in CAPTURE phase (descends to inner scrollers) AND bind the known static
-   scrollers directly as belt-and-suspenders. */
+   document in CAPTURE phase (descends to inner scrollers) AND bind the known scrollers. */
 document.addEventListener('scroll', hideAllChartTooltips, true);
 document.querySelectorAll('.content, .scroll-wrap').forEach(el => el.addEventListener('scroll', hideAllChartTooltips, { passive:true }));
 window.addEventListener('wheel',  hideAllChartTooltips, { capture:true, passive:true });   // trackpad momentum / over-scroll insurance
@@ -3502,8 +3521,9 @@ const VMH = [
         data:{labels:[`Full P&L (${full})`,`Revenue only (${revOnly})`,`Not public (${notPub})`],
             datasets:[{data:[full,revOnly,notPub],backgroundColor:['rgba(94,234,212,0.82)','rgba(251,191,36,0.78)','rgba(122,122,150,0.42)'],borderColor:'rgba(8,8,13,0.65)',borderWidth:2}]},
         options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+            interaction:{mode:'nearest',intersect:true},   // tooltip only when directly over a slice — not the centre hole / empty area
             plugins:{legend:{position:'bottom',labels:{padding:10,font:{size:10.5}}},
-                tooltip:{callbacks:{label:ctx=>'  '+ctx.parsed+' of '+total+' suppliers'}},
+                tooltip:{mode:'nearest',intersect:true,callbacks:{label:ctx=>'  '+ctx.parsed+' of '+total+' suppliers'}},
                 datalabels:{display:true,color:ctx=>ctx.dataIndex===2?'#d8d8e6':'#0b0b10',font:{weight:800,size:14},formatter:v=>v}}}
     });
 
@@ -3514,8 +3534,9 @@ const VMH = [
         data:{labels:bars.map(v=>v.n.split(' (')[0]),
             datasets:[{label:'Revenue ₹Cr',data:bars.map(v=>v.rev),backgroundColor:bars.map(v=>catCol[v.c]),borderRadius:4}]},
         options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+            interaction:{mode:'nearest',intersect:true},   // tooltip only when directly over a bar — clears in empty plot area
             plugins:{legend:{display:false},
-                tooltip:{callbacks:{title:items=>items[0].label,label:ctx=>'  Revenue: '+fCrk(ctx.parsed.x),
+                tooltip:{mode:'nearest',intersect:true,callbacks:{title:items=>items[0].label,label:ctx=>'  Revenue: '+fCrk(ctx.parsed.x),
                     afterLabel:ctx=>{const v=bars[ctx.dataIndex];return v.fy+' · '+catName[v.c]+(v.st==='Listed'?' · listed':'');}}}},
             scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG,ticks:{font:{size:9.5},autoSkip:false}}}}
     });
@@ -4119,7 +4140,8 @@ const COMPET = [
         data:{labels:sorted.map(c=>c.n),datasets:[{label:'Revenue ₹Cr',data:sorted.map(c=>c.rev),
             backgroundColor:sorted.map(barCol),borderColor:sorted.map(c=>c.self?A:'transparent'),borderWidth:sorted.map(c=>c.self?2:0),borderRadius:4}]},
         options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-            plugins:{legend:{display:false},tooltip:{callbacks:{title:items=>items[0].label,
+            interaction:{mode:'nearest',intersect:true},   // tooltip only when directly over a bar — clears in empty plot area
+            plugins:{legend:{display:false},tooltip:{mode:'nearest',intersect:true,callbacks:{title:items=>items[0].label,
                 label:ctx=>'  Revenue: '+fCr(ctx.parsed.x),
                 afterLabel:ctx=>{const c=sorted[ctx.dataIndex];return c.fy+' · '+(c.gr>=0?'+':'')+c.gr+'% YoY · '+(c.pat>=0?'profitable':'loss-making');}}}},
             scales:{x:{grid:GR,ticks:{callback:crore}},y:{grid:NG,ticks:{font:{size:10},autoSkip:false}}}}
@@ -4129,7 +4151,8 @@ const COMPET = [
         data:{labels:byPat.map(c=>c.n),datasets:[{label:'Net P&L ₹Cr',data:byPat.map(c=>c.pat),
             backgroundColor:byPat.map(c=>c.self?A:(c.pat>=0?'rgba(94,234,212,0.7)':'rgba(251,113,133,0.6)')),borderColor:byPat.map(c=>c.self?A:'transparent'),borderWidth:byPat.map(c=>c.self?2:0),borderRadius:4}]},
         options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-            plugins:{legend:{display:false},tooltip:{callbacks:{title:items=>items[0].label,
+            interaction:{mode:'nearest',intersect:true},   // tooltip only when directly over a bar — clears in empty plot area
+            plugins:{legend:{display:false},tooltip:{mode:'nearest',intersect:true,callbacks:{title:items=>items[0].label,
                 label:ctx=>'  Net P&L: '+(ctx.parsed.x>=0?'+₹':'−₹')+Math.abs(ctx.parsed.x)+' Cr',
                 afterLabel:ctx=>{const c=byPat[ctx.dataIndex];return c.fy+(c.mgn!=null?' · EBITDA '+c.mgn+'%':'');}}}},
             scales:{x:{grid:GR,ticks:{callback:v=>'₹'+v}},y:{grid:NG,ticks:{font:{size:10},autoSkip:false}}}}
