@@ -1021,8 +1021,8 @@
         <div class="date-strip">
             <button class="db">FY23</button>
             <button class="db">FY24</button>
-            <button class="db active">FY25</button>
-            <button class="db">FY26</button>
+            <button class="db">FY25</button>
+            <button class="db active">FY26</button>
         </div>
         <div class="avatar">CK</div>
     </header>
@@ -1348,6 +1348,7 @@
                         </div>
                         <span class="badge bg">Real data · filings-sourced</span>
                     </div>
+                    <div class="vmh-filter" id="vmh-filter" style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 2px 2px"><!-- type filter, built by renderVMH() --></div>
                     <div class="scroll-wrap">
                         <table>
                             <thead><tr><th>Supplier</th><th>Type</th><th>Supplies</th><th>Status</th><th>FY</th><th>Revenue ₹Cr</th><th>EBITDA %</th><th>RoCE %</th><th>Debtor Days</th><th>Coverage</th></tr></thead>
@@ -3522,13 +3523,13 @@ const VMH = [
         const p = parPub[v.parentPub] || parPub.unverified;
         return head + `<div style="font-size:9px;color:var(--t3);margin-top:3px;line-height:1.2">↳ <span style="color:${p[1]}">${p[0]}</span>${v.parent?' · '+v.parent:''}</div>`;
     };
-    const sorted = VMH.slice().sort((a,b)=>{
+    const sortRows = rows => rows.slice().sort((a,b)=>{
         const ar=a.rev!=null, br=b.rev!=null;
         if (ar!==br) return ar?-1:1;
         if (ar) return b.rev-a.rev;
         return a.n.localeCompare(b.n);
     });
-    tb.innerHTML = sorted.map(v=>{
+    const rowHTML = v => {
         const c=cov[v.cov];
         const star = v.n==='Givaudan SA' ? '<span style="color:var(--t3)" title="third-party ROIC proxy, not company-disclosed">*</span>' : '';
         return `<tr title="Source: ${v.src.replace(/"/g,'')}">
@@ -3543,7 +3544,32 @@ const VMH = [
             <td>${v.dd!=null?v.dd+'d':dash}</td>
             <td><span class="badge ${c[0]}">${c[1]}</span></td>
         </tr>`;
-    }).join('');
+    };
+
+    // ── Vendor-type filter (Mfr / RM / PM) — filters the register list; KPI strip & charts stay whole-base ──
+    let activeCat='all';
+    const catCount = k => k==='all' ? VMH.length : VMH.filter(v=>v.c===k).length;
+    const paint = () => {
+        const rows = sortRows(VMH.filter(v => activeCat==='all' || v.c===activeCat));
+        tb.innerHTML = rows.map(rowHTML).join('');
+        const cnt=document.getElementById('vmh-fcount');
+        if (cnt) cnt.textContent = rows.length===VMH.length ? `all ${VMH.length}` : `${rows.length} of ${VMH.length}`;
+        if (window.__d1refresh) window.__d1refresh();   // re-apply uploaded-data overlay to the freshly rendered rows
+    };
+    const fwrap=document.getElementById('vmh-filter');
+    if (fwrap){
+        const chips=[['all','All'],['Mfr','Manufacturers'],['RM','RM vendors'],['PM','PM vendors']];
+        fwrap.innerHTML =
+            `<span style="font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);margin-right:2px">Filter by type</span>`+
+            chips.map(([k,l])=>`<button class="chip vmh-fchip${k==='all'?' active':''}" data-cat="${k}">${l} <span style="opacity:.55;font-weight:700">${catCount(k)}</span></button>`).join('')+
+            `<span id="vmh-fcount" style="font-size:10.5px;color:var(--t3);margin-left:auto">all ${VMH.length}</span>`;
+        fwrap.querySelectorAll('.vmh-fchip').forEach(b=>b.addEventListener('click',()=>{
+            activeCat=b.dataset.cat;
+            fwrap.querySelectorAll('.vmh-fchip').forEach(x=>x.classList.toggle('active', x===b));
+            paint();
+        }));
+    }
+    paint();
 
     // Coverage doughnut — the disclosure reality of the supplier base
     const revOnly=withRev-full, notPub=total-withRev;
