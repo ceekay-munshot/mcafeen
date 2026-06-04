@@ -209,6 +209,16 @@
         .cms { display:grid; grid-template-columns:3fr 2fr; gap:16px; margin-bottom:16px; }
         .thc { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:16px; }
 
+        /* Grid items default to min-width:auto, so a child can't shrink below its
+           content's intrinsic size. A Chart.js <canvas> carries a large pixel
+           width attribute (its hi-dpi backing store), which pins the track at
+           that width whenever Chart.js's responsive inline width is missing or
+           stale — the row then overflows and the whole page scrolls sideways.
+           Letting the items shrink to 0 + capping the canvas to its box kills the
+           entire class of horizontal-overflow bug across every chart grid. */
+        .mg > *, .tc > *, .cms > *, .thc > *, .mk-row > * { min-width: 0; }
+        canvas { max-width: 100%; }
+
         /* ── METRIC CARD (KPI tile) ── */
         .mc {
             position:relative;
@@ -925,6 +935,12 @@
         .ds-btn-warn:hover { color:var(--red); border-color:rgba(251,113,133,0.4); }
         .ds-del { padding:3px 9px; border-radius:6px; border:1px solid var(--border-l); background:transparent; color:var(--t2); font-family:inherit; font-size:11px; font-weight:600; cursor:pointer; transition:all var(--t-fast); }
         .ds-del:hover { color:var(--red); border-color:rgba(251,113,133,0.4); background:rgba(251,113,133,0.06); }
+        .ds-info { width:21px; height:21px; border-radius:50%; border:1px solid var(--border-l); background:transparent; color:var(--t2); font-family:Georgia,'Times New Roman',serif; font-size:12px; font-weight:700; font-style:italic; line-height:1; cursor:pointer; transition:all var(--t-fast); margin-right:7px; }
+        .ds-info:hover, .ds-info.on { color:var(--accent-l); border-color:rgba(212,160,94,0.45); background:var(--accent-dim); }
+        .ds-detail-row > td { background:rgba(122,162,247,0.05); padding:0 0 6px; }
+        .ds-detail-h { font-size:9.5px; letter-spacing:1.2px; text-transform:uppercase; color:var(--t3); padding:9px 14px 7px; font-weight:700; }
+        .ds-detail table { width:100%; }
+        .ds-detail th { font-size:9px; }
     </style>
 </head>
 <body>
@@ -1000,7 +1016,7 @@
             <span class="lt-off"><svg class="icon"><use href="#i-lock"/></svg>Locked</span>
             <span class="lt-on"><svg class="icon"><use href="#i-eye"/></svg>Preview</span>
         </button>
-        <span id="d1-overlay-badge" class="d1-badge" style="display:none" title="Uploaded data from Cloudflare D1 is overlaying the static views"></span>
+        <span id="d1-overlay-badge" class="d1-badge" style="display:none" title="Your uploaded data is shown alongside the existing data"></span>
         <div class="date-strip">
             <button class="db">FY23</button>
             <button class="db">FY24</button>
@@ -2192,8 +2208,8 @@
         <div class="module" id="mod-datasources">
 
             <div class="mg" style="grid-template-columns:repeat(3,1fr)">
-                <div class="mc"><div class="mc-l">Staged Records</div><div class="mc-v" id="ds-stat-rows" style="color:var(--accent-l)">0</div><div class="mc-c neu">confirmed this session</div></div>
-                <div class="mc"><div class="mc-l">Entities Touched</div><div class="mc-v" id="ds-stat-ents" style="color:var(--blue)">0</div><div class="mc-c neu">unique names</div></div>
+                <div class="mc"><div class="mc-l">Data points</div><div class="mc-v" id="ds-stat-rows" style="color:var(--accent-l)">0</div><div class="mc-c neu">saved so far</div></div>
+                <div class="mc"><div class="mc-l">Companies</div><div class="mc-v" id="ds-stat-ents" style="color:var(--blue)">0</div><div class="mc-c neu">covered</div></div>
                 <div class="mc"><div class="mc-l">Last File</div><div class="mc-v" id="ds-stat-file" style="font-size:14px;color:var(--t1)">—</div><div class="mc-c neu" id="ds-stat-type">drop one to begin</div></div>
             </div>
 
@@ -2205,7 +2221,7 @@
                     <label class="ds-fld"><span>Source label</span>
                         <input id="ds-source" type="text" placeholder="e.g. Tracxn export · Jun-2026" />
                     </label>
-                    <label class="ds-fld"><span>Backend <em>(PDF + persistence run server-side)</em></span>
+                    <label class="ds-fld"><span>Storage <em>(where your uploads are saved)</em></span>
                         <div id="ds-backend" class="ds-backend">checking…</div>
                     </label>
                 </div>
@@ -2225,19 +2241,19 @@
                     <div id="ds-map" class="ds-map"></div>
                 </div>
                 <div class="tbc">
-                    <div class="ch"><div><div class="ct">Preview — normalized records</div><div class="cs">First 8 rows as they'll be stored · source + ingest time attach automatically</div></div></div>
+                    <div class="ch"><div><div class="ct">Preview</div><div class="cs">First 8 rows as they'll be saved · upload time added automatically</div></div></div>
                     <div class="scroll-wrap"><table><thead id="ds-prev-head"></thead><tbody id="ds-prev-body"></tbody></table></div>
                 </div>
                 <div class="ds-actions">
-                    <button class="ds-btn ds-btn-go" id="ds-confirm">Confirm &amp; stage records</button>
+                    <button class="ds-btn ds-btn-go" id="ds-confirm">Confirm &amp; save</button>
                     <button class="ds-btn" id="ds-cancel">Cancel</button>
                 </div>
             </div>
 
             <div class="tbc" id="ds-stagedwrap" style="display:none">
-                <div class="ch"><div><div class="ct" id="ds-staged-title">Staged data (this browser)</div><div class="cs" id="ds-staged-sub">Held in localStorage until written to D1 · download as JSON anytime</div></div>
+                <div class="ch"><div><div class="ct" id="ds-staged-title">Data uploaded</div><div class="cs" id="ds-staged-sub">Your uploaded files · newest first</div></div>
                     <span id="ds-local-btns"><button class="ds-btn" id="ds-download">Download JSON</button> <button class="ds-btn ds-btn-warn" id="ds-clear">Clear</button></span>
-                    <button class="ds-btn ds-btn-warn" id="ds-d1clear" style="display:none">Clear all D1 data</button>
+                    <button class="ds-btn ds-btn-warn" id="ds-d1clear" style="display:none">Clear all</button>
                 </div>
                 <div class="scroll-wrap"><table><thead id="ds-staged-head"></thead><tbody id="ds-staged-body"></tbody></table></div>
             </div>
@@ -4522,13 +4538,13 @@ _hiddenAtLoad.forEach(el => { el.style.display = ''; });
                 if(!resp.ok)throw new Error('HTTP '+resp.status);
                 const r=await resp.json();
                 $('ds-mapwrap').style.display='none';parsed=null;$('ds-file').value='';
-                setStatus('Saved to Cloudflare D1 ✓ — '+r.facts+' facts from '+r.records+' records (run #'+r.runId+')','ok');
+                setStatus('Uploaded ✓ — '+r.facts+' data points from '+r.records+' rows','ok');
                 renderStaged();if(window.__d1refresh)window.__d1refresh();return;
-            }catch(e){setStatus('D1 write failed ('+e.message+') — staged locally instead','err');}
+            }catch(e){setStatus('Upload failed ('+e.message+') — saved on this device instead','err');}
         }
         const stamp=new Date().toISOString().slice(0,16).replace('T',' ');const staged=getStaged();
         rows.forEach(r=>{r.ingestedAt=stamp;staged.push(r);});setStaged(staged);
-        $('ds-mapwrap').style.display='none';parsed=null;$('ds-file').value='';setStatus('Staged '+rows.length+' records locally ✓','ok');renderStaged();}
+        $('ds-mapwrap').style.display='none';parsed=null;$('ds-file').value='';setStatus('Saved '+rows.length+' rows on this device ✓','ok');renderStaged();}
     async function renderStaged(){
         if(backend){
             try{
@@ -4536,24 +4552,25 @@ _hiddenAtLoad.forEach(el => { el.style.display = ''; });
                 const runs=rr.runs||[];
                 $('ds-stat-ents').textContent=(er.entities||[]).length;
                 $('ds-stat-rows').textContent=runs.reduce((s,x)=>s+(x.fact_count||0),0);
-                $('ds-staged-title').textContent='Ingested to Cloudflare D1';
-                $('ds-staged-sub').textContent='Append-only ingestion runs · newest first';
+                $('ds-staged-title').textContent='Data uploaded';
+                $('ds-staged-sub').textContent='Your uploaded files · newest first';
                 $('ds-local-btns').style.display='none';
                 $('ds-d1clear').style.display=runs.length?'':'none';
-                $('ds-staged-head').innerHTML='<tr><th>Dataset</th><th>Source</th><th>File</th><th>Records</th><th>Facts</th><th>Raw</th><th>When</th><th></th></tr>';
+                $('ds-staged-head').innerHTML='<tr><th>Type</th><th>Source</th><th>File</th><th>Rows</th><th>Data points</th><th>When</th><th></th></tr>';
                 $('ds-staged-body').innerHTML=runs.slice(0,40).map(x=>`<tr><td><span class="badge ${x.dataset==='competitors'?'bp':'bb'}">${x.dataset||'—'}</span></td>`+
                     `<td class="fw">${x.source||'—'}</td><td style="color:var(--t2)">${x.file_name||'—'}</td><td>${x.record_count}</td>`+
-                    `<td class="fw">${x.fact_count}</td><td>${x.raw_files||0}</td>`+
+                    `<td class="fw">${x.fact_count}</td>`+
                     `<td style="color:var(--t2);font-size:11px">${(x.created_at||'').slice(0,16).replace('T',' ')}</td>`+
-                    `<td><button class="ds-del" data-run="${x.id}" title="Delete this upload from D1">Delete</button></td></tr>`).join('');
+                    `<td style="white-space:nowrap"><button class="ds-info" data-run="${x.id}" title="See what this file contained">i</button><button class="ds-del" data-run="${x.id}" title="Delete this upload">Delete</button></td></tr>`).join('');
                 $('ds-staged-body').querySelectorAll('.ds-del').forEach(b=>b.addEventListener('click',()=>deleteRun(b.dataset.run)));
+                $('ds-staged-body').querySelectorAll('.ds-info').forEach(b=>b.addEventListener('click',()=>toggleRunDetail(b,b.dataset.run)));
                 $('ds-stagedwrap').style.display=runs.length?'':'none';return;
             }catch(e){/* fall through to local view */}
         }
         const s=getStaged();$('ds-stagedwrap').style.display=s.length?'':'none';
         $('ds-stat-rows').textContent=s.length;$('ds-stat-ents').textContent=new Set(s.map(r=>r.entity)).size;
-        $('ds-staged-title').textContent='Staged data (this browser)';
-        $('ds-staged-sub').textContent='Held in localStorage until written to D1 · download as JSON anytime';
+        $('ds-staged-title').textContent='Saved on this device';
+        $('ds-staged-sub').textContent='Saved on this device · download anytime';
         $('ds-local-btns').style.display='';
         $('ds-d1clear').style.display='none';
         $('ds-staged-head').innerHTML='<tr><th>Dataset</th><th>Entity</th><th>FY</th><th>Revenue ₹Cr</th><th>EBITDA %</th><th>Source</th><th>Ingested</th></tr>';
@@ -4571,31 +4588,42 @@ _hiddenAtLoad.forEach(el => { el.style.display = ''; });
         const el=$('ds-backend'),tgt=$('ds-stat-store');
         if(backend){
             const noKey=h&&h.bindings&&!h.bindings.firecrawl;
-            el.innerHTML='<span style="color:var(--green)">● Connected · Cloudflare D1</span>'+(noKey?' <span style="color:var(--yellow)">· PDF key missing</span>':'');
-            if(tgt){tgt.textContent='Cloudflare D1';tgt.style.color='var(--green)';}
+            el.innerHTML='<span style="color:var(--green)">● Saved to the cloud</span>'+(noKey?' <span style="color:var(--yellow)">· PDF reading off</span>':'');
+            if(tgt){tgt.textContent='Cloud';tgt.style.color='var(--green)';}
         }else{
-            el.innerHTML='<span style="color:var(--yellow)">○ Local fallback (localStorage)</span>';
-            if(tgt){tgt.textContent='localStorage';tgt.style.color='var(--accent-l)';}
+            el.innerHTML='<span style="color:var(--yellow)">○ Saved on this device only</span>';
+            if(tgt){tgt.textContent='This device';tgt.style.color='var(--accent-l)';}
         }
     }
 
     async function deleteRun(id){
-        if(!confirm('Delete upload run #'+id+' from Cloudflare D1? This permanently removes its facts.'))return;
+        if(!confirm('Delete this upload? This permanently removes its data.'))return;
         try{
             const resp=await fetch('/api/ingestion-runs?run='+encodeURIComponent(id),{method:'DELETE'});
             if(!resp.ok)throw new Error('HTTP '+resp.status);
-            setStatus('Deleted upload run #'+id+' from D1 ✓','ok');
+            setStatus('Deleted upload ✓','ok');
             renderStaged();if(window.__d1refresh)window.__d1refresh();
         }catch(e){setStatus('Delete failed: '+e.message,'err');}
     }
     async function clearAllD1(){
-        if(!confirm('Clear ALL uploaded data from Cloudflare D1 — every run, fact, and entity? This cannot be undone.'))return;
+        if(!confirm('Clear ALL uploaded data? This cannot be undone.'))return;
         try{
             const resp=await fetch('/api/ingestion-runs?all=1',{method:'DELETE'});
             if(!resp.ok)throw new Error('HTTP '+resp.status);
-            setStatus('Cleared all D1 uploads ✓','ok');
+            setStatus('Cleared all uploads ✓','ok');
             renderStaged();if(window.__d1refresh)window.__d1refresh();
         }catch(e){setStatus('Clear failed: '+e.message,'err');}
+    }
+    // ⓘ drill-down: reveal what a given upload contained (entity · metric · FY · value) + how it mapped
+    function toggleRunDetail(btn,id){
+        const row=btn.closest('tr'),nxt=row.nextElementSibling;
+        if(nxt&&nxt.classList.contains('ds-detail-row')){nxt.remove();btn.classList.remove('on');return;}
+        document.querySelectorAll('#ds-staged-body .ds-detail-row').forEach(r=>r.remove());
+        document.querySelectorAll('#ds-staged-body .ds-info.on').forEach(b=>b.classList.remove('on'));
+        const tr=document.createElement('tr');tr.className='ds-detail-row';
+        const td=document.createElement('td');td.colSpan=row.children.length;
+        td.innerHTML='<div class="ds-detail-h">What this file contained · how it mapped to the dashboard</div>'+D1.detail(D1.byRun(id));
+        tr.appendChild(td);row.after(tr);btn.classList.add('on');
     }
 
     drop.addEventListener('click',()=>$('ds-file').click());
@@ -4643,14 +4671,21 @@ const D1 = (function(){
         return st;
     }
     const byDataset=ds=>st.facts.filter(f=>!ds||f.dataset===ds);
+    const byRun=id=>st.facts.filter(f=>String(f.run_id)===String(id));
     function table(facts){
-        if(!facts.length)return '<div style="color:var(--t2);font-size:12px;padding:10px 2px">No uploaded facts yet — drop a file in Data Sources.</div>';
+        if(!facts.length)return '<div style="color:var(--t2);font-size:12px;padding:10px 2px">No uploaded data yet — drop a file above.</div>';
         return '<div class="scroll-wrap"><table><thead><tr><th>Entity</th><th>Metric</th><th>FY</th><th>Value</th><th>Run</th><th>Ingested</th></tr></thead><tbody>'+
             facts.slice(0,200).map(f=>`<tr><td class="fw">${esc(f.entity)}</td><td style="color:var(--t1)">${esc(f.metric)}</td><td>${esc(f.fy||'—')}</td><td class="fw">${esc(fmtVal(f.metric,f.value))}</td><td style="color:var(--t2)">#${esc(f.run_id==null?'—':f.run_id)}</td><td style="color:var(--t2);font-size:11px">${esc((f.ingested_at||'').slice(0,16).replace('T',' '))}</td></tr>`).join('')+
             '</tbody></table></div>';
     }
-    const card=(title,sub,inner)=>`<div class="tbc" style="margin-top:14px"><div class="ch"><div><div class="ct">${title}</div><div class="cs">${sub}</div></div><span class="badge bb">D1 overlay</span></div>${inner}</div>`;
-    return { load, byDataset, table, card, all:()=>st.facts, ok:()=>st.ok };
+    function detail(facts){
+        if(!facts.length)return '<div style="color:var(--t2);font-size:12px;padding:8px 14px 12px">No data points for this upload.</div>';
+        return '<div class="ds-detail"><table><thead><tr><th>Entity</th><th>Metric</th><th>FY</th><th>Value</th></tr></thead><tbody>'+
+            facts.map(f=>`<tr><td class="fw">${esc(f.entity)}</td><td style="color:var(--t1)">${esc(f.metric)}</td><td>${esc(f.fy||'—')}</td><td class="fw">${esc(fmtVal(f.metric,f.value))}</td></tr>`).join('')+
+            '</tbody></table></div>';
+    }
+    const card=(title,sub,inner)=>`<div class="tbc" style="margin-top:14px"><div class="ch"><div><div class="ct">${title}</div><div class="cs">${sub}</div></div><span class="badge bb">Uploaded</span></div>${inner}</div>`;
+    return { load, byDataset, byRun, table, detail, card, all:()=>st.facts, ok:()=>st.ok };
 })();
 
 async function renderD1Overlays(){
@@ -4658,13 +4693,13 @@ async function renderD1Overlays(){
     const all=D1.all();
     const badge=document.getElementById('d1-overlay-badge');
     if(badge){
-        if(all.length){ badge.style.display=''; badge.innerHTML='<span style="width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px rgba(122,162,247,.6)"></span>'+all.length+' uploaded fact'+(all.length>1?'s':'')+' · D1'; }
+        if(all.length){ badge.style.display=''; badge.innerHTML='<span style="width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px rgba(122,162,247,.6)"></span>'+all.length+' data point'+(all.length>1?'s':'')+' uploaded'; }
         else badge.style.display='none';
     }
     const setOv=(id,facts,title,sub)=>{ const el=document.getElementById(id); if(!el)return; el.innerHTML=facts.length?D1.card(title,sub,D1.table(facts)):''; el.style.display=facts.length?'':'none'; };
-    setOv('ds-facts', all, 'Latest facts in Cloudflare D1', 'Read back from /api/facts · newest first · '+all.length+' total');
-    setOv('vmh-overlay', D1.byDataset('vendors'), 'Uploaded vendor facts', 'Overlaid from your D1 uploads — enriches the static register above, does not replace it');
-    setOv('comp-overlay', D1.byDataset('competitors'), 'Uploaded competitor facts', 'Overlaid from your D1 uploads — enriches the register above, does not replace it');
+    setOv('ds-facts', all, 'All uploaded data', 'Everything you\'ve uploaded · newest first · '+all.length+' values');
+    setOv('vmh-overlay', D1.byDataset('vendors'), 'Uploaded vendor data', 'From your uploads — adds to the data above, doesn\'t replace it');
+    setOv('comp-overlay', D1.byDataset('competitors'), 'Uploaded competitor data', 'From your uploads — adds to the data above, doesn\'t replace it');
 }
 window.__d1refresh=renderD1Overlays;
 renderD1Overlays();
