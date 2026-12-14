@@ -3,9 +3,11 @@
 // Accepts multipart/form-data (field "file") or a raw PDF body.
 import { json, mdTablesToRows } from '../_lib.js';
 
-// NOTE: confirm this endpoint against your Firecrawl plan — see DEPLOYMENT.md.
+// Firecrawl v2 file upload endpoint: multipart/form-data with a "file" field; the
+// response is shaped like a scrape response ({ success, data: { markdown, ... } }).
+// (There never was a /v1/parse — it returned 404.) See DEPLOYMENT.md.
 // Override with the FIRECRAWL_PARSE_URL env var if your account uses a different path.
-const DEFAULT_FIRECRAWL_URL = 'https://api.firecrawl.dev/v1/parse';
+const DEFAULT_FIRECRAWL_URL = 'https://api.firecrawl.dev/v2/parse';
 
 export const onRequestPost = async ({ request, env }) => {
   if (!env.FIRECRAWL_PARSE) {
