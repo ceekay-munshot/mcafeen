@@ -44,7 +44,7 @@ Either commit the bindings in `wrangler.toml` (already declared: `DB`, `RAW_FILE
 The key is set in **Settings → Variables and Secrets** as **`FIRECRAWL_PARSE`** (encrypted secret).
 - The code reads it only as `env.FIRECRAWL_PARSE`, server-side, in `functions/api/parse/pdf.js`.
 - It is **never** in the repo, frontend JS, localStorage, or GitHub Actions.
-- If your Firecrawl plan uses a different parse endpoint, add an env var **`FIRECRAWL_PARSE_URL`** (Variables, not secret) — the code falls back to `https://api.firecrawl.dev/v1/parse`.
+- If your Firecrawl plan uses a different parse endpoint, add an env var **`FIRECRAWL_PARSE_URL`** (Variables, not secret) — the code falls back to `https://api.firecrawl.dev/v2/parse` (Firecrawl v2 `/parse`, multipart upload). If `FIRECRAWL_PARSE_URL` is already set to a `/v1/` URL, update it to the v2 URL or delete it — Firecrawl's v1 API is shut down.
 
 ## 6. Redeploy Pages
 - **Git-connected project:** push to `main` — Pages auto-builds (`npm run build` → `dist/`) and picks up `functions/`.
